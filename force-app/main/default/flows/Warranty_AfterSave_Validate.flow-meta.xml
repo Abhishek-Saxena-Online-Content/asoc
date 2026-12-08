@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <customErrors>
+        <description
+    >Stops the save and shows the overlap message in a window on the record, since the spec names no field for it. Reached only when another warranty for the same pump overlaps. Last element, no connector.</description>
+        <name>Overlap_Error</name>
+        <label>Overlap Error</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <customErrorMessages>
+            <errorMessage
+      >This warranty&apos;s dates overlap another warranty for the same pump.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description
+    >Checks whether Get_Overlapping_Warranty found a record. Found: go to Overlap_Error. Not found: the Flow ends and the save stands.</description>
+        <name>Overlap_Found</name>
+        <label>Overlap Found?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>No Overlap</defaultConnectorLabel>
+        <rules>
+            <name>Overlap_Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference
+        >Get_Overlapping_Warranty</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Overlap_Error</targetReference>
+            </connector>
+            <label>Overlap Exists</label>
+        </rules>
+    </decisions>
+    <description
+  >Stops a warranty save when its dates overlap another warranty for the same pump (WC-1). Record-triggered after save, so it sees every warranty, those saved in the same operation included. System context without sharing (design 5.5). Reads only.</description>
+    <environments>Default</environments>
+    <interviewLabel
+  >Warranty AfterSave Validate {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Warranty AfterSave Validate</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description
+    >One query, first record only, Id only: another warranty for the same pump, not this one, that starts on or before this End Date and ends on or after this Start Date. Touching dates count as overlap.</description>
+        <name>Get_Overlapping_Warranty</name>
+        <label>Get Overlapping Warranty</label>
+        <locationX>182</locationX>
+        <locationY>215</locationY>
+        <connector>
+            <targetReference>Overlap_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Pump__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Pump__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Start_Date__c</field>
+            <operator>LessThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Record.End_Date__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>End_Date__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Record.Start_Date__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Warranty__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <description
+    >Runs after a warranty is saved, only when it is new or its Pump, Start Date or End Date changed. Other edits do not start the Flow.</description>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Overlapping_Warranty</targetReference>
+        </connector>
+        <filterFormula
+    >OR(ISNEW(), ISCHANGED({!$Record.Pump__c}), ISCHANGED({!$Record.Start_Date__c}), ISCHANGED({!$Record.End_Date__c}))</filterFormula>
+        <object>Warranty__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Agents_Edit_Warranties</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description
+    >Service agents maintain every warranty, whoever created it. Editing also needs the Edit object permission in Claims_Agent.</description>
+        <label>Agents Edit Warranties</label>
+        <sharedTo>
+            <role>Service_Agent</role>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers />
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Active__c</fullName>
+    <description
+  >Ticked while today is on or between Start Date and End Date, both days included. Calculated with TODAY(), not stored. Both dates are required at field level, so the formula never sees a blank.</description>
+    <formula
+  >AND(Start_Date__c &lt;= TODAY(), End_Date__c &gt;= TODAY())</formula>
+    <inlineHelpText
+  >Ticked while today is between the start and end dates.</inlineHelpText>
+    <label>Active</label>
+    <type>Checkbox</type>
+</CustomField>
