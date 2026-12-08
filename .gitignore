@@ -49,3 +49,6 @@ $RECYCLE.BIN/
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Local copies of third-party reference documents (copyrighted, not for a public repo)
+reference/

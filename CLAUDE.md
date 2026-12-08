@@ -15,6 +15,7 @@ Salesforce DX project for the Warranty Claims course app. This file covers how t
 - `manifest/package.xml` lists code types only (Apex, Visualforce, Aura, LWC, static resources). Do not use it for objects or fields.
 - Scope:the business requirements in `docs/requirements/business-requirements.md`, the solution design in `docs/design/` and the story folders in `specs/<KEY>-<name>/`. Build nothing beyond them.
 - Base permission set: `Claims_Base`. Every new field is added to it in the same change.
+- Metadata API guide: reference/api_meta.txt (not in git, v68.0). Search it, never read it whole.
 
 ## Commands (confirmed on 2026-12-05; recheck with `--help` after CLI upgrades)
 
