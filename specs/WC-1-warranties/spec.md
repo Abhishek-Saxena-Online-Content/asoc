@@ -1,4 +1,4 @@
-Status: Approved
+Status: Approved. Criterion 27 amended 2026-12-08 at the user's request after deployment validation (4.4).
 
 # WC-1: Warranties recorded against each pump, with valid dates
 
@@ -81,7 +81,7 @@ Each criterion is checked by an automated test unless it says otherwise. "Agent"
 
 ### 2.5 Quality and delivery
 
-27. The object and every field, the validation rule, the Flow and its elements have descriptions.
+27. The object and every field, the validation rule, the Flow and its elements have descriptions, except the Flow's Start element, which Salesforce doesn't allow to have one (4.4).
 28. `TestDataFactory` is a small `@IsTest` helper that creates synthetic accounts, pumps and warranties for this and later stories. Tests use no existing org data.
 29. Tests follow testing.md: positive, negative, boundary (equal dates, adjacent and touching warranties), bulk of 200, and permission cases for the agent and the reader.
 30. Test users have the profile "Minimum Access - Salesforce", looked up by name, so all their access comes from the permission sets under test. A read-only query on 2026-12-07 confirmed the profile exists in `asoc`. If it is ever missing, tests use "Standard User" instead and rely on no profile to deny any access.
@@ -136,3 +136,7 @@ The overlap tests (criteria 7 to 13) exercise a record-triggered Flow, which run
 4. Run the tests in the org.
 
 A deployment validation that runs the overlap tests would fail while the Flow is inactive, so it is not used as a gate for this story.
+
+### 4.4 Change after deployment validation (2026-12-08)
+
+Criterion 27 no longer asks for a description on the Flow's Start element. Salesforce doesn't allow one: the deployment validation of 2026-12-08 rejected the Flow with "You can't set name, label or description on FlowStart". The Metadata API guide lists `description` among the fields Start inherits, so the limit was found only by validation. The entry condition is readable in the Start element's formula. Changed at the user's request; plan section 10 has the detail.

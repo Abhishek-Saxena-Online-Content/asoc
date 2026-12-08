@@ -3,7 +3,7 @@
     <caseAccessLevel>Edit</caseAccessLevel>
     <contactAccessLevel>Edit</contactAccessLevel>
     <description
-  >Service agents. Under Claims Manager. Sharing rule Agents_Edit_Warranties gives this role Read/Write on all warranties.</description>
+  >Service agents. Under Claims Manager. Edit all warranties via the sharing rule.</description>
     <mayForecastManagerShare>false</mayForecastManagerShare>
     <name>Service Agent</name>
     <opportunityAccessLevel>Edit</opportunityAccessLevel>

@@ -109,8 +109,6 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <description
-    >Runs after a warranty is saved, only when it is new or its Pump, Start Date or End Date changed. Other edits do not start the Flow.</description>
         <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>

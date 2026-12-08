@@ -3,7 +3,7 @@
     <caseAccessLevel>Edit</caseAccessLevel>
     <contactAccessLevel>Edit</contactAccessLevel>
     <description
-  >Claims managers. Above Service Agent, so managers see their agents&apos; records through the hierarchy.</description>
+  >Claims managers. Above Service Agent; see agents&apos; records through the hierarchy.</description>
     <mayForecastManagerShare>false</mayForecastManagerShare>
     <name>Claims Manager</name>
     <opportunityAccessLevel>Edit</opportunityAccessLevel>

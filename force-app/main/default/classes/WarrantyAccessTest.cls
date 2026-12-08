@@ -62,11 +62,25 @@ private with sharing class WarrantyAccessTest {
     .Id;
   }
 
-  private static void assertAccessDenied(DmlException e) {
+  // Record access: the user has the object permission but no edit access to this record.
+  private static void assertRecordAccessDenied(DmlException e) {
     Assert.areEqual(
-      StatusCode.INSUFFICIENT_ACCESS_OR_READONLY,
+      StatusCode.INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY,
       e.getDmlType(0),
-      'Expected an access denial, got: ' + e.getMessage()
+      'Expected a record access denial, got: ' + e.getMessage()
+    );
+  }
+
+  // Object permission: user-mode DML without the object permission throws a TypeException,
+  // not a DmlException (seen in deployment validation, 2026-12-08).
+  private static void assertObjectPermissionDenied(
+    TypeException e,
+    String operation
+  ) {
+    Assert.areEqual(
+      'DML operation ' + operation + ' not allowed on Warranty__c',
+      e.getMessage(),
+      'Expected the missing ' + operation + ' permission to stop the change'
     );
   }
 
@@ -184,9 +198,10 @@ private with sharing class WarrantyAccessTest {
       FROM Warranty__c
       WHERE Id = :warranty.Id
     ];
+    // {00000} is a minimum of five digits; tests may number past 99999.
     Assert.isTrue(
-      Pattern.matches('WTY-\\d{5}', stored.Name),
-      'Expected a name in the form WTY-00001, got ' + stored.Name
+      Pattern.matches('WTY-\\d{5,}', stored.Name),
+      'Expected WTY- and at least five digits, got ' + stored.Name
     );
     Assert.areEqual(
       agent.Id,
@@ -246,7 +261,7 @@ private with sharing class WarrantyAccessTest {
           'A Finance Controller with the agent permissions should not edit another user\'s warranty'
         );
       } catch (DmlException e) {
-        assertAccessDenied(e);
+        assertRecordAccessDenied(e);
       }
     }
     Test.stopTest();
@@ -270,8 +285,8 @@ private with sharing class WarrantyAccessTest {
       try {
         Database.delete(warranty, AccessLevel.USER_MODE);
         Assert.fail('An agent should not delete a warranty');
-      } catch (DmlException e) {
-        assertAccessDenied(e);
+      } catch (TypeException e) {
+        assertObjectPermissionDenied(e, 'DELETE');
       }
     }
     Test.stopTest();
@@ -358,14 +373,14 @@ private with sharing class WarrantyAccessTest {
       try {
         Database.insert(newWarranty, AccessLevel.USER_MODE);
         Assert.fail('A reader should not create a warranty');
-      } catch (DmlException e) {
-        assertAccessDenied(e);
+      } catch (TypeException e) {
+        assertObjectPermissionDenied(e, 'INSERT');
       }
       try {
         Database.update(change, AccessLevel.USER_MODE);
         Assert.fail('A reader should not edit a warranty');
-      } catch (DmlException e) {
-        assertAccessDenied(e);
+      } catch (TypeException e) {
+        assertObjectPermissionDenied(e, 'UPDATE');
       }
     }
     Test.stopTest();

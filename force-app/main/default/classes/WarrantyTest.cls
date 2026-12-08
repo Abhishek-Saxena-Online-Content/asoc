@@ -7,6 +7,7 @@
 @IsTest
 private with sharing class WarrantyTest {
   private static final String END_BEFORE_START_MESSAGE = 'End date must be on or after the start date.';
+  private static final String BASE_PERMISSION_SET = 'Claims_Base';
   private static final Date START_DATE = Date.newInstance(2026, 1, 1);
   private static final Date END_DATE = Date.newInstance(2026, 12, 31);
 
@@ -57,11 +58,12 @@ private with sharing class WarrantyTest {
     insert warranty;
     Test.stopTest();
 
-    // Auto numbers continue from the org's sequence in tests, so the pattern is checked, not WTY-00001.
+    // Tests don't start the auto number at 1, so the pattern is checked, not WTY-00001.
+    // {00000} is a minimum of five digits; tests may number past 99999.
     String name = [SELECT Name FROM Warranty__c WHERE Id = :warranty.Id].Name;
     Assert.isTrue(
-      Pattern.matches('WTY-\\d{5}', name),
-      'Expected a name in the form WTY-00001, got ' + name
+      Pattern.matches('WTY-\\d{5,}', name),
+      'Expected WTY- and at least five digits, got ' + name
     );
   }
 
@@ -205,9 +207,15 @@ private with sharing class WarrantyTest {
     );
   }
 
-  // Criterion 5
+  // Criterion 5. Active is read as a Claims_Base user: the deploying admin has no access to
+  // the new field, and no profile is changed to give it.
   @IsTest
   static void activeFollowsToday() {
+    User reader = TestDataFactory.createUser(
+      null,
+      null,
+      new List<String>{ BASE_PERMISSION_SET }
+    );
     List<Asset> pumps = TestDataFactory.createPumps(
       TestDataFactory.createAccounts(1),
       5
@@ -251,9 +259,12 @@ private with sharing class WarrantyTest {
     insert warranties;
     Test.stopTest();
 
-    Map<Id, Warranty__c> stored = new Map<Id, Warranty__c>(
-      [SELECT Id, Is_Active__c FROM Warranty__c]
-    );
+    Map<Id, Warranty__c> stored;
+    System.runAs(reader) {
+      stored = new Map<Id, Warranty__c>(
+        [SELECT Id, Is_Active__c FROM Warranty__c WITH USER_MODE]
+      );
+    }
     for (Integer i = 0; i < warranties.size(); i++) {
       Assert.areEqual(
         expected[i],
