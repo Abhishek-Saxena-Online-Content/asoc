@@ -4,6 +4,7 @@ Salesforce DX project for the Warranty Claims course app. This file covers how t
 
 ## Project facts
 
+- Repository visibility: the GitHub repository is public.
 - Package directory: `force-app/main/default`, no namespace. API version: `sourceApiVersion` in sfdx-project.json. Never guess it or change it without agreement.
 - Target org: alias `asoc`, a Developer Edition used only for this course. It is the only org this project may change. Always pass `--target-org asoc`, even though it is the default org.
 - Verify the org before the first org operation in each session:
