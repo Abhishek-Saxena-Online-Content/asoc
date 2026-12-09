@@ -397,6 +397,6 @@ The WC-1 classes are tests only, so there is no WC-1 code coverage; the coverage
 ### 11.6 Manual checks, not done, not verified
 
 - Manual checks 5.1 (run mode and entry formula of the active Flow), 5.2 (Warranties related list on both pumps) and 5.3 (Warranty Claims in the App Launcher) were done by the user on 2026-12-09, who reported them complete. They are the user's report: the results were not shown to me in detail, and I did not independently re-check them. Criterion 12 rests on 5.1; the overlap tests ran as the administrator.
-- Step 10 clean-up: warranties A and C, both pumps and the Account remain in `asoc`; deleting them needs authorisation.
+- Step 10 clean-up: done on 2026-12-09, authorised. Warranties A and C, both pumps and the Account were deleted in that order; read-only counts afterwards show none left. They sit in the recycle bin for 15 days. `asoc` holds no WC-1 data.
 - Required after delivery, not done: assign the Service Agent role and `Claims_Agent_Group` to agents, `Claims_Base` to other users. Until then no one but the administrator sees the app.
 - Nothing pushed, no pull request.
