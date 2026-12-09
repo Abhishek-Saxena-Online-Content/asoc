@@ -1,6 +1,6 @@
 # Metadata Standard
 
-For objects, fields, validation rules, record types, list views, permission sets, layouts, Lightning pages, tabs, apps and custom metadata. Read with `docs/standards/security.md` and `docs/standards/testing.md`. Flows are covered in `docs/standards/flow.md`.
+For objects, fields, validation rules, record types, list views, permission sets, roles, layouts, Lightning pages, tabs, apps and custom metadata. Read with `docs/standards/security.md` and `docs/standards/testing.md`. Flows are covered in `docs/standards/flow.md`.
 
 ## Source format: exact folders and suffixes
 
@@ -48,6 +48,7 @@ Folder names and suffixes are case-sensitive. A wrong case can deploy "successfu
 - Never edit profiles. Grant access with focused permission sets, grouped into permission set groups for personas.
 - Every new field is added to the project's base permission set in the same change. A field nobody can see is not done.
 - Fields required at field level, including master-detail fields, take no field permissions. Including them fails the deploy.
+- A role's `description` is at most 80 characters. The org stores it in `UserRole.RollupDescription`, and a longer one fails the deploy with "Value too long for field: RollupDescription maximum length is:80". The Metadata API guide gives no limit (found at API 68.0, WC-1).
 - Read the diff of every permission set change line by line.
 
 ## Pages and apps

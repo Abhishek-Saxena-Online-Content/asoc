@@ -34,6 +34,7 @@ For record-triggered, screen, autolaunched, scheduled and event-triggered Flows,
 ## Structure
 
 - Give the Flow and every element descriptive API names and labels. Descriptions explain the purpose, non-obvious conditions, privilege assumptions and dependencies, not just the label again.
+- The Start element is the exception: it takes no `name`, `label` or `description`. Deployment rejects them with "You can't set name, label or description on FlowStart", although the Metadata API guide lets Start inherit `description` (found at API 68.0, WC-1). Put what the Start element does in its entry conditions, or in the Flow's description.
 - Keep the main path readable. Decisions and formulas clarify logic; they never hide excessive branching.
 - Use subflows only for genuinely reusable or separately understandable logic, each with defined inputs, outputs, null handling, errors and side effects. No one-element wrappers.
 - Expose only the variables meant as inputs and outputs.

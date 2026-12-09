@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_Date__c</fullName>
+    <description
+  >Last day of cover, inclusive. Required. Must be on or after Start Date (validation rule End_Date_After_Start_Date). Used by Active and by the overlap check in Flow Warranty_AfterSave_Validate.</description>
+    <inlineHelpText
+  >Last day of cover. A pump that fails after this date is not covered.</inlineHelpText>
+    <label>End Date</label>
+    <required>true</required>
+    <type>Date</type>
+</CustomField>

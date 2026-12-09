@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_Date__c</fullName>
+    <description
+  >First day of cover. Required. Used by Active, by validation rule End_Date_After_Start_Date and by the overlap check in Flow Warranty_AfterSave_Validate.</description>
+    <inlineHelpText>First day of cover.</inlineHelpText>
+    <label>Start Date</label>
+    <required>true</required>
+    <type>Date</type>
+</CustomField>
