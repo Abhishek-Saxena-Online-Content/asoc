@@ -6,6 +6,8 @@ Approved: PO, 2026-12-10
 
 History: 2026-12-10, amended with the PO's answers recorded in `projects/WC/WC-2-claims/plan.md` section 8 (Q1, Q7, Q11, P1, P4, P13 and P16): rule 9, criteria 2, 3, 12, 22, 29 and 35, the new criterion 46, section 3.7, section 4 and D3. The Source line corrected (Q17). Back to Draft for the PO's approval, and approved again by the PO the same day.
 
+History: 2026-12-10, amended with the PO's answer to P17 in `projects/WC/WC-2-claims/plan.md` section 8: criterion 35 and the "When" of section 3.7's owner message. Back to Draft for the PO's approval, and approved again by the PO the same day.
+
 Source: `projects/WC/stories.md` (the WC-2 row), `projects/WC/requirements.md` (sections 3 to 6 and 10) and `projects/WC/design.md` (sections 2.4, 4.2, 4.3, 5 and 7, and the answers OQ-2, OQ-5, OQ-6, OQ-25 and OQ-26 in section 11).
 
 Depends on: WC-1 (warranties recorded against each pump), merged.
@@ -103,7 +105,7 @@ Added after review (Q9):
 32. An agent can't see or open a claim filed by another agent, from the Claims tab, the pump's page, a search or a direct link.
 33. The agent's manager can see every claim filed by the agents in their team, including its photos.
 34. The service head can see every claim.
-35. The claim's owner, another agent, the agent's manager and the service head can't hand a claim to someone else. Anyone of them who tries sees "A claim stays with the agent who filed it.", and the owner stays the agent who filed it.
+35. The claim's owner, another agent, the agent's manager and the service head can't hand a claim to someone else; the owner stays the agent who filed it. Anyone who can edit the claim and tries sees "A claim stays with the agent who filed it."
 36. No agent, including the claim's owner, and no manager or service head can remove a claim. Administrators can (rule 11).
 37. Every user of the app can still read every warranty, as in WC-1, so an agent can see which warranty a claim was given.
 
@@ -121,15 +123,15 @@ Added after the plan's questions (Q1, P16):
 
 ### 3.7 Messages
 
-| Where                   | When                                                          | Exact wording                                                                                    |
-| ----------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Failure date            | The failure date is later than today                          | The failure date can't be in the future.                                                         |
-| Claim amount            | A claim amount of zero or less is entered                     | Enter a claim amount greater than zero.                                                          |
-| Warranty                | The warranty belongs to a different pump                      | The warranty must belong to the claim's pump.                                                    |
-| Failure date            | The failure date is blank                                     | The platform's standard "required" message.                                                      |
-| Failure date help text  | Always available on the failure date                          | The date the pump failed. Used to check warranty cover. The warranty is filled in when you save. |
-| After File Claim        | The claim is saved                                            | Claim saved. Add photos on the claim page.                                                       |
-| Top of the claim's page | Anyone but an administrator tries to change the claim's owner | A claim stays with the agent who filed it.                                                       |
+| Where                   | When                                                                                           | Exact wording                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Failure date            | The failure date is later than today                                                           | The failure date can't be in the future.                                                         |
+| Claim amount            | A claim amount of zero or less is entered                                                      | Enter a claim amount greater than zero.                                                          |
+| Warranty                | The warranty belongs to a different pump                                                       | The warranty must belong to the claim's pump.                                                    |
+| Failure date            | The failure date is blank                                                                      | The platform's standard "required" message.                                                      |
+| Failure date help text  | Always available on the failure date                                                           | The date the pump failed. Used to check warranty cover. The warranty is filled in when you save. |
+| After File Claim        | The claim is saved                                                                             | Claim saved. Add photos on the claim page.                                                       |
+| Top of the claim's page | Someone who can edit the claim, other than an administrator, tries to change the claim's owner | A claim stays with the agent who filed it.                                                       |
 
 ## 4. Out of scope
 
@@ -191,5 +193,7 @@ Amended, 2026-12-10, from the PO's answers in `projects/WC/WC-2-claims/plan.md` 
 - P4: criterion 29. The stages are shown in the order Draft, Submitted, Approved, Closed, Rejected.
 - P13: criterion 12 applies to screens only. An agent can still create a claim another way, for example with a data tool (plan section 6).
 - Q17: the Source line.
+
+Amended, 2026-12-10, from the PO's answer to P17 in `projects/WC/WC-2-claims/plan.md` section 8: criterion 35 and section 3.7. All four people are still refused and the owner is unchanged; the message is shown only to those who can edit the claim. In this story that is the owner: another agent can't see the claim (criterion 32), and the manager and the service head can only read it, so they are refused with the platform's own message. QA still confirms the wording.
 
 The plan records the answers to Q2, Q4, Q12 to Q14 and Q16. None of them changes a criterion. Q3 (test users) is still open for the tech lead and changes no criterion.
