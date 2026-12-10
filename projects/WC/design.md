@@ -18,6 +18,8 @@ Decisions taken in review, 2026-12-06:
 - **Supplier calls:** at most 10 calls per job run, held as an admin setting in custom metadata.
 - **Open questions:** all 27 answered on 2026-12-06. The answers are in section 11 and applied throughout.
 
+History: 2026-12-10, sections 5.7 and 14 added, and section 11's heading renamed from "Questions and answers", to match `templates/sdd-design.md`. Structure only: no design content, numbering or Status changed. How the rest maps to the template is in `project.md`.
+
 ## Contents
 
 1. [Design summary](#1-design-summary)
@@ -30,9 +32,10 @@ Decisions taken in review, 2026-12-06:
 8. [Reporting](#8-reporting)
 9. [Settings an admin can change](#9-settings-an-admin-can-change)
 10. [Which story builds what](#10-which-story-builds-what)
-11. [Questions and answers](#11-questions-and-answers)
+11. [Questions and decisions](#11-questions-and-decisions)
 12. [Org facts to verify](#12-org-facts-to-verify)
 13. [Constitution check](#13-constitution-check)
+14. [Volumes and limits](#14-volumes-and-limits)
 
 ## 1. Design summary
 
@@ -481,6 +484,10 @@ Each item is kept to the smallest scope, and its reason is recorded where shown.
 - The supplier receives part numbers, the claim number and the return request number. It never receives customer details.
 - Logs and stored error text never contain payloads or credentials.
 
+### 5.7 Users and licences
+
+None: written before this template.
+
 ## 6. Supplier integration
 
 ### 6.1 Connection
@@ -761,7 +768,7 @@ Custom metadata records are deployable and kept in source (metadata.md). If an a
 
 Moved to `projects/WC/stories.md`.
 
-## 11. Questions and answers
+## 11. Questions and decisions
 
 The requirements left these 27 points open. All were answered on 2026-12-06, and the answers are applied throughout this document. No questions remain open.
 
@@ -827,3 +834,7 @@ None of these was checked for this design. Each story's plan checks the facts it
 | 10. Explicit target, explicit authorisation | This document creates nothing in the org. Deployment, activation, credential entry and assignments are separate, authorised steps.                                                                               |
 | 11. Synthetic data only                     | The wireframes and sample values are synthetic. The supplier receives no customer details.                                                                                                                       |
 | 12. Evidence over claims                    | Section 12 lists what is unverified.                                                                                                                                                                             |
+
+## 14. Volumes and limits
+
+None: written before this template.
