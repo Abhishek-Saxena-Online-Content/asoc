@@ -1,4 +1,6 @@
-Status: Draft
+Status: Approved
+
+Approved: Architect, 2026-12-10
 
 # Warranty Claims: solution design
 
@@ -20,7 +22,7 @@ Decisions taken in review, 2026-12-06:
 
 History: 2026-12-10, sections 5.7 and 14 added, and section 11's heading renamed from "Questions and answers", to match `templates/sdd-design.md`. Structure only: no design content, numbering or Status changed. How the rest maps to the template is in `project.md`.
 
-History: 2026-12-10, amended for WC-2, from `projects/WC/WC-2-claims/spec.md` (Approved) and decision record `projects/WC/decisions/0003-claim-owner-fixed-except-reassign.md` (Approved), with two answers recorded only in `projects/WC/WC-2-claims/plan.md` (Draft), P3 and P6. Sections 2.4, 3, 4.1, 5.1, 5.4, 7, 7.1 to 7.3, 11, 12 and 13 changed; section 11 lists each change and two new questions. Back to Draft for the architect's approval.
+History: 2026-12-10, amended for WC-2, from `projects/WC/WC-2-claims/spec.md` (Approved) and decision record `projects/WC/decisions/0003-claim-owner-fixed-except-reassign.md` (Approved), with two answers recorded only in `projects/WC/WC-2-claims/plan.md` (Draft), P3 and P6. Sections 2.4, 3, 4.1, 5.1, 5.4, 7, 7.1 to 7.3, 11, 12 and 13 changed; section 11 lists each change and two new questions. Back to Draft for the architect's approval, and approved again by the architect the same day.
 
 ## Contents
 
