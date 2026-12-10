@@ -68,6 +68,6 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 ## Done
 
 - The change meets the constitution and every standard read. Tests are added or updated, and the available checks have run within authorised scope.
-- The report keeps four results apart: local checks; org test runs, and whether they exercised the changed code or what was already deployed; deployment validation; and deployment.
-- It lists required permissions and assignments, manual setup, activation steps, deployment order and rollback limits, and states what was not verified.
+- Four results are kept apart. `build.md` records local checks, deployment validation and deployment. `test.md` records org test runs, and whether they exercised the changed code or what was already deployed.
+- The story's report lists required permissions and assignments, manual setup, activation steps, deployment order and rollback limits, and states what was not verified.
 - Durable knowledge (confirmed commands, decisions) goes into this file, `docs/` or the project's `project.md`. Temporary task notes do not.
