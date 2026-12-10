@@ -1,6 +1,6 @@
 # Checklist: spec
 
-<!-- With sdd-common.md. The PO approves. In review, the tech lead checks items 9 and 10, and QA checks items 4 to 8. Neither approves. -->
+<!-- With sdd-common.md. The PO approves. In review, the tech lead checks items 9 and 10, and QA checks items 4 to 8, 13 and 14. Neither approves. -->
 
 1. Business only: no objects, fields, API names, components, metadata or Salesforce feature names.
 2. The story sentence names a role from the requirements, a capability and a benefit.
