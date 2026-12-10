@@ -1,8 +1,10 @@
-Status: Approved. First approved 2026-12-08; amended and re-approved the same day after the check against the Metadata API Developer Guide (section 9). Amended again the same day at the user's request after deployment validation (section 10). Results: section 11.
+Status: Approved
+
+History: first approved 2026-12-08; amended and re-approved the same day after the check against the Metadata API Developer Guide (section 9). Amended again the same day at the user's request after deployment validation (section 10). Results moved to `report.md` on 2026-12-10.
 
 # WC-1 plan: Warranties recorded against each pump, with valid dates
 
-Built from `specs/WC-1-warranties/spec.md` (Approved). Every component and test here traces to that spec, and through it to `docs/design/solution-design.md`. Nothing is built, retrieved or deployed until this plan is approved.
+Built from `projects/WC/WC-1-warranties/spec.md` (Approved). Every component and test here traces to that spec, and through it to `projects/WC/design.md`. Nothing is built, retrieved or deployed until this plan is approved.
 
 Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/standards/testing.md`, `docs/standards/metadata.md`, `docs/standards/flow.md` and `docs/standards/apex.md` (for the test classes). For the Flow, and for metadata types without a usable retrieved sample, the Metadata API Developer Guide for 68.0 (`reference/api_meta.txt`, not in git; see 2.5). `docs/standards/lwc.md` does not apply: WC-1 has no components.
 
@@ -29,7 +31,7 @@ These run after you approve the plan, before any metadata is written. None chang
 
 ### 2.0 Identity and version
 
-1. Org identity, as CLAUDE.md requires: `sf data query --query "SELECT Id, OrganizationType, IsSandbox FROM Organization" --target-org asoc`. Expect an Id starting `00Dg800000OqfR3` and `Developer Edition`; otherwise stop all org work.
+1. Org identity, as CLAUDE.md requires: `sf data query --query "SELECT Id, OrganizationType, IsSandbox FROM Organization" --target-org asoc`. Expect the Id recorded in `projects/WC/project.local.md` (not committed) and `Developer Edition`; otherwise stop all org work.
 2. Org API version: `sf org display --target-org asoc`, to confirm the org serves 68.0 or later.
 
 ### 2.1 Custom Error in an after-save Flow at 68.0
@@ -341,62 +343,6 @@ Step 4, with the user's authorisation: commit `fd0d8d5` deployed without tests (
 7. **App checks moved out of Apex (option A, agreed 2026-12-08).** `AppDefinition` lists only the apps the querying user can open (27 of the org's 34 for the admin, without Warranty Claims), and `describeTabs` under `runAs` didn't show the app to the reader either. `baseGrantsAppTabAndRead` now asserts that `Claims_Base` grants exactly one app, and `appAndTabVisibleToReader` is removed. Which app it is, and the app's tabs (criterion 23), are checked read-only in the org (4.5); both passed on 2026-12-08. That a user sees the app is the manual check in 5.3.
 8. **Administrator assignment.** At the user's request, `Claims_Base` and `Claims_Agent` were assigned to the user's own administrator user in `asoc` on 2026-12-08. Their profile already gives full access to Warranty (Modify All Data); the permission sets add the app, the Warranties tab and read access to Active. No administrator permission set was created: it would add no access and would break criterion 20.
 
-## 11. Results (2026-12-08 and 2026-12-09)
+## 11. Results
 
-Kept apart as CLAUDE.md asks: local checks, deployment validation, deployment, and org test runs. Record IDs are not listed; job and run IDs are. Branch `feature/WC-1-warranties`, commits `7bfd596` (layout as retrieved), `50ac05d` (build), `fd0d8d5` (validation fixes), `d69beeb` (app tests). Nothing pushed.
-
-### 11.1 Local checks
-
-| Check                                 | Result                                                                                                                                                                        |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Prettier on changed files             | Pass, and on every commit through the pre-commit hook.                                                                                                                        |
-| `npm run prettier:verify`             | Fails on the same 93 files as before the story (pre-existing, none is WC-1).                                                                                                  |
-| `npm run lint`                        | Exits 2: no Aura or LWC JavaScript in the repository (pre-existing).                                                                                                          |
-| Code Analyzer 5.16.0                  | Only `ApexUnitTestClassShouldHaveRunAs` (severity 4): 7 in `WarrantyAccessTest`, 6 in `WarrantyTest`. Accepted: the tests run as users in `System.runAs` through the factory. |
-| Criterion 22, no profile change       | Pass: no `profiles/` file in the branch's diff against `main`.                                                                                                                |
-| Criterion 27, descriptions            | Pass: object, 4 fields, validation rule, Flow and its 3 elements. The Start element has none, by design (section 10).                                                         |
-| Criterion 32, no IDs, URLs, addresses | Pass on 2026-12-09: 26 files searched, no hits.                                                                                                                               |
-
-### 11.2 Deployment validation (check-only, nothing persisted)
-
-| Job                  | Components | Tests           | Outcome                                                                                                            |
-| -------------------- | ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `0Afg800000P9h5mCAB` | 19 of 23   | None ran        | Failed: Flow Start description; two role descriptions over 80 characters; sharing rule (role missing as a result). |
-| `0Afg800000P9NexCAF` | 23 of 23   | 14 of 22 passed | Failed: 8 tests (auto-number digits, three denial signals, Active read, two app tests).                            |
-| `0Afg800000PASB7CAP` | 23 of 23   | 20 of 22 passed | Failed: the two app tests only.                                                                                    |
-
-Validation settled the guide's open points: `recordTriggerType` `CreateAndUpdate` on an after-save Flow, a Custom Error with no connector, `errorDisplayField` `End_Date__c`, the Asset related list and column names, `allInternalUsers`, and the order of `sharedTo` and `sharedFrom` were all accepted.
-
-### 11.3 Deployment
-
-| Job                  | What                                                | Outcome                                                    |
-| -------------------- | --------------------------------------------------- | ---------------------------------------------------------- |
-| `0Afg800000PAYJmCAP` | Step 4: 23 components of commit `fd0d8d5`, no tests | Succeeded: 22 created, Asset layout changed, nothing else. |
-| `0Afg800000PAdRVCA1` | `WarrantyAccessTest` of commit `d69beeb`, no tests  | Succeeded: that one class.                                 |
-
-Read-only after-checks: Flow version 1 deployed as Draft; `Claims_Agent_Group` status Updated; the platform created "Warranty Layout"; `Claims_Base` grants exactly one app, `Warranty_Claims` (criterion 19); the deployed app matches the source, with tabs Accounts, Assets, Warranties, Reports and Dashboards (criterion 23).
-
-### 11.4 Org test runs (against deployed code)
-
-| Run               | Classes                                      | Result                                                                                                                                   |
-| ----------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `707g800001374B7` | `WarrantyTest`, `WarrantyAccessTest`         | 20 of 22: the two app tests failed (section 10, item 7).                                                                                 |
-| `707g80000135XsM` | The same, after option A                     | 21 of 21 passed (`appAndTabVisibleToReader` removed).                                                                                    |
-| `707g8000013RIJh` | All three, with the Flow active (2026-12-09) | 32 of 32 passed: `WarrantyTest` 7, `WarrantyOverlapTest` 11, `WarrantyAccessTest` 14. Includes the bulk of 200 and the in-batch overlap. |
-
-The WC-1 classes are tests only, so there is no WC-1 code coverage; the coverage in the result belongs to other classes. The overlap tests assert the spec's message but no status code, so the status code Apex sees for the Custom Error is not recorded.
-
-### 11.5 Org changes after deployment
-
-- **Assignments (2026-12-08, authorised):** `Claims_Base` and `Claims_Agent` to the user's own administrator user (section 10, item 8). No other user.
-- **Synthetic data (2026-12-08, authorised):** one Account, "WC-1 Debug Pump 1" and "WC-1 Debug Pump 2", and warranties A (`WTY-00001`, Pump 1, 1 Jan to 31 Dec 2026), B (`WTY-00002`, Pump 1, 1 Jun 2026 to 31 May 2027, overlapping A while the Flow was Draft) and C (`WTY-00003`, Pump 2, same dates as B). The read-back showed all three Active. `WTY-00001` for the first record confirms criterion 1 on a real record.
-- **Debug run (step 6, by the user in Flow Builder):** B found A and showed the spec's error message; C ended without an error. The user confirmed all three checks.
-- **Warranty B deleted (2026-12-09, authorised).** A and C remain.
-- **Flow activated:** version 1 became active on 2026-12-09 at 09:30 UTC, done by the user in Flow Builder. A read-only check confirmed it is the version deployed in step 4. The source file stays Draft.
-
-### 11.6 Manual checks, not done, not verified
-
-- Manual checks 5.1 (run mode and entry formula of the active Flow), 5.2 (Warranties related list on both pumps) and 5.3 (Warranty Claims in the App Launcher) were done by the user on 2026-12-09, who reported them complete. They are the user's report: the results were not shown to me in detail, and I did not independently re-check them. Criterion 12 rests on 5.1; the overlap tests ran as the administrator.
-- Step 10 clean-up: done on 2026-12-09, authorised. Warranties A and C, both pumps and the Account were deleted in that order; read-only counts afterwards show none left. They sit in the recycle bin for 15 days. `asoc` holds no WC-1 data.
-- Required after delivery, not done: assign the Service Agent role and `Claims_Agent_Group` to agents, `Claims_Base` to other users. Until then no one but the administrator sees the app.
-- Nothing pushed, no pull request.
+Moved to `report.md` beside this plan.

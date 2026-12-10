@@ -1,8 +1,10 @@
-Status: Approved. Criterion 27 amended 2026-12-08 at the user's request after deployment validation (4.4).
+Status: Approved
+
+History: criterion 27 amended 2026-12-08 at the user's request after deployment validation (4.4).
 
 # WC-1: Warranties recorded against each pump, with valid dates
 
-Source: `docs/requirements/business-requirements.md` (sections 4 and 10) and `docs/design/solution-design.md` (approved). This spec covers the WC-1 row of design section 10 and the sections that row points to: 2.3, 3, 4.1, 4.3, 5.1 to 5.5, 7 and 12. Where the design assigns a component to a later story, this spec leaves it out (see Out of scope).
+Source: `projects/WC/requirements.md` (sections 4 and 10) and `projects/WC/design.md` (approved). This spec covers the WC-1 row of `projects/WC/stories.md` (formerly design section 10) and the design sections that row points to: 2.3, 3, 4.1, 4.3, 5.1 to 5.5, 7 and 12. Where the design assigns a component to a later story, this spec leaves it out (see Out of scope).
 
 Depends on: no other story. Later stories build on it: WC-2, WC-3, WC-3b and WC-8 extend Warranty, and every story extends `Claims_Base`.
 

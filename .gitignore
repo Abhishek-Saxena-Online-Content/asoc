@@ -52,3 +52,6 @@ $RECYCLE.BIN/
 
 # Local copies of third-party reference documents (copyrighted, not for a public repo)
 reference/
+
+# Private project facts (org IDs and the like; the repository is public)
+projects/*/project.local.md
