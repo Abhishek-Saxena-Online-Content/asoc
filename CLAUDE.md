@@ -2,6 +2,8 @@
 
 Salesforce DX project for the Warranty Claims course app. This file covers how to work in this repository; the standards it names hold the detail. Respect tool permission controls: report a blocked action, never work around it with another command.
 
+The way of working, from business requirements to the story report, is in `docs/workflow.md`.
+
 ## Project facts
 
 - Repository visibility: the GitHub repository is public.
