@@ -4,6 +4,8 @@ Status: Approved
 
 History: agreed starting point for the course build. Sample data only; no real customer data.
 
+History: 2026-12-10, sections 11 to 14 added to match `templates/sdd-requirements.md`. Structure only: no requirement, rule, numbering or Status changed. How the rest maps to the template is in `project.md`.
+
 ## 1. Background
 
 A pump manufacturer sells pumps to hospitals, housing societies and factories. It does not make every part itself: components come from several suppliers.
@@ -116,3 +118,19 @@ The app is built in eight user stories, one at a time, each on its own branch wi
 | WC-6  | Late claims flagged every night, and the service head's dashboard                                  |
 | WC-7  | Return requests sent to the supplier when a claim closes                                           |
 | WC-8  | Warranty extensions quoted, discounted and approved                                                |
+
+## 11. Features
+
+None: written before this template. Section 10 lists the stories instead.
+
+## 12. Non-functional needs
+
+None: written before this template.
+
+## 13. Constraints and assumptions
+
+None: written before this template.
+
+## 14. Questions and decisions
+
+None: written before this template. The questions the requirements left open, OQ-1 to OQ-27, are answered in `projects/WC/design.md` section 11.

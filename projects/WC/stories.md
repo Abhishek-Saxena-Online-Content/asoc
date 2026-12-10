@@ -8,6 +8,10 @@ Which story builds what. Moved unchanged on 2026-12-10 from section 10 of `proje
 
 Each story still needs its own approved spec and plan before build (constitution principle 2).
 
+History: 2026-12-10, section headings 1 to 4 and 6 added to match `templates/sdd-stories.md`. Structure only: no story, dependency or Status changed. How the columns map to the template is in `project.md`.
+
+## 1. Stories
+
 | Story | Builds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Depends on       |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | WC-1  | Warranty object with Public Read Only sharing, its fields except the total, and `End_Date_After_Start_Date`. Role hierarchy. Sharing rule `Agents_Edit_Warranties`. Flow `Warranty_AfterSave_Validate`, with the overlap check. Warranties related list on the pump page. Warranty tab. The Warranty Claims app. `Claims_Base`, and `Claims_Agent` with its group, granting Warranty access. `TestDataFactory`.                                                                                                                                                                                                                 | None             |
@@ -21,3 +25,19 @@ Each story still needs its own approved spec and plan before build (constitution
 | WC-8  | Warranty Extension object, fields and validation rules. `Extension_Price_Band__mdt` and its records. Discount fields on `Claims_Setting__mdt`. `Warranty_Extension_BeforeSave_Price`. Quote Extension, Customer Accepted and Customer Declined actions. `Warranty_Extension_Discount_Approval`. `Warranty_Extension_AfterSave_ExtendWarranty`. `Warranty__c.Extended_Months__c`, set by that Flow, and the `Extended_Months__c` condition in `End_Date_Changes_Only_By_Extension`.                                                                                                                                              | WC-1, WC-4       |
 
 Each story also adds every new field to `Claims_Base` in the same change, along with its tests per testing.md. Tests include negative, bulk (200 records), permission and repeated-run cases where they apply. Every callout is mocked.
+
+## 2. Foundation stories
+
+None: written before this template.
+
+## 3. Coverage
+
+None: written before this template.
+
+## 4. Sizing notes
+
+None: written before this template.
+
+## 6. Questions and decisions
+
+None: written before this template.
