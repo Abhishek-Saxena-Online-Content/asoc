@@ -140,7 +140,7 @@ Non-example: `if (hasRun) return; hasRun = true;` at the top of the handler. A l
 ```apex
 // Totals must include claims the running user cannot see (Claim__c is Private),
 // so this one aggregate and this one update run without sharing, in system mode.
-// Decision record: docs/decisions/0004-warranty-totals-system-mode.md
+// Decision record: projects/<KEY>/decisions/0004-warranty-totals-system-mode.md
 public without sharing class WarrantyTotals {
   public static void recalculate(Set<Id> warrantyIds) {
     Map<Id, Decimal> totals = new Map<Id, Decimal>();

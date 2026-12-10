@@ -15,7 +15,7 @@ The way of working, from business requirements to the story report, is in `docs/
 - The org has no source tracking. A bare retrieve or deploy fails: always pass `--metadata` or `--source-dir`, plus `--target-org asoc`.
 - `objects/` starts with two standard objects retrieved from the org, Account and Asset. Never deploy a standard object as a whole, or all of `force-app`. Deploy only the components a change touches; for a new field on Asset, deploy the field file, not the object.
 - `manifest/package.xml` lists code types only (Apex, Visualforce, Aura, LWC, static resources). Do not use it for objects or fields.
-- Scope:the business requirements in `docs/requirements/business-requirements.md`, the solution design in `docs/design/` and the story folders in `specs/<KEY>-<name>/`. Build nothing beyond them.
+- Scope:the business requirements in `projects/WC/requirements.md`, the solution design in `projects/WC/design.md`, the story list in `projects/WC/stories.md` and the story folders in `projects/WC/<KEY>-<name>/`. Build nothing beyond them.
 - Base permission set: `Claims_Base`. Every new field is added to it in the same change.
 - Metadata API guide: reference/api_meta.txt (not in git, v68.0). Search it, never read it whole.
 
@@ -47,7 +47,7 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 - Objects, fields, validation rules, permission sets, layouts, pages, custom metadata: `docs/standards/metadata.md`.
 - Cross-technology work: read every standard that applies. An LWC calling Apex needs lwc.md and apex.md.
 - If a standard is missing or unreadable, report its path and pause the affected work. Never invent its content or claim compliance.
-- If a standard conflicts with `docs/constitution.md`, follow the constitution and report the conflict. Departing from a standard needs a decision record in `docs/decisions/`; an exception to the constitution needs one approved by the tech lead.
+- If a standard conflicts with `docs/constitution.md`, follow the constitution and report the conflict. Departing from a standard needs a decision record in the project's decisions folder, which its `project.md` names; an exception to the constitution needs one approved by the tech lead.
 
 ## Working method
 

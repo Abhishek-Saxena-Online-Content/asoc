@@ -20,5 +20,5 @@ The non-negotiable principles for this repository. Every plan is checked against
 - When planning, list the principles the plan touches and confirm each one is met.
 - When a change starts without a plan, check principles 1 to 4 before writing anything: is it in scope, approved, the simplest design, and the only owner of its responsibility?
 - These principles override the standards in `docs/standards/`. A standard that conflicts with them is wrong and is fixed through a pull request.
-- A deliberate exception needs a decision record in `docs/decisions/`, approved by the tech lead before build.
+- A deliberate exception needs a decision record in the project's decisions folder, which its `project.md` names, approved by the tech lead before build.
 - Change this page only through a reviewed pull request.

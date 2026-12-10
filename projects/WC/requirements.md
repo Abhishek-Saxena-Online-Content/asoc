@@ -1,6 +1,8 @@
+Status: Approved
+
 # Warranty Claims: business requirements
 
-Status: agreed starting point for the course build. Sample data only; no real customer data.
+History: agreed starting point for the course build. Sample data only; no real customer data.
 
 ## 1. Background
 
@@ -102,7 +104,7 @@ The service head's dashboard shows:
 
 ## 10. Delivery
 
-The app is built in eight user stories, one at a time, each on its own branch with its own spec, plan and tasks in `specs/<KEY>-<name>/`.
+The app is built in eight user stories, one at a time, each on its own branch with its own spec, plan and tasks in `projects/WC/<KEY>-<name>/`.
 
 | Story | Business outcome                                                                                   |
 | ----- | -------------------------------------------------------------------------------------------------- |
