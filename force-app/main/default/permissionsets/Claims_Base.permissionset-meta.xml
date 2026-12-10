@@ -5,7 +5,27 @@
         <visible>true</visible>
     </applicationVisibilities>
     <description
-  >Base access for everyone who uses the Warranty Claims app: the app, the Warranties tab, Read on Account, Asset and Warranty, and Read on Warranty Active. Each later story adds its own objects and fields.</description>
+  >Base access for every Warranty Claims app user: the app, the Warranties and Claims tabs, Read on Account, Asset, Warranty and Claim, and Read on their non-required fields. Each later story adds its own.</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Claim__c.Claim_Amount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Claim__c.Failure_Description__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Claim__c.Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Claim__c.Warranty__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>Warranty__c.Is_Active__c</field>
@@ -37,9 +57,22 @@
         <allowEdit>false</allowEdit>
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
+        <object>Claim__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
         <object>Warranty__c</object>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+    <tabSettings>
+        <tab>Claim__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
     <tabSettings>
         <tab>Warranty__c</tab>
         <visibility>Visible</visibility>

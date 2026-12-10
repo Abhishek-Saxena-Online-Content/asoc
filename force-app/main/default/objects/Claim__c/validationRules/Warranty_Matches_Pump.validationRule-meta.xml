@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Matches_Pump</fullName>
+    <active>true</active>
+    <description
+  >Refuses a warranty that belongs to another pump (spec rule 3, criterion 22). Runs after Flow Claim_BeforeSave_SetWarranty, so it fires only when someone sets Warranty without changing Pump or Failure Date, which only an administrator can do.</description>
+    <errorConditionFormula
+  >AND(NOT(ISBLANK(Warranty__c)), Warranty__r.Pump__c &lt;&gt; Pump__c)</errorConditionFormula>
+    <errorDisplayField>Warranty__c</errorDisplayField>
+    <errorMessage
+  >The warranty must belong to the claim&apos;s pump.</errorMessage>
+</ValidationRule>

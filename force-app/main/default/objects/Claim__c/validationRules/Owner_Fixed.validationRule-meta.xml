@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Owner_Fixed</fullName>
+    <active>true</active>
+    <description
+  >Keeps each claim with the agent who filed it (spec rule 9, criterion 35). ISCHANGED is false on create. Holders of custom permission Reassign_Claims (Claims_Reassign, administrators only) are exempt (decision record 0003).</description>
+    <errorConditionFormula
+  >AND(ISCHANGED(OwnerId), NOT($Permission.Reassign_Claims))</errorConditionFormula>
+    <errorMessage>A claim stays with the agent who filed it.</errorMessage>
+</ValidationRule>

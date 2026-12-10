@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Lets an administrator move a claim to another service agent, past validation rule Owner_Fixed (WC-2 spec rule 9; decision record 0003). Granted only by permission set Claims_Reassign.</description>
+    <isLicensed>false</isLicensed>
+    <label>Reassign Claims</label>
+</CustomPermission>

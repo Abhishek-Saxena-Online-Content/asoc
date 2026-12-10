@@ -97,6 +97,26 @@ public with sharing class TestDataFactory {
   }
 
   /**
+   * Returns an unsaved claim with only Pump and Failure Date set. Status is left to its default.
+   * @param pumpId the pump (Asset) the claim is for
+   * @param failureDate the date the pump failed
+   * @return the unsaved claim
+   */
+  public static Claim__c newClaim(Id pumpId, Date failureDate) {
+    return new Claim__c(Pump__c = pumpId, Failure_Date__c = failureDate);
+  }
+
+  /**
+   * Inserts the claims and returns them.
+   * @param claims unsaved claims
+   * @return the same claims, now with Ids
+   */
+  public static List<Claim__c> createClaims(List<Claim__c> claims) {
+    insert claims;
+    return claims;
+  }
+
+  /**
    * Inserts an active test user with the minimum-access profile, the given role (or none) and
    * the given permission set group and permission sets (either may be null). The user and the
    * assignments are inserted inside System.runAs of the running user, which keeps this setup
