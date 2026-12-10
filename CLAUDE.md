@@ -1,38 +1,36 @@
-# asoc: Warranty Claims project instructions
+# asoc: repository instructions
 
-Salesforce DX project for the Warranty Claims course app. This file covers how to work in this repository; the standards it names hold the detail. Respect tool permission controls: report a blocked action, never work around it with another command.
+Salesforce DX repository. This file holds the rules for every project in it; the standards it names hold the detail. Each project's own facts are in `projects/<KEY>/project.md`, and its private facts in `projects/<KEY>/project.local.md`, which git ignores. Respect tool permission controls: report a blocked action, never work around it with another command.
 
 The way of working, from business requirements to the story report, is in `docs/workflow.md`.
 
-## Project facts
+## Repository facts
 
-- Repository visibility: the GitHub repository is public.
+- Repository visibility: the GitHub repository is public. Nothing private is committed: no org IDs, URLs, tokens or customer data. Private project facts go in `project.local.md`, and are never copied into a committed file, a commit message or a PR.
 - Package directory: `force-app/main/default`, no namespace. API version: `sourceApiVersion` in sfdx-project.json. Never guess it or change it without agreement.
-- Target org: alias `asoc`, a Developer Edition used only for this course. It is the only org this project may change. Always pass `--target-org asoc`, even though it is the default org.
+- Target org: the project's development org, named by alias in its `project.md`. Always pass `--target-org <alias>`, even when it is the default org. Change no other org.
 - Verify the org before the first org operation in each session:
-  `sf data query --query "SELECT Id, OrganizationType, IsSandbox FROM Organization" --target-org asoc`
-  Expected: Id starting `00Dg800000OqfR3` (the query returns the 18-character form), OrganizationType `Developer Edition`. If either differs, stop org operations and report.
-- The org has no source tracking. A bare retrieve or deploy fails: always pass `--metadata` or `--source-dir`, plus `--target-org asoc`.
-- `objects/` starts with two standard objects retrieved from the org, Account and Asset. Never deploy a standard object as a whole, or all of `force-app`. Deploy only the components a change touches; for a new field on Asset, deploy the field file, not the object.
+  `sf data query --query "SELECT Id, OrganizationType, IsSandbox FROM Organization" --target-org <alias>`
+  Compare the result with the identity the project records: the organisation type in `project.md`, and the Id in `project.local.md`. If either differs, or `project.local.md` is missing, stop org operations and report.
+- Never deploy a standard object as a whole, or all of `force-app`. Deploy only the components a change touches; for a new field on a standard object, deploy the field file, not the object.
 - `manifest/package.xml` lists code types only (Apex, Visualforce, Aura, LWC, static resources). Do not use it for objects or fields.
-- Scope:the business requirements in `projects/WC/requirements.md`, the solution design in `projects/WC/design.md`, the story list in `projects/WC/stories.md` and the story folders in `projects/WC/<KEY>-<name>/`. Build nothing beyond them.
-- Base permission set: `Claims_Base`. Every new field is added to it in the same change.
+- Scope: the approved documents the project's `project.md` names. Build nothing beyond them.
 - Metadata API guide: reference/api_meta.txt (not in git, v68.0). Search it, never read it whole.
 
 ## Commands (confirmed on 2026-12-05; recheck with `--help` after CLI upgrades)
 
-Run `npm install` first on a fresh clone; it also switches on the pre-commit hook.
+Run `npm install` first on a fresh clone; it also switches on the pre-commit hook. `<alias>` is the project's development org.
 
-| Purpose                 | Command                                                                                                                |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Retrieve                | `sf project retrieve start --metadata <Type>:<Name> --target-org asoc` (or `--source-dir <path>`)                      |
-| Validate                | `sf project deploy validate --source-dir <paths> --target-org asoc --test-level RunSpecifiedTests --tests <TestClass>` |
-| Deploy                  | `sf project deploy start --source-dir <paths> --target-org asoc`                                                       |
-| Apex tests              | `sf apex run test --class-names <TestClass> --code-coverage --result-format human --wait 10 --target-org asoc`         |
-| New Apex class          | `sf template generate apex class --name <Name> --output-dir force-app/main/default/classes`                            |
-| New LWC                 | `sf template generate lightning component --type lwc --name <name> --output-dir force-app/main/default/lwc`            |
-| LWC tests, lint, format | `npm run test:unit`, `npm run lint`, `npm run prettier:verify` (check package.json)                                    |
-| Static analysis         | Salesforce Code Analyzer on the changed files (confirm the command for the installed version)                          |
+| Purpose                 | Command                                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Retrieve                | `sf project retrieve start --metadata <Type>:<Name> --target-org <alias>` (or `--source-dir <path>`)                      |
+| Validate                | `sf project deploy validate --source-dir <paths> --target-org <alias> --test-level RunSpecifiedTests --tests <TestClass>` |
+| Deploy                  | `sf project deploy start --source-dir <paths> --target-org <alias>`                                                       |
+| Apex tests              | `sf apex run test --class-names <TestClass> --code-coverage --result-format human --wait 10 --target-org <alias>`         |
+| New Apex class          | `sf template generate apex class --name <Name> --output-dir force-app/main/default/classes`                               |
+| New LWC                 | `sf template generate lightning component --type lwc --name <name> --output-dir force-app/main/default/lwc`               |
+| LWC tests, lint, format | `npm run test:unit`, `npm run lint`, `npm run prettier:verify` (check package.json)                                       |
+| Static analysis         | Salesforce Code Analyzer on the changed files (confirm the command for the installed version)                             |
 
 A command listed here is not permission to run it. See Authorisation.
 
@@ -45,6 +43,7 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 - Lightning Web Components: `docs/standards/lwc.md`.
 - Flows and declarative automation: `docs/standards/flow.md`.
 - Objects, fields, validation rules, permission sets, layouts, pages, custom metadata: `docs/standards/metadata.md`.
+- Any extra standards the project's `project.md` lists.
 - Cross-technology work: read every standard that applies. An LWC calling Apex needs lwc.md and apex.md.
 - If a standard is missing or unreadable, report its path and pause the affected work. Never invent its content or claim compliance.
 - If a standard conflicts with `docs/constitution.md`, follow the constitution and report the conflict. Departing from a standard needs a decision record in the project's decisions folder, which its `project.md` names; an exception to the constitution needs one approved by the tech lead.
@@ -60,7 +59,7 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 
 ## Authorisation
 
-- Local work never authorises remote change. Deployment, Flow activation, data changes (anonymous Apex included), permission assignments, configuration changes and destructive changes need explicit authorisation naming the action and `asoc`. A clear request is enough; do not ask twice.
+- Local work never authorises remote change. Deployment, Flow activation, data changes (anonymous Apex included), permission assignments, configuration changes and destructive changes need explicit authorisation naming the action and the target org. A clear request is enough; do not ask twice.
 - Never ask for passwords, tokens or authentication URLs. Keep secrets and customer data out of source, documentation, logs, commits and replies.
 - Ask before changing sfdx-project.json, .forceignore, manifest/package.xml, anything in `.claude/`, or any profile.
 - Before retrieving, protect local changes. Retrieve only what the task needs and review the diff.
@@ -71,4 +70,4 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 - The change meets the constitution and every standard read. Tests are added or updated, and the available checks have run within authorised scope.
 - The report keeps four results apart: local checks; org test runs, and whether they exercised the changed code or what was already deployed; deployment validation; and deployment.
 - It lists required permissions and assignments, manual setup, activation steps, deployment order and rollback limits, and states what was not verified.
-- Durable knowledge (confirmed commands, decisions) goes into this file or `docs/`. Temporary task notes do not.
+- Durable knowledge (confirmed commands, decisions) goes into this file, `docs/` or the project's `project.md`. Temporary task notes do not.

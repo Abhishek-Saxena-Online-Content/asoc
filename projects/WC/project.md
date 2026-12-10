@@ -5,8 +5,18 @@ Project configuration, as `docs/workflow.md` describes. It has no Status: change
 ## Project
 
 - Key: `WC`
-- Name: Warranty Claims
-- Development org: alias `asoc`
+- Name: Warranty Claims, the course app.
+
+## Development org
+
+- Alias `asoc`, a Developer Edition used only for this course. It is the only org this project may change. Always pass `--target-org asoc`, even though it is the default org.
+- Identity, for the check in `CLAUDE.md`: OrganizationType `Developer Edition`. The expected Id is in `project.local.md`; a fresh clone has none, so ask the tech lead for it before any org work.
+- The org has no source tracking. A bare retrieve or deploy fails: always pass `--metadata` or `--source-dir`, plus `--target-org asoc`.
+
+## Metadata
+
+- `objects/` starts with two standard objects retrieved from the org, Account and Asset. Never deploy either as a whole; for a new field on Asset, deploy the field file, not the object.
+- Base permission set: `Claims_Base`. Every new field is added to it in the same change.
 
 ## Documents
 

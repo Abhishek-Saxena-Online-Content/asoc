@@ -31,7 +31,7 @@ These run after you approve the plan, before any metadata is written. None chang
 
 ### 2.0 Identity and version
 
-1. Org identity, as CLAUDE.md requires: `sf data query --query "SELECT Id, OrganizationType, IsSandbox FROM Organization" --target-org asoc`. Expect an Id starting `00Dg800000OqfR3` and `Developer Edition`; otherwise stop all org work.
+1. Org identity, as CLAUDE.md requires: `sf data query --query "SELECT Id, OrganizationType, IsSandbox FROM Organization" --target-org asoc`. Expect the Id recorded in `projects/WC/project.local.md` (not committed) and `Developer Edition`; otherwise stop all org work.
 2. Org API version: `sf org display --target-org asoc`, to confirm the org serves 68.0 or later.
 
 ### 2.1 Custom Error in an after-save Flow at 68.0
