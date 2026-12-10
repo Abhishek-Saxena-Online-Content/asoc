@@ -1,4 +1,6 @@
-Status: Draft
+Status: Approved
+
+Approved: PO, 2026-12-10
 
 # Warranty Claims: stories
 

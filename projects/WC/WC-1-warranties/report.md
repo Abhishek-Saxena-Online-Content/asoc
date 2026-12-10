@@ -1,4 +1,6 @@
-Status: Draft
+Status: Approved
+
+Approved: Tech lead, 2026-12-10
 
 History: moved on 2026-12-10 from section 11 of `plan.md`, where it was "Results (2026-12-08 and 2026-12-09)". Sections renumbered 1 to 6. Unchanged apart from that, references to the plan marked "plan", and the heading of section 6.
 
@@ -65,3 +67,5 @@ The WC-1 classes are tests only, so there is no WC-1 code coverage; the coverage
 - Plan step 10 clean-up: done on 2026-12-09, authorised. Warranties A and C, both pumps and the Account were deleted in that order; read-only counts afterwards show none left. They sit in the recycle bin for 15 days. `asoc` holds no WC-1 data.
 - Required after delivery, not done: assign the Service Agent role and `Claims_Agent_Group` to agents, `Claims_Base` to other users. Until then no one but the administrator sees the app.
 - Nothing pushed, no pull request.
+
+Test part (sections 4 and 6) signed off: QA, 2026-12-10
