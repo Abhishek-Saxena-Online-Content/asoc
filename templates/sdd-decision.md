@@ -1,9 +1,9 @@
-Status: <Approved | Superseded>
+Status: Draft
 
 <!--
 Template for a decision record, in the decisions folder project.md names, as <NNNN>-<short-name>.md with the next free number.
 It has no skill of its own: /sdd-design or /sdd-plan writes one when a decision needs recording, such as a departure from a standard, an exception to the constitution, or system-context work. The tech lead approves it.
-Its Status is Approved or Superseded, never Draft. The skill leaves the first line as it is here; only the tech lead fills it in, with the Approval section. Until then the record is not in force, and the design or plan that relies on it can't be approved.
+Its Status is Draft, Approved or Superseded. It starts as Draft and is not in force until the tech lead approves it: they change the first line to "Status: Approved" and fill in the Approval section. The design or plan that relies on it can't be approved before then.
 An Approved record is never edited to change its decision. When it no longer holds, the tech lead changes its first line to "Status: Superseded" and fills in the Superseded section; the record is kept.
 Every section stays. Where a section has nothing to say, write "None" and why. Delete a section marked "Include if" when it doesn't apply; the tech lead adds Superseded back when it is needed.
 -->
