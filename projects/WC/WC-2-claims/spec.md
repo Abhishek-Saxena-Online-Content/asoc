@@ -8,6 +8,8 @@ History: 2026-12-10, amended with the PO's answers recorded in `projects/WC/WC-2
 
 History: 2026-12-10, amended with the PO's answer to P17 in `projects/WC/WC-2-claims/plan.md` section 8: criterion 35 and the "When" of section 3.7's owner message. Back to Draft for the PO's approval, and approved again by the PO the same day.
 
+History: 2026-12-10, QA's answers recorded from `projects/WC/WC-2-claims/plan.md` section 8: Q4 and Q16 accepted; the wording of criteria 22 (Q11) and 35 (P17) confirmed. No content changes, so the spec stays Approved.
+
 Source: `projects/WC/stories.md` (the WC-2 row), `projects/WC/requirements.md` (sections 3 to 6 and 10) and `projects/WC/design.md` (sections 2.4, 4.2, 4.3, 5 and 7, and the answers OQ-2, OQ-5, OQ-6, OQ-25 and OQ-26 in section 11).
 
 Depends on: WC-1 (warranties recorded against each pump), merged.
@@ -165,7 +167,7 @@ Open, for review:
 - Q1 (tech lead). Criterion 35: check that owners can be stopped from handing their own claims to another agent, and how. If it can't be done simply, the PO decides again. **Answered in the plan's section 8 (tech lead and PO, 2026-12-10): handovers are refused with the message "A claim stays with the agent who filed it.", and administrators may move claims to another service agent. Applied: rule 9, criteria 35 and 46, section 3.7, section 4 and D3.**
 - Q2 (tech lead). Criterion 12: check that starting a claim from the Claims tab can be removed without affecting the tab's list of claims.
 - Q3 (tech lead). Criterion 13: until WC-3 and WC-4 add the manager, finance and service-head access, which users exist in the development org to test "user without agent access" and "the agent's manager" (criteria 13, 33, 34)? Assigning users is an authorised org change.
-- Q4 (QA). Criterion 24 needs two hundred claims saved together. Confirm it is checked by an automated test rather than by hand.
+- Q4 (QA). Criterion 24 needs two hundred claims saved together. Confirm it is checked by an automated test rather than by hand. **Answer (QA, 2026-12-10, plan Q4): accepted, by the automated test `bulkInsertOf200AcrossPumps`.**
 
 Review, 2026-12-10 (`/sdd-review`). Answers from the PO, 2026-12-10; questions for the tech lead and QA are still open:
 
@@ -175,12 +177,12 @@ Review, 2026-12-10 (`/sdd-review`). Answers from the PO, 2026-12-10; questions f
 - Q8 (For the PO). Can an agent change the pump on a Draft claim? Rule 3 assumes so; criterion 31 doesn't list it. Recommended: yes, on Draft claims, to correct a mistake, with a criterion that the warranty is then worked out again for the new pump. **Answer (PO, 2026-12-10): accepted.**
 - Q9 (For the PO). Who can remove photos, and can managers add them? Criterion 25 covers only the owner uploading. Recommended: the platform's default, confirmed by the tech lead first (likely: whoever uploaded a photo can remove it; managers can view photos only), with criteria added for both. **Answer (PO, 2026-12-10): accepted.**
 - Q10 (For the PO). Rule 11 and criterion 36 say no one can remove a claim, and criterion 22 says "anyone who tries"; administrators can still remove claims. Recommended: name the people the rule covers (agents, managers and the service head), and state that administrators are an accepted exception. **Answer (PO, 2026-12-10): accepted.**
-- Q11 (QA). Criterion 22 can't be tested as written: agents can't edit the warranty (criterion 21), and the automatic fill replaces it when the claim is new or its pump or failure date changes. Recommended: "An administrator changes a Draft claim's warranty to another pump's warranty, without changing the pump or failure date. The claim is not saved, and they see the message." **Answer (PO, 2026-12-10, plan Q11): accepted. Applied: criterion 22. QA still confirms the wording.**
+- Q11 (QA). Criterion 22 can't be tested as written: agents can't edit the warranty (criterion 21), and the automatic fill replaces it when the claim is new or its pump or failure date changes. Recommended: "An administrator changes a Draft claim's warranty to another pump's warranty, without changing the pump or failure date. The claim is not saved, and they see the message." **Answer (PO, 2026-12-10, plan Q11): accepted. Applied: criterion 22.** **Confirmed (QA, 2026-12-10): the wording of criterion 22 stands.**
 - Q12 (tech lead). Rule 5, criteria 6 and 7: the platform works out "today" from each user's own time zone, not the org's. Recommended: criteria unchanged; the plan checks every app user's time zone is India time, and QA tests criteria 6 and 7 with such a user. **Open.**
 - Q13 (tech lead). Criteria 33 and 34: managers and the service head see their team's claims through the reporting line, but also need read access to claims, which the design gives through the access every app user gets. The WC-2 row names only agent access. Recommended: the plan adds read access to claims for every app user in WC-2, as the design says each story adds its access; Q3 chooses the test users. **Open.**
 - Q14 (tech lead; PO for criterion 12). The pump page's Claims list (criterion 38) may offer its own "New", a second way to start a claim without the form's notes; criterion 24's "for example by a data load" suggests a route criterion 12 rules out. Recommended: criterion 12 adds that the pump's Claims list offers no "New", and criterion 24 says "by an automated test". **Answer (PO, 2026-12-10): accepted. The tech lead still confirms it can be built.**
 - Q15 (For the PO). Criterion 38 doesn't give the order of the pump page's Claims list. Recommended: newest first, as design 7.1 shows. **Answer (PO, 2026-12-10): accepted, newest first.**
-- Q16 (QA). Section 3.7: the failure-date "required" message isn't given word for word. Recommended: accept it; criterion 5 checks that a "required" message appears on the failure date, and the platform's wording isn't checked. **Open.**
+- Q16 (QA). Section 3.7: the failure-date "required" message isn't given word for word. Recommended: accept it; criterion 5 checks that a "required" message appears on the failure date, and the platform's wording isn't checked. **Answer (QA, 2026-12-10, plan Q16): accepted.**
 - Q17 (tech lead or PO). The Source line lists OQ-10, which nothing cites, and leaves out design 4.3 (rule 3) and OQ-26 (section 5). Recommended: add design 4.3 and OQ-26, and drop OQ-10. **Applied, 2026-12-10, when the spec was next amended (plan Q17).**
 
 Applied to the spec, 2026-12-10: the accepted answers to Q5 (D1), Q8 (rules 1 and 3, criteria 31 and 43), Q9 (rule 8, criteria 44 and 45), Q10 (rule 11, criterion 36), Q14 (criteria 12 and 24) and Q15 (criterion 38). New criteria take the next numbers, 43 to 45, so the numbers cited above still hold. The open questions are not applied.
@@ -189,11 +191,11 @@ Amended, 2026-12-10, from the PO's answers in `projects/WC/WC-2-claims/plan.md` 
 
 - Q1 and P16: rule 9, criteria 35 and 46, section 3.7, section 4 and D3. Administrators may move a claim to another service agent; the system doesn't check the new owner.
 - Q7 and P1: criteria 2 and 3, and section 3.7. The two notes are the failure date's help text and the message shown after saving.
-- Q11: criterion 22. QA still confirms the wording.
+- Q11: criterion 22. Wording confirmed by QA, 2026-12-10.
 - P4: criterion 29. The stages are shown in the order Draft, Submitted, Approved, Closed, Rejected.
 - P13: criterion 12 applies to screens only. An agent can still create a claim another way, for example with a data tool (plan section 6).
 - Q17: the Source line.
 
-Amended, 2026-12-10, from the PO's answer to P17 in `projects/WC/WC-2-claims/plan.md` section 8: criterion 35 and section 3.7. All four people are still refused and the owner is unchanged; the message is shown only to those who can edit the claim. In this story that is the owner: another agent can't see the claim (criterion 32), and the manager and the service head can only read it, so they are refused with the platform's own message. QA still confirms the wording.
+Amended, 2026-12-10, from the PO's answer to P17 in `projects/WC/WC-2-claims/plan.md` section 8: criterion 35 and section 3.7. All four people are still refused and the owner is unchanged; the message is shown only to those who can edit the claim. In this story that is the owner: another agent can't see the claim (criterion 32), and the manager and the service head can only read it, so they are refused with the platform's own message. Wording confirmed by QA, 2026-12-10.
 
 The plan records the answers to Q2, Q4, Q12 to Q14 and Q16. None of them changes a criterion. Q3 (test users) is still open for the tech lead and changes no criterion.
