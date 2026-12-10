@@ -2,6 +2,8 @@ Status: Draft
 
 History: moved on 2026-12-10 from section 11 of `plan.md`, where it was "Results (2026-12-08 and 2026-12-09)". Sections renumbered 1 to 6. Unchanged apart from that, references to the plan marked "plan", and the heading of section 6.
 
+History: WC-1 was merged in PR #2 after this record was written, so "Nothing pushed" and "no pull request" below are out of date.
+
 # WC-1 report: Warranties recorded against each pump, with valid dates
 
 Results of `projects/WC/WC-1-warranties/plan.md` (Approved), built from `projects/WC/WC-1-warranties/spec.md` (Approved). Criteria are the spec's.

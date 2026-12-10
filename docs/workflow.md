@@ -7,11 +7,11 @@ Change this page only through a reviewed pull request.
 ## 1. Principles
 
 - **A person starts every skill.** A skill runs only when a person runs it. Claude never starts one by itself, not even the next stage's.
-- **Claude drafts; a person approves.** Skills only ever write `Status: Draft`. Only a person changes a Status to Approved, and only a person merges.
+- **Claude drafts; a person approves.** Skills only ever write `Status: Draft`. Only a person approves or signs off, and only a person merges (section 4).
 - **Each stage reads only Approved input.** If an input document is not Approved, the skill stops and says which one.
 - **Skills find documents through `project.md`.** No skill hard-codes a path. Skills and templates hold no project facts.
 - **One story fits one spec, one plan and one PR.** `/sdd-stories` slices to that rule (section 5).
-- **Nothing private is committed.** The repository is public. No org IDs, URLs, tokens or customer data in any committed file. Private project facts go in `projects/<KEY>/project.local.md`, which git ignores. Skills may read it, but never copy its contents into a committed file, a commit message or a PR.
+- **Nothing private is committed.** The repository is public. No org IDs, URLs, tokens or customer data in any committed file. Private project facts go in `projects/<KEY>/project.local.md`, which git ignores. Skills may read it, but never copy its contents into a committed file, a commit message or a PR. Reports may list deployment and test-run IDs as evidence, because they reveal nothing private. Record IDs of data or users, and org IDs, never go in.
 - **Remote changes stop for authorisation.** A plan marks every step that changes an org (deployment, activation, data, permission assignment) with `[AUTH]`. A skill stops at each one and waits for a person to authorise it, naming the action and the target org.
 
 ## 2. Roles
@@ -62,7 +62,9 @@ The report is a separate document from the plan. The plan says what was intended
 ## 4. Statuses, approvals and review
 
 - Every workflow document has a `Status` as its first line: **Draft** or **Approved**. There are no other values. `project.md` and `project.local.md` have no Status.
-- A skill writes Draft. A person edits the line to Approved, with the date and their role. Approval happens in the PR or in a commit by that person.
+- Decision records are the one exception: their Status is **Approved** or **Superseded**.
+- A skill writes Draft. Only a person approves: the line records their role and the date, never Claude. Approval happens in the PR or in a commit.
+- Claude may write an approval or a sign-off line only after asking, and only when the person says yes to that one document. A yes covers that document alone.
 - An amended Approved document goes back to Draft until a person approves it again. Documents built from it are then checked against the change.
 - QA's sign-off on the test part of the report is a line naming QA and the date, not a Status. The tech lead still approves the report.
 

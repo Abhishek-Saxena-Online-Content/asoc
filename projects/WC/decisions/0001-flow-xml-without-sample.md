@@ -1,8 +1,8 @@
-Status: Approved
+Status: Superseded
 
 # 0001: Write the WC-1 Flow's XML without a retrieved sample or the Metadata API guide
 
-- History: superseded on 2026-12-08. See "Superseded" at the end.
+- History: superseded on 2026-12-08 (was Approved). See "Superseded" at the end.
 - Date: 2026-12-08
 - Story: WC-1
 - Departs from: `docs/standards/flow.md` ("Never guess XML elements or enum values; compare with a retrieved Flow or the Metadata API reference") and `docs/standards/metadata.md` ("Never guess element names … check a retrieved sample or the Metadata API Developer Guide").
