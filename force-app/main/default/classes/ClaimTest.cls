@@ -2,9 +2,10 @@
  * WC-2 record rules on Claim__c (plan 4.3): auto-number name, Draft default, owner, required
  * fields, the validation rules Failure_Date_Not_In_Future, Claim_Amount_Positive,
  * Warranty_Matches_Pump and Owner_Fixed, the 5,000-character limit, restrict delete on Pump and
- * the administrator's delete. These tests use pumps without warranties, or change the warranty
- * without changing Pump or Failure Date, so they pass whether Flow Claim_BeforeSave_SetWarranty
- * is active or not.
+ * the administrator's delete. Since WC-3 a claim for a pump with no warranty on its failure date is
+ * rejected automatically, so these tests' pumps have a warranty, 01/04/2024 to 31/03/2027, that
+ * covers every failure date they use, and their claims stay Draft as WC-2 expects. The restrict
+ * delete test keeps a pump without warranties, so only its claim can stop the delete.
  */
 @IsTest
 private with sharing class ClaimTest {
@@ -18,8 +19,16 @@ private with sharing class ClaimTest {
   private static final String AGENT_GROUP = 'Claims_Agent_Group';
   private static final Date FAILURE_DATE = Date.newInstance(2026, 12, 2);
 
+  // A pump with a warranty covering FAILURE_DATE, so its claims stay Draft (WC-3).
   private static Asset createPump() {
-    return TestDataFactory.createPumps(TestDataFactory.createAccounts(1), 1)[0];
+    return TestDataFactory.createPumpWithWarranty(
+      Date.newInstance(2024, 4, 1),
+      Date.newInstance(2027, 3, 31)
+    );
+  }
+
+  private static Id warrantyOf(Id pumpId) {
+    return [SELECT Id FROM Warranty__c WHERE Pump__c = :pumpId].Id;
   }
 
   private static Claim__c createClaim(Id pumpId) {
@@ -303,25 +312,14 @@ private with sharing class ClaimTest {
   // Criterion 22
   @IsTest
   static void refusesWarrantyOfAnotherPump() {
-    List<Asset> pumps = TestDataFactory.createPumps(
-      TestDataFactory.createAccounts(1),
-      2
-    );
-    // Pump A has no warranty, so its claim has none whether or not the Flow is active.
-    Claim__c claim = createClaim(pumps[0].Id);
-    Warranty__c otherPumpWarranty = TestDataFactory.createWarranties(
-      new List<Warranty__c>{
-        TestDataFactory.newWarranty(
-          pumps[1].Id,
-          Date.newInstance(2024, 4, 1),
-          Date.newInstance(2027, 3, 31)
-        )
-      }
-    )[0];
-    // Pump and Failure Date unchanged, so the Flow does not start.
+    // Each pump has its own warranty; the claim is Draft with pump A's (WC-3).
+    Asset pumpA = createPump();
+    Asset pumpB = createPump();
+    Claim__c claim = createClaim(pumpA.Id);
+    // Pump and Failure Date unchanged, so the Flows do not start.
     Claim__c change = new Claim__c(
       Id = claim.Id,
-      Warranty__c = otherPumpWarranty.Id
+      Warranty__c = warrantyOf(pumpB.Id)
     );
 
     Test.startTest();
@@ -333,7 +331,8 @@ private with sharing class ClaimTest {
     }
     Test.stopTest();
 
-    Assert.isNull(
+    Assert.areEqual(
+      warrantyOf(pumpA.Id),
       storedClaim(claim.Id).Warranty__c,
       'The stored warranty should be unchanged'
     );
@@ -432,7 +431,12 @@ private with sharing class ClaimTest {
   // Design 3: restrict delete on Pump
   @IsTest
   static void pumpWithClaimCannotBeDeleted() {
-    Asset pump = createPump();
+    // No warranty, so only the claim can stop the delete. WC-3 rejects the claim, which doesn't
+    // matter here.
+    Asset pump = TestDataFactory.createPumps(
+      TestDataFactory.createAccounts(1),
+      1
+    )[0];
     createClaim(pump.Id);
 
     Test.startTest();

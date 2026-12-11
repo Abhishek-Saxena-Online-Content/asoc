@@ -4,7 +4,8 @@
     <deleteConstraint>Restrict</deleteConstraint>
     <description
   >The pump (Asset) this warranty covers. Required, because a warranty means nothing without its pump. Restrict delete stops a pump with warranties from being deleted, so the warranty history stays.</description>
-    <inlineHelpText>The pump this warranty covers.</inlineHelpText>
+    <inlineHelpText
+  >The pump this warranty covers. Fixed once the warranty is created; ask a claims manager to correct a mistake.</inlineHelpText>
     <label>Pump</label>
     <referenceTo>Asset</referenceTo>
     <relationshipLabel>Warranties</relationshipLabel>

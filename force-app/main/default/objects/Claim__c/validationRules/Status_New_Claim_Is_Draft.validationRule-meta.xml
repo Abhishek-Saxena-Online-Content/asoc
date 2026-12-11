@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_New_Claim_Is_Draft</fullName>
+    <active>true</active>
+    <description
+  >A new claim starts as Draft (WC-3 rule 6, criteria 24 to 26). Runs after the before-save Flows, so a claim Claim_BeforeSave_AutoReject rejects on create, with Auto_Rejected__c ticked, passes.</description>
+    <errorConditionFormula
+  >AND(ISNEW(), NOT(ISPICKVAL(Status__c, &quot;Draft&quot;)), NOT(AND(ISPICKVAL(Status__c, &quot;Rejected&quot;), Auto_Rejected__c)))</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>A new claim starts as Draft.</errorMessage>
+</ValidationRule>

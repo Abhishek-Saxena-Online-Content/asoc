@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Excluded__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >Marks a pump whose claims are rejected automatically by Flow Claim_BeforeSave_AutoReject (WC-3 rule 1a). Only claims managers change it, through permission set Claims_Manager. No reason is recorded (OQ-4). Pumps no one has marked read as not ticked.</description>
+    <inlineHelpText
+  >Tick if this pump is excluded from warranty cover, for example because it was installed without approval. Claims for it are rejected automatically.</inlineHelpText>
+    <label>Excluded from Warranty</label>
+    <type>Checkbox</type>
+</CustomField>

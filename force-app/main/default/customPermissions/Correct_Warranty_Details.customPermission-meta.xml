@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Lets a claims manager correct a warranty&apos;s pump, start date or end date entered by mistake, past validation rules Pump_Fixed, Start_Date_Fixed and End_Date_Changes_Only_By_Extension (WC-3 rule 8). Granted only by permission set Claims_Manager.</description>
+    <isLicensed>false</isLicensed>
+    <label>Correct Warranty Details</label>
+</CustomPermission>

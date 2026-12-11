@@ -3,7 +3,8 @@
     <fullName>Start_Date__c</fullName>
     <description
   >First day of cover. Required. Used by Active, by validation rule End_Date_After_Start_Date and by the overlap check in Flow Warranty_AfterSave_Validate.</description>
-    <inlineHelpText>First day of cover.</inlineHelpText>
+    <inlineHelpText
+  >First day of cover. Fixed once the warranty is created; ask a claims manager to correct a mistake.</inlineHelpText>
     <label>Start Date</label>
     <required>true</required>
     <type>Date</type>

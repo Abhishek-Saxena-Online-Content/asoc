@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Claims manager persona: Claims_Base and Claims_Manager. Assign it with the Claims Manager role. Managers don&apos;t file claims or sell extensions (OQ-25).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Claims Manager Group</label>
+    <permissionSets>Claims_Base</permissionSets>
+    <permissionSets>Claims_Manager</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset_Highlights</fullName>
+    <fields>Name</fields>
+    <fields>AccountId</fields>
+    <fields>SerialNumber</fields>
+    <fields>Status</fields>
+    <fields>Warranty_Excluded__c</fields>
+    <label>Asset Highlights</label>
+</CompactLayout>

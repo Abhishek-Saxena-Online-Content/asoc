@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Rejected__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >Ticked only by Flow Claim_BeforeSave_AutoReject. Validation rule Status_New_Claim_Is_Draft and, from WC-4, Status_Reject_Only_By_Process let a claim reach Rejected outside the approval process only when it is ticked (OQ-27). No permission set grants Edit.</description>
+    <inlineHelpText
+  >Ticked when the claim was rejected automatically because it wasn&apos;t eligible.</inlineHelpText>
+    <label>Auto Rejected</label>
+    <type>Checkbox</type>
+</CustomField>

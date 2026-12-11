@@ -3,7 +3,8 @@
  * and SOQL inside System.runAs, because runAs alone does not enforce object or field permissions.
  * Claims owned by the agent are created inside System.runAs(agent), so the owner and the role
  * hierarchy are real. Test users, roles and assignments are test data and are rolled back.
- * These tests do not depend on Flow Claim_BeforeSave_SetWarranty.
+ * Since WC-3 a claim for a pump with no warranty on its failure date is rejected automatically, so
+ * these tests' pumps have a warranty, 01/04/2024 to 31/03/2027, and their claims stay Draft.
  */
 @IsTest
 private with sharing class ClaimAccessTest {
@@ -11,6 +12,8 @@ private with sharing class ClaimAccessTest {
   private static final String CLAIMS_MANAGER = 'Claims_Manager';
   private static final String SERVICE_AGENT = 'Service_Agent';
   private static final String AGENT_GROUP = 'Claims_Agent_Group';
+  private static final String MANAGER_GROUP = 'Claims_Manager_Group';
+  private static final String MANAGER_PERMISSION_SET = 'Claims_Manager';
   private static final String BASE_PERMISSION_SET = 'Claims_Base';
   private static final String AGENT_PERMISSION_SET = 'Claims_Agent';
   private static final String REASSIGN_PERMISSION_SET = 'Claims_Reassign';
@@ -31,8 +34,12 @@ private with sharing class ClaimAccessTest {
     );
   }
 
+  // A pump with a warranty covering FAILURE_DATE, so its claims stay Draft (WC-3).
   private static Asset createPump() {
-    return TestDataFactory.createPumps(TestDataFactory.createAccounts(1), 1)[0];
+    return TestDataFactory.createPumpWithWarranty(
+      Date.newInstance(2024, 4, 1),
+      Date.newInstance(2027, 3, 31)
+    );
   }
 
   private static Claim__c fileClaimAs(User agent, Id pumpId) {
@@ -149,10 +156,7 @@ private with sharing class ClaimAccessTest {
   @IsTest
   static void agentEditsOwnDraftClaim() {
     User agent = createAgent();
-    List<Asset> pumps = TestDataFactory.createPumps(
-      TestDataFactory.createAccounts(1),
-      2
-    );
+    List<Asset> pumps = new List<Asset>{ createPump(), createPump() };
     Claim__c claim = fileClaimAs(agent, pumps[0].Id);
     Date newDate = Date.newInstance(2026, 11, 30);
     Claim__c change = new Claim__c(
@@ -186,12 +190,14 @@ private with sharing class ClaimAccessTest {
     User agent = createAgent();
     Asset pump = createPump();
     Claim__c claim = fileClaimAs(agent, pump.Id);
+    Id claimWarranty = stored(claim.Id).Warranty__c;
+    // A later warranty for the same pump, after the first ends, so it doesn't overlap.
     Warranty__c warranty = TestDataFactory.createWarranties(
       new List<Warranty__c>{
         TestDataFactory.newWarranty(
           pump.Id,
-          Date.newInstance(2026, 1, 1),
-          Date.newInstance(2026, 12, 31)
+          Date.newInstance(2027, 4, 1),
+          Date.newInstance(2028, 3, 31)
         )
       }
     )[0];
@@ -223,7 +229,15 @@ private with sharing class ClaimAccessTest {
     Assert.isNotNull(warrantyError, 'An agent should not set the warranty');
     Assert.isNotNull(statusError, 'An agent should not set the status');
     Claim__c result = stored(claim.Id);
-    Assert.isNull(result.Warranty__c, 'The warranty should be unchanged');
+    Assert.isNotNull(
+      claimWarranty,
+      'Setup: the claim should have the 2024 warranty'
+    );
+    Assert.areEqual(
+      claimWarranty,
+      result.Warranty__c,
+      'The warranty should be unchanged'
+    );
     Assert.areEqual(
       'Draft',
       result.Status__c,
@@ -566,10 +580,12 @@ private with sharing class ClaimAccessTest {
         'Claim__c.Warranty__c',
         'Claim__c.Status__c',
         'Claim__c.Failure_Description__c',
-        'Claim__c.Claim_Amount__c'
+        'Claim__c.Claim_Amount__c',
+        'Claim__c.Rejection_Reason__c',
+        'Claim__c.Auto_Rejected__c'
       },
       baseFields.keySet(),
-      'Claims_Base should hold the four non-required Claim fields'
+      'Claims_Base should hold the six non-required Claim fields'
     );
     for (FieldPermissions field : baseFields.values()) {
       Assert.isTrue(field.PermissionsRead, field.Field + ' should be readable');
@@ -629,15 +645,11 @@ private with sharing class ClaimAccessTest {
   static void agentReadsClaimWarranty() {
     User agent = createAgent();
     Asset pump = createPump();
-    Warranty__c warranty = TestDataFactory.createWarranties(
-      new List<Warranty__c>{
-        TestDataFactory.newWarranty(
-          pump.Id,
-          Date.newInstance(2026, 1, 1),
-          Date.newInstance(2026, 12, 31)
-        )
-      }
-    )[0];
+    Warranty__c warranty = [
+      SELECT Id
+      FROM Warranty__c
+      WHERE Pump__c = :pump.Id
+    ];
     // Set directly by the administrator, so the test doesn't need the Flow; the Flow would pick
     // the same warranty. Agents can't set Warranty (criterion 21), so the claim is created with
     // the agent as owner; Owner_Fixed doesn't fire on create.
@@ -873,7 +885,11 @@ private with sharing class ClaimAccessTest {
   static void everyPersonaGetsLightningExperience() {
     Map<String, User> personas = new Map<String, User>{
       'agent' => createAgent(),
-      'manager' => createBaseUser(CLAIMS_MANAGER),
+      'manager' => TestDataFactory.createUser(
+        CLAIMS_MANAGER,
+        MANAGER_GROUP,
+        null
+      ),
       'service head' => createBaseUser(SERVICE_HEAD),
       'reader' => createBaseUser(null)
     };
@@ -898,7 +914,8 @@ private with sharing class ClaimAccessTest {
         Name IN :new List<String>{
           BASE_PERMISSION_SET,
           AGENT_PERMISSION_SET,
-          REASSIGN_PERMISSION_SET
+          REASSIGN_PERMISSION_SET,
+          MANAGER_PERMISSION_SET
         }
         AND NamespacePrefix = NULL
         AND IsOwnedByProfile = FALSE
@@ -927,6 +944,10 @@ private with sharing class ClaimAccessTest {
     Assert.isFalse(
       lightningBySet.get(REASSIGN_PERMISSION_SET),
       'Claims_Reassign should not grant Lightning Experience User'
+    );
+    Assert.isFalse(
+      lightningBySet.get(MANAGER_PERMISSION_SET),
+      'Claims_Manager should not grant Lightning Experience User: Claims_Base owns app access'
     );
   }
 }

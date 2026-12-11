@@ -4,7 +4,7 @@
     <description
   >Last day of cover, inclusive. Required. Must be on or after Start Date (validation rule End_Date_After_Start_Date). Used by Active and by the overlap check in Flow Warranty_AfterSave_Validate.</description>
     <inlineHelpText
-  >Last day of cover. A pump that fails after this date is not covered.</inlineHelpText>
+  >Last day of cover. A pump that fails after this date is not covered. Changes only when an extension is accepted; ask a claims manager to correct a mistake.</inlineHelpText>
     <label>End Date</label>
     <required>true</required>
     <type>Date</type>
