@@ -1,4 +1,4 @@
-Status: Approved
+Status: Partially approved
 
 Approved: Tech lead, 2026-12-11
 
@@ -472,4 +472,20 @@ The two system-context Flows need no record: their descriptions carry the reason
 
 ## 9. Unapproved changes
 
-None.
+### U1: Check 7 expects the parent asset and address fields, and counts only fields a user can update
+
+- **Kind:** change
+- **Where:** section 3, check 7, both bullets
+- **Wording:** First bullet, "Expected: Name (spec U1) and OwnerId (B15)." becomes "Expected: Name, OwnerId (B15), ParentId, and the address fields Street, City, State, PostalCode, Country, StateCode, CountryCode, Latitude, Longitude and GeocodeAccuracy (spec U3)." The rest of the bullet is unchanged. Second bullet becomes: "`FieldPermissions` on Asset fields for the Minimum Access - Salesforce profile's permission set, `Claims_Base` and `Claims_Agent`: none with `PermissionsEdit` true on a field that `EntityParticle` shows as `IsUpdatable` = true. One found stops the build: managers could change that detail. Edit on a field that no user can update (`IsUpdatable` = false) is recorded in `build.md` and doesn't stop the build."
+- **Proposed by:** Developer, 2026-12-11
+- **Why:** `/sdd-build` round 1 (`build.md` section 1, check 7). (a) The platform lists ParentId and the ten address fields as updatable and not permissionable on Asset; the PO decides through spec U3 whether claims managers may change them. (b) The profile grants Edit on eight Asset lifecycle fields (CurrentAmount, CurrentLifecycleEndDate, CurrentMrr, CurrentQuantity, HasLifecycleManagement, LifecycleEndDate, LifecycleStartDate, TotalLifecycleAmount), but all eight are `IsUpdatable` false, so no user can change them and criterion 39 holds. No profile change is needed.
+- **Relied on by:** `build.md` sections 1 and 2. The first bullet relies on spec U3.
+
+### U2: `$Record__Prior` is proved by the proof validation, not by the guide
+
+- **Kind:** change
+- **Where:** section 3, check 2
+- **Wording:** "every element used (Custom Error in after-save Flows, `$Record__Prior`, `triggerOrder`) exists at 68.0 in `reference/api_meta.txt`." becomes "every element used (Custom Error in after-save Flows, `triggerOrder`) exists at 68.0 in `reference/api_meta.txt`. `$Record__Prior` is a Flow global variable, which the guide doesn't list; the proof validation (step 4) proves it: the new `Warranty_AfterSave_Validate` version must deploy in the check-only candidate, and its update path (B2, `WarrantyCorrectionTest.pumpChangeRefusedWhenWarrantyHasClaims`, `managerMovesWarrantyWithoutClaims`, `datesChangeKeepsClaims`) and create path (the `WarrantyOverlapTest` insert tests) must pass. If either fails, the build stops before anything is deployed."
+- **Proposed by:** Developer, 2026-12-11
+- **Why:** `/sdd-build` round 1 (`build.md` section 1, check 2): `$Record__Prior` is not in the 68.0 guide, which shows Flow global variables only as `$Record` in its examples, and no Flow in source uses it yet. The plan already runs those tests before deployment, so no new step is needed. The alternative, a formula with `ISNEW()` and `ISCHANGED` in the decision, would change the Flow's design (section 2.3).
+- **Relied on by:** `build.md` sections 1 and 2.

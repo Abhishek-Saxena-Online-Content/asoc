@@ -1,4 +1,4 @@
-Status: Approved
+Status: Partially approved
 
 Approved: PO, 2026-12-11
 
@@ -182,4 +182,11 @@ Raised by `/sdd-review`, 2026-12-11:
 
 ## 7. Unapproved changes
 
-None.
+### U3: Claims managers can also change a pump's parent asset and address
+
+- **Kind:** change
+- **Where:** section 2, rule 7, last sentence; section 3.5, criterion 39, first sentence after the comma
+- **Wording:** Rule 7, last sentence, becomes: "On a pump, claims managers change only the exclusion mark, the pump's name, its parent asset and its address, no other detail. The parent asset and the address are not shown on the pump's page." Criterion 39's "except its name (Q2, Q13)" becomes "except its name, its parent asset and its address (Q2, Q13)".
+- **Proposed by:** Developer, 2026-12-11
+- **Why:** `/sdd-build` round 1, plan check 7 (`build.md` section 1): besides the name and owner, the platform lets anyone who can edit a pump change its parent asset and its address, and gives them no setting to stop it. Claims managers need to edit pumps to mark them excluded (rule 7). Keeping these details fixed would need a check on the pump outside WC-3's row in `stories.md` and design 2.2, as for the name in Q13. Neither detail is on the pump's page, and app users have no API access, so they could be changed only by other means. Recommended: accept, as for the name.
+- **Relied on by:** `plan.md` U1 (section 3, check 7); `build.md` sections 1 and 2. Building waits for the PO's decision (`docs/workflow.md` section 4, gates).
