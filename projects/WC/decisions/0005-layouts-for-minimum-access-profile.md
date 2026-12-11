@@ -1,11 +1,11 @@
-Status: Draft
+Status: Approved
 
 # 0005: The app's page layouts are assigned to the Minimum Access - Salesforce profile, by hand in Setup
 
 - Date: 2026-12-11
 - Scope: story WC-2; written by `/sdd-plan` for `projects/WC/WC-2-claims/plan.md`, sections 2.6, 2.9, 3.8 and 5 (step 9e), from `projects/WC/WC-2-claims/test.md`, section 7, F2
 - Departs from: `docs/standards/security.md`, Permissions: "Never edit profiles."; `docs/standards/metadata.md`, Access: "Never edit profiles."; and `projects/WC/design.md` section 5.4: "No profile changes".
-- Constitution: no exception, as proposed. Principle 5 says "Access is granted through permission sets, never by editing profiles". A page layout assignment grants no access: it chooses which arrangement of fields a user sees on records they can already open. The tech lead confirms this reading (plan P19). If the tech lead reads it as an exception to principle 5, this record serves as that exception, with the same approver.
+- Constitution: no exception, as proposed. Principle 5 says "Access is granted through permission sets, never by editing profiles". A page layout assignment grants no access: it chooses which arrangement of fields a user sees on records they can already open. The tech lead confirms this reading (plan P19). If the tech lead reads it as an exception to principle 5, this record serves as that exception, with the same approver. **Decided by the tech lead, 2026-12-11 (plan P19): an exception to principle 5. This record is that exception.**
 
 ## Context
 
@@ -55,11 +55,9 @@ In WC-2, as plan step 9e, done by the developer by hand in Setup after authorisa
 
 ## Approval
 
-<!-- Filled in by the tech lead, never by Claude unless the tech lead says yes to this record. -->
-
-- Approved by:
-- Date:
+- Approved by: Tech lead
+- Date: 2026-12-11
 
 ## Questions and decisions
 
-None yet.
+- Plan P19 (tech lead, 2026-12-11): is the layout assignment an exception to constitution principle 5? **Answer: yes.** Any edit to a profile falls under principle 5, even one that grants no access. This record, already Approved by the tech lead, serves as the exception, as its Constitution line provided. The decision itself is unchanged.
