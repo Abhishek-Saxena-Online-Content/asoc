@@ -66,6 +66,22 @@ public with sharing class TestDataFactory {
   }
 
   /**
+   * Inserts one account, one pump and one warranty for it (WC-3 plan 4.2). Used by tests whose
+   * claims must stay Draft: since WC-3, a claim for a pump with no warranty on its failure date
+   * is rejected automatically.
+   * @param startDate first day of cover
+   * @param endDate last day of cover
+   * @return the inserted pump
+   */
+  public static Asset createPumpWithWarranty(Date startDate, Date endDate) {
+    Asset pump = createPumps(createAccounts(1), 1)[0];
+    createWarranties(
+      new List<Warranty__c>{ newWarranty(pump.Id, startDate, endDate) }
+    );
+    return pump;
+  }
+
+  /**
    * Returns an unsaved warranty.
    * @param pumpId the pump (Asset) the warranty covers
    * @param startDate first day of cover

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_Date_Changes_Only_By_Extension</fullName>
+    <active>true</active>
+    <description
+  >End date changes only by an accepted extension (WC-3 rule 8, criterion 30); WC-8 adds that condition with Extended_Months__c. Holders of Correct_Warranty_Details (Claims_Manager) may correct it.</description>
+    <errorConditionFormula
+  >AND(ISCHANGED(End_Date__c), NOT($Permission.Correct_Warranty_Details))</errorConditionFormula>
+    <errorDisplayField>End_Date__c</errorDisplayField>
+    <errorMessage
+  >The end date changes only when an extension is accepted. Ask a claims manager to correct a mistake.</errorMessage>
+</ValidationRule>

@@ -3,6 +3,8 @@
  * These tests pass only once that Flow is active: a Draft Flow does not run. The status code the
  * Flow's Custom Error produces is not documented in what was read, so the tests assert the failure
  * and the spec's message, and the observed status code is recorded after the first run in the org.
+ * Since WC-3 only a claims manager changes a warranty's pump or dates, so the update tests run
+ * their update as one; the insert tests are unchanged.
  */
 @IsTest
 private with sharing class WarrantyOverlapTest {
@@ -31,6 +33,15 @@ private with sharing class WarrantyOverlapTest {
       OVERLAP_MESSAGE,
       e.getDmlMessage(0),
       'Unexpected failure: ' + e.getMessage()
+    );
+  }
+
+  // WC-3: holds Correct_Warranty_Details, which the pump and date rules let through.
+  private static User createManager() {
+    return TestDataFactory.createUser(
+      'Claims_Manager',
+      'Claims_Manager_Group',
+      null
     );
   }
 
@@ -180,6 +191,7 @@ private with sharing class WarrantyOverlapTest {
   // Criterion 10: date change
   @IsTest
   static void refusesDateChangeIntoOverlap() {
+    User manager = createManager();
     Asset pump = createPump();
     Warranty__c first = createWarranty(pump.Id, JAN_1, DEC_31);
     createWarranty(pump.Id, DEC_31.addDays(1), Date.newInstance(2027, 12, 31));
@@ -189,13 +201,15 @@ private with sharing class WarrantyOverlapTest {
     );
 
     Test.startTest();
-    try {
-      update change;
-      Assert.fail(
-        'Expected the overlap check to refuse extending into the next warranty'
-      );
-    } catch (DmlException e) {
-      assertOverlapRefused(e);
+    System.runAs(manager) {
+      try {
+        update change;
+        Assert.fail(
+          'Expected the overlap check to refuse extending into the next warranty'
+        );
+      } catch (DmlException e) {
+        assertOverlapRefused(e);
+      }
     }
     Test.stopTest();
 
@@ -209,6 +223,7 @@ private with sharing class WarrantyOverlapTest {
   // Criterion 10: pump change
   @IsTest
   static void refusesPumpChangeIntoOverlap() {
+    User manager = createManager();
     List<Asset> pumps = TestDataFactory.createPumps(
       TestDataFactory.createAccounts(1),
       2
@@ -218,13 +233,15 @@ private with sharing class WarrantyOverlapTest {
     Warranty__c change = new Warranty__c(Id = other.Id, Pump__c = pumps[0].Id);
 
     Test.startTest();
-    try {
-      update change;
-      Assert.fail(
-        'Expected the overlap check to refuse moving a warranty onto a pump with an overlapping one'
-      );
-    } catch (DmlException e) {
-      assertOverlapRefused(e);
+    System.runAs(manager) {
+      try {
+        update change;
+        Assert.fail(
+          'Expected the overlap check to refuse moving a warranty onto a pump with an overlapping one'
+        );
+      } catch (DmlException e) {
+        assertOverlapRefused(e);
+      }
     }
     Test.stopTest();
 
@@ -238,6 +255,7 @@ private with sharing class WarrantyOverlapTest {
   // Criterion 11: a warranty is never compared with itself
   @IsTest
   static void allowsDateChangeWithoutSelfConflict() {
+    User manager = createManager();
     Asset pump = createPump();
     Warranty__c warranty = createWarranty(pump.Id, JAN_1, DEC_31);
     Date newEnd = Date.newInstance(2027, 6, 30);
@@ -247,7 +265,9 @@ private with sharing class WarrantyOverlapTest {
     );
 
     Test.startTest();
-    update change;
+    System.runAs(manager) {
+      update change;
+    }
     Test.stopTest();
 
     Assert.areEqual(

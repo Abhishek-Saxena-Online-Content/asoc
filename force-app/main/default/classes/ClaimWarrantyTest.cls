@@ -3,7 +3,9 @@
  * Failure Date change, exclusion on other edits, both branches, a pump with no warranties, bulk
  * of 200 across pumps and a repeated run without change. These tests pass only while the Flow is
  * active (plan step 8). Status is never set, so the picklist default is what the entry condition
- * sees.
+ * sees. Since WC-3, Flow Claim_BeforeSave_AutoReject runs after it in the same save: a claim with
+ * no warranty, or that failed after its warranty ended, is Rejected; the warranty this Flow sets
+ * is unchanged.
  *
  * Fixture: P1 with warranties 01/04/2022-31/03/2024 and 01/04/2024-31/03/2027; P2 with none;
  * P3 with one warranty 01/04/2022-31/03/2024; P4 with one warranty 01/01/2026-31/12/2027.
@@ -26,6 +28,7 @@ private with sharing class ClaimWarrantyTest {
 
   private static Map<String, Asset> pumps;
   private static Map<String, Id> warranties;
+  private static Map<Id, Date> endDates;
 
   @TestSetup
   static void createFixture() {
@@ -75,10 +78,12 @@ private with sharing class ClaimWarrantyTest {
       keysByPumpId.put(pump.Id, key);
     }
     warranties = new Map<String, Id>();
+    endDates = new Map<Id, Date>();
     for (Warranty__c warranty : [
-      SELECT Id, Pump__c, Start_Date__c
+      SELECT Id, Pump__c, Start_Date__c, End_Date__c
       FROM Warranty__c
     ]) {
+      endDates.put(warranty.Id, warranty.End_Date__c);
       warranties.put(
         keysByPumpId.get(warranty.Pump__c) +
           '-' +
@@ -109,6 +114,15 @@ private with sharing class ClaimWarrantyTest {
         : null;
     }
     return null;
+  }
+
+  // WC-3 rule 1 for the fixture, none of whose pumps is excluded: Rejected with no warranty or a
+  // failure after its end date, otherwise Draft.
+  private static String expectedStatus(Id warranty, Date failureDate) {
+    return warranty == null ||
+      failureDate > endDates.get(warranty)
+      ? 'Rejected'
+      : 'Draft';
   }
 
   private static Claim__c fileClaim(String pumpKey, Date failureDate) {
@@ -186,7 +200,11 @@ private with sharing class ClaimWarrantyTest {
       result.Warranty__c,
       'Failure before any warranty should leave it blank'
     );
-    Assert.areEqual('Draft', result.Status__c, 'The claim should be Draft');
+    Assert.areEqual(
+      'Rejected',
+      result.Status__c,
+      'Since WC-3 a claim with no warranty is Rejected'
+    );
   }
 
   // Criterion 18
@@ -204,7 +222,11 @@ private with sharing class ClaimWarrantyTest {
       result.Warranty__c,
       'A pump with no warranties should leave it blank'
     );
-    Assert.areEqual('Draft', result.Status__c, 'The claim should be Draft');
+    Assert.areEqual(
+      'Rejected',
+      result.Status__c,
+      'Since WC-3 a claim with no warranty is Rejected'
+    );
   }
 
   // Criterion 19
@@ -274,13 +296,14 @@ private with sharing class ClaimWarrantyTest {
     );
   }
 
-  // Criterion 23
+  // Criterion 23. Since WC-3 the claim must stay Draft to be checked again, so it is on P3 with the
+  // P3-2022 warranty; a claim with no warranty would be rejected on insert and never re-checked.
   @IsTest
   static void newWarrantyDoesNotChangeExistingClaims() {
     loadFixture();
-    Claim__c claim = fileClaim('P2', D_2026_12_02);
+    Claim__c claim = fileClaim('P3', D_2023_01_10);
     Warranty__c added = TestDataFactory.newWarranty(
-      pumps.get('P2').Id,
+      pumps.get('P3').Id,
       Date.newInstance(2026, 1, 1),
       Date.newInstance(2026, 12, 31)
     );
@@ -299,11 +322,13 @@ private with sharing class ClaimWarrantyTest {
     );
     Test.stopTest();
 
-    Assert.isNull(
+    Assert.areEqual(
+      warranties.get('P3-2022'),
       afterNewWarranty,
       'A new warranty should not change an existing claim'
     );
-    Assert.isNull(
+    Assert.areEqual(
+      warranties.get('P3-2022'),
       afterOtherEdit,
       'Editing What Happened should not recalculate the warranty'
     );
@@ -353,7 +378,14 @@ private with sharing class ClaimWarrantyTest {
           ' on ' +
           claim.Failure_Date__c
       );
-      Assert.areEqual('Draft', claim.Status__c, 'Every claim should be Draft');
+      Assert.areEqual(
+        expectedStatus(expected, claim.Failure_Date__c),
+        claim.Status__c,
+        'Wrong status for ' +
+          keysByPumpId.get(claim.Pump__c) +
+          ' on ' +
+          claim.Failure_Date__c
+      );
       if (claim.Warranty__c != null) {
         withWarranty++;
       }

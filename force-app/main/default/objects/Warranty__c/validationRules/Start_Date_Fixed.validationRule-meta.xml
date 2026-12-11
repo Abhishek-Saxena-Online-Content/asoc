@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_Date_Fixed</fullName>
+    <active>true</active>
+    <description
+  >A warranty&apos;s start date is fixed once created (WC-3 rule 8, criterion 29). ISCHANGED is false on create. Holders of custom permission Correct_Warranty_Details (Claims_Manager) may correct it.</description>
+    <errorConditionFormula
+  >AND(ISCHANGED(Start_Date__c), NOT($Permission.Correct_Warranty_Details))</errorConditionFormula>
+    <errorDisplayField>Start_Date__c</errorDisplayField>
+    <errorMessage
+  >Only a claims manager can change the start date, to correct a mistake.</errorMessage>
+</ValidationRule>

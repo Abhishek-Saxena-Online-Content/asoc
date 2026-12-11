@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description
+    >Reason 3: the failure date is after the warranty&apos;s end date. Rejects the claim, ticks Auto Rejected and sets the reason. Assigns to $Record only: a before-save Flow needs no Update Records.</description>
+        <name>Reject_After_End</name>
+        <label>Reject After End</label>
+        <locationX>314</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Rejected</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Auto_Rejected__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Rejection_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Reason_After_End</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description
+    >Reason 1: the pump is excluded from warranty. Rejects the claim, ticks Auto Rejected and sets the reason. Assigns to $Record only: a before-save Flow needs no Update Records.</description>
+        <name>Reject_Excluded</name>
+        <label>Reject Excluded</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Rejected</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Auto_Rejected__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Rejection_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Reason_Excluded</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description
+    >Reason 2: the claim has no warranty on its failure date. Rejects the claim, ticks Auto Rejected and sets the reason. Assigns to $Record only: a before-save Flow needs no Update Records.</description>
+        <name>Reject_No_Warranty</name>
+        <label>Reject No Warranty</label>
+        <locationX>182</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Rejected</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Auto_Rejected__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Rejection_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Reason_No_Warranty</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <constants>
+        <description
+    >Rejection reason 3, exact wording from WC-3 spec 3.7.</description>
+        <name>Reason_After_End</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>The pump failed after its warranty ended.</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <description
+    >Rejection reason 1, exact wording from WC-3 spec 3.7.</description>
+        <name>Reason_Excluded</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>The pump is excluded from warranty.</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <description
+    >Rejection reason 2, exact wording from WC-3 spec 3.7.</description>
+        <name>Reason_No_Warranty</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>The claim has no warranty.</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <description
+    >Reason 3: is the failure date after the warranty&apos;s end date? A failure on the end date is covered (rule 3). After: Reject_After_End. Otherwise the Flow ends and the claim stays Draft, reason empty, mark not ticked.</description>
+        <name>Failed_After_End</name>
+        <label>Failed After End?</label>
+        <locationX>446</locationX>
+        <locationY>863</locationY>
+        <defaultConnectorLabel>Covered</defaultConnectorLabel>
+        <rules>
+            <name>After_End_Date</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Failure_Date__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference
+          >Get_Warranty.End_Date__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Reject_After_End</targetReference>
+            </connector>
+            <label>After End Date</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+    >Reason 2: does the claim have a warranty? The warranty is the one Claim_BeforeSave_SetWarranty set at trigger order 10 in the same save. None: Reject_No_Warranty. Otherwise: Get_Warranty.</description>
+        <name>Has_Warranty</name>
+        <label>Has Warranty?</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Get_Warranty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Has Warranty</defaultConnectorLabel>
+        <rules>
+            <name>No_Warranty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Warranty__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Reject_No_Warranty</targetReference>
+            </connector>
+            <label>No Warranty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+    >Reason 1, checked first so only the first reason that applies is given (rule 1): is the pump excluded from warranty? Excluded: Reject_Excluded. Otherwise: Has_Warranty.</description>
+        <name>Pump_Excluded</name>
+        <label>Pump Excluded?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Has_Warranty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Excluded</defaultConnectorLabel>
+        <rules>
+            <name>Is_Excluded</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference
+        >Get_Pump.Warranty_Excluded__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Reject_Excluded</targetReference>
+            </connector>
+            <label>Is Excluded</label>
+        </rules>
+    </decisions>
+    <description
+  >Rejects an ineligible Draft claim as it is saved, with the reason and Auto Rejected ticked (WC-3 rules 1 to 4). Checks in order: pump excluded, no warranty, failure after the warranty&apos;s end date; only the first reason applies. Runs before save at trigger order 20, after Claim_BeforeSave_SetWarranty (10), on create and when Pump, Warranty or Failure Date changes on a Draft claim. System context without sharing (design 5.5): it reads one pump and one warranty, which every app user can read, and writes Status, Rejection Reason and Auto Rejected on the claim being saved, fields no user can edit. No fault path: a failed query fails the save, so an ineligible claim is never saved as Draft.</description>
+    <environments>Default</environments>
+    <interviewLabel
+  >Claim BeforeSave AutoReject {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Claim BeforeSave AutoReject</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description
+    >One query, first record only: the claim&apos;s pump and its exclusion mark. Pump is required on a claim, so the pump exists.</description>
+        <name>Get_Pump</name>
+        <label>Get Pump</label>
+        <locationX>182</locationX>
+        <locationY>215</locationY>
+        <connector>
+            <targetReference>Pump_Excluded</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Pump__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Warranty_Excluded__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description
+    >One query, first record only: the claim&apos;s warranty and its end date. Reached only when the claim has a warranty, so the record exists.</description>
+        <name>Get_Warranty</name>
+        <label>Get Warranty</label>
+        <locationX>446</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Failed_After_End</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Warranty__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Warranty__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>End_Date__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Pump</targetReference>
+        </connector>
+        <filterFormula
+    >AND(ISPICKVAL({!$Record.Status__c}, &quot;Draft&quot;), OR(ISNEW(), ISCHANGED({!$Record.Pump__c}), ISCHANGED({!$Record.Warranty__c}), ISCHANGED({!$Record.Failure_Date__c})))</filterFormula>
+        <object>Claim__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <triggerOrder>20</triggerOrder>
+</Flow>

@@ -3,7 +3,9 @@
  * adds or removes its photos, and files on other records are not affected. Links are inserted and
  * deleted in user mode inside System.runAs. Claims owned by the agent are created inside
  * System.runAs(agent), so the owner and the role hierarchy are real. Files are synthetic.
- * These tests do not depend on Flow Claim_BeforeSave_SetWarranty.
+ * Since WC-3 a claim for a pump with no warranty on its failure date is rejected automatically, so
+ * the setup pump, which every claim here is for, has a warranty 01/04/2024 to 31/03/2027 and its
+ * claims stay Draft. The other pumps only carry files.
  */
 @IsTest
 private with sharing class ClaimFileRulesTest {
@@ -40,10 +42,10 @@ private with sharing class ClaimFileRulesTest {
       null,
       new List<String>{ BASE_PERMISSION_SET }
     );
-    Asset pump = TestDataFactory.createPumps(
-      TestDataFactory.createAccounts(1),
-      1
-    )[0];
+    Asset pump = TestDataFactory.createPumpWithWarranty(
+      Date.newInstance(2024, 4, 1),
+      Date.newInstance(2027, 3, 31)
+    );
     System.runAs(agent) {
       Claim__c claim = TestDataFactory.newClaim(pump.Id, FAILURE_DATE);
       insert claim;

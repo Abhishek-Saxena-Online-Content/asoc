@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rejection_Reason__c</fullName>
+    <description
+  >Why the claim was rejected. Set by Flow Claim_BeforeSave_AutoReject for ineligible claims (WC-3); from WC-4 also by the approver. Read-only in every permission set in WC-3.</description>
+    <inlineHelpText
+  >Why the claim was rejected. Filled in automatically for ineligible claims; the approver enters it when rejecting.</inlineHelpText>
+    <label>Rejection Reason</label>
+    <type>TextArea</type>
+</CustomField>

@@ -2,7 +2,8 @@
  * WC-1 record rules on Warranty__c (plan 4.2): auto-number name, required fields, the
  * End_Date_After_Start_Date validation rule, the Active formula and restrict delete on Pump.
  * These tests do not depend on Flow Warranty_AfterSave_Validate: every scenario uses one
- * warranty per pump, so they pass whether or not the Flow is active.
+ * warranty per pump, so they pass whether or not the Flow is active. Since WC-3 only a claims
+ * manager changes a warranty's dates, so the update test runs as one.
  */
 @IsTest
 private with sharing class WarrantyTest {
@@ -143,9 +144,15 @@ private with sharing class WarrantyTest {
     );
   }
 
-  // Criterion 3, on update
+  // Criterion 3, on update (WC-3 criterion 32). Run as a claims manager, because WC-3's
+  // End_Date_Changes_Only_By_Extension would otherwise refuse the change first.
   @IsTest
   static void refusesEndBeforeStartOnUpdate() {
+    User manager = TestDataFactory.createUser(
+      'Claims_Manager',
+      'Claims_Manager_Group',
+      null
+    );
     Asset pump = createPump();
     Warranty__c warranty = createWarranty(pump.Id, START_DATE, END_DATE);
     Warranty__c change = new Warranty__c(
@@ -154,13 +161,15 @@ private with sharing class WarrantyTest {
     );
 
     Test.startTest();
-    try {
-      update change;
-      Assert.fail(
-        'Expected End_Date_After_Start_Date to refuse moving the end date before the start date'
-      );
-    } catch (DmlException e) {
-      assertEndBeforeStartRefused(e);
+    System.runAs(manager) {
+      try {
+        update change;
+        Assert.fail(
+          'Expected End_Date_After_Start_Date to refuse moving the end date before the start date'
+        );
+      } catch (DmlException e) {
+        assertEndBeforeStartRefused(e);
+      }
     }
     Test.stopTest();
 

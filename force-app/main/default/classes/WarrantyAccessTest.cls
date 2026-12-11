@@ -3,6 +3,7 @@
  * inside System.runAs, because runAs alone does not enforce object or field permissions.
  * Test users, their roles and their permission set assignments are test data and are rolled back.
  * These tests do not depend on Flow Warranty_AfterSave_Validate: no scenario creates an overlap.
+ * WC-3 rule 8: only a claims manager changes a warranty's pump or dates once it is created.
  */
 @IsTest
 private with sharing class WarrantyAccessTest {
@@ -11,6 +12,8 @@ private with sharing class WarrantyAccessTest {
   private static final String FINANCE_CONTROLLER = 'Finance_Controller';
   private static final String SERVICE_AGENT = 'Service_Agent';
   private static final String AGENT_GROUP = 'Claims_Agent_Group';
+  private static final String MANAGER_GROUP = 'Claims_Manager_Group';
+  private static final String END_DATE_MESSAGE = 'The end date changes only when an extension is accepted. Ask a claims manager to correct a mistake.';
   private static final String BASE_PERMISSION_SET = 'Claims_Base';
   private static final String AGENT_PERMISSION_SET = 'Claims_Agent';
   private static final Date JAN_1 = Date.newInstance(2026, 1, 1);
@@ -103,11 +106,16 @@ private with sharing class WarrantyAccessTest {
     );
   }
 
-  // Criteria 14 and 16: Grant Access Using Hierarchies
+  // Criteria 14 and 16: Grant Access Using Hierarchies. Since WC-3 the manager holds
+  // Claims_Manager_Group, whose custom permission lets the date change past the WC-3 rules.
   @IsTest
   static void managerEditsThroughHierarchy() {
     User agent = createAgentInRole(SERVICE_AGENT);
-    User manager = createAgentInRole(CLAIMS_MANAGER);
+    User manager = TestDataFactory.createUser(
+      CLAIMS_MANAGER,
+      MANAGER_GROUP,
+      null
+    );
     // Owned by an agent, below the manager. The sharing default is Read and the rule shares with
     // Service Agent only, so the manager can edit it only through the role hierarchy.
     Warranty__c warranty = createWarranty(createPump().Id, agent.Id);
@@ -208,7 +216,8 @@ private with sharing class WarrantyAccessTest {
     );
   }
 
-  // Criteria 16 and 17
+  // Criteria 16 and 17; WC-3 criterion 30. The sharing rule still gives the agent edit access to
+  // another user's warranty: the change is refused by WC-3's end-date rule, not by record access.
   @IsTest
   static void agentEditsWarrantyOwnedByAnotherUser() {
     User agent = createAgentInRole(SERVICE_AGENT);
@@ -220,7 +229,24 @@ private with sharing class WarrantyAccessTest {
 
     Test.startTest();
     System.runAs(agent) {
-      Database.update(change, AccessLevel.USER_MODE);
+      try {
+        Database.update(change, AccessLevel.USER_MODE);
+        Assert.fail(
+          'Since WC-3 an agent should not change a warranty\'s end date'
+        );
+      } catch (DmlException e) {
+        Assert.areEqual(
+          StatusCode.FIELD_CUSTOM_VALIDATION_EXCEPTION,
+          e.getDmlType(0),
+          'Expected the end-date rule, not a record access denial: ' +
+          e.getMessage()
+        );
+        Assert.areEqual(
+          END_DATE_MESSAGE,
+          e.getDmlMessage(0),
+          'The rule should show the spec message'
+        );
+      }
     }
     Test.stopTest();
 
@@ -235,9 +261,9 @@ private with sharing class WarrantyAccessTest {
       'The warranty should still be owned by the user who created it'
     );
     Assert.areEqual(
-      NEW_END,
+      DEC_31,
       stored.End_Date__c,
-      'An agent should edit a warranty created by another user'
+      'The end date should be unchanged'
     );
   }
 

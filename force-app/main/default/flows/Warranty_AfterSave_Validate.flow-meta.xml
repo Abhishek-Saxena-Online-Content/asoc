@@ -3,6 +3,19 @@
     <apiVersion>68.0</apiVersion>
     <customErrors>
         <description
+    >Stops the save and shows the claims message at the top of the page (WC-3 spec 3.7, criterion 35). Reached only when the pump changed and the warranty has a claim. Last element, no connector.</description>
+        <name>Has_Claims_Error</name>
+        <label>Has Claims Error</label>
+        <locationX>314</locationX>
+        <locationY>755</locationY>
+        <customErrorMessages>
+            <errorMessage
+      >This warranty already has claims, so its pump can&apos;t be changed. Record a new warranty for the right pump.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description
     >Stops the save and shows the overlap message in a window on the record, since the spec names no field for it. Reached only when another warranty for the same pump overlaps. Last element, no connector.</description>
         <name>Overlap_Error</name>
         <label>Overlap Error</label>
@@ -16,11 +29,38 @@
     </customErrors>
     <decisions>
         <description
-    >Checks whether Get_Overlapping_Warranty found a record. Found: go to Overlap_Error. Not found: the Flow ends and the save stands.</description>
+    >Checks whether Get_Claim_On_Warranty found a claim. Found: Has_Claims_Error. Not found: the Flow ends and the pump change stands (criterion 34).</description>
+        <name>Claim_Found</name>
+        <label>Claim Found?</label>
+        <locationX>446</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>No Claims</defaultConnectorLabel>
+        <rules>
+            <name>Claim_Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Claim_On_Warranty</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Has_Claims_Error</targetReference>
+            </connector>
+            <label>Claim Exists</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+    >Checks whether Get_Overlapping_Warranty found a record. Found: go to Overlap_Error. Not found: Pump_Changed_On_Update (WC-3).</description>
         <name>Overlap_Found</name>
         <label>Overlap Found?</label>
         <locationX>182</locationX>
         <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Pump_Changed_On_Update</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>No Overlap</defaultConnectorLabel>
         <rules>
             <name>Overlap_Exists</name>
@@ -39,8 +79,39 @@
             <label>Overlap Exists</label>
         </rules>
     </decisions>
+    <decisions>
+        <description
+    >WC-3: did this save change the pump of an existing warranty? Uses $Record__Prior, which is null on create, so a new warranty and a date-only change (criterion 36) go no further. Changed: Get_Claim_On_Warranty. Otherwise the Flow ends.</description>
+        <name>Pump_Changed_On_Update</name>
+        <label>Pump Changed On Update?</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Pump Unchanged</defaultConnectorLabel>
+        <rules>
+            <name>Pump_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pump__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Pump__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Claim_On_Warranty</targetReference>
+            </connector>
+            <label>Pump Changed</label>
+        </rules>
+    </decisions>
     <description
-  >Stops a warranty save when its dates overlap another warranty for the same pump (WC-1). Record-triggered after save, so it sees every warranty, those saved in the same operation included. System context without sharing (design 5.5). Reads only.</description>
+  >Stops a warranty save when its dates overlap another warranty for the same pump (WC-1), then, when an existing warranty&apos;s pump changed, when the warranty has any claim (WC-3 rule 10). Record-triggered after save, so it sees every warranty, those saved in the same operation included. System context without sharing (design 5.5): it sees every claim, whoever owns it and whatever its status. Reads only.</description>
     <environments>Default</environments>
     <interviewLabel
   >Warranty AfterSave Validate {!$Flow.CurrentDateTime}</interviewLabel>
@@ -64,6 +135,29 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description
+    >One query, first record only, Id only: any claim on this warranty, whoever filed it and whatever its status (WC-3 rule 10, criterion 35).</description>
+        <name>Get_Claim_On_Warranty</name>
+        <label>Get Claim On Warranty</label>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Claim_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Warranty__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Claim__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <description
     >One query, first record only, Id only: another warranty for the same pump, not this one, that starts on or before this End Date and ends on or after this Start Date. Touching dates count as overlap.</description>

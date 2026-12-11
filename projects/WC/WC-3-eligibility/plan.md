@@ -1,4 +1,4 @@
-Status: Approved
+Status: Partially approved
 
 Approved: Tech lead, 2026-12-11
 
@@ -472,4 +472,11 @@ The two system-context Flows need no record: their descriptions carry the reason
 
 ## 9. Unapproved changes
 
-None.
+### U3: `Claims_Manager` also grants Read on Account
+
+- **Kind:** change
+- **Where:** section 2.6, the `Claims_Manager` row, Change column
+- **Wording:** "Object: Asset Read and Edit; `Warranty__c` Read and Edit; no Create or Delete, no View All or Modify All." becomes "Object: Account Read; Asset Read and Edit; `Warranty__c` Read and Edit; no Create or Delete, no View All or Modify All. Account Read is there because the platform requires it in the same permission set as Asset access." The rest of the row is unchanged.
+- **Proposed by:** Developer, 2026-12-11
+- **Why:** `/sdd-build` round 2, proof validation (step 4), job `0Afg800000PnAr3CAF`: the platform refused `Claims_Manager` with "Permission Read Asset depends on permission(s): Read Account", and `Claims_Manager_Group` failed with it. No tests ran and nothing was deployed. Read on Account changes no one's access: `Claims_Manager` goes only into `Claims_Manager_Group`, which also holds `Claims_Base`, and `Claims_Base` already grants Read on Account. Design 5.4 and the WC-3 row of `stories.md` list what `Claims_Manager` grants without saying "only", so neither changes.
+- **Relied on by:** `build.md` section 2; `permissionsets/Claims_Manager.permissionset-meta.xml`.
