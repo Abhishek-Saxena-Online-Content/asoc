@@ -22,15 +22,18 @@ Work on the story's branch, as `CLAUDE.md` names it, which `/sdd-spec` created. 
 3. If `test.md` exists and has open unapproved changes, show each to QA with a recommendation, and let QA settle them: one yes accepts every recommendation, or they go one by one.
 4. Read `docs/constitution.md`, `docs/standards/security.md`, `docs/standards/testing.md`, the standards for each technology in the plan, and the template.
 5. Verify the org's identity as `CLAUDE.md` says. Check read-only that the org holds what build.md section 9 says is there. If it doesn't, stop.
-6. Run the story's tests in the org, as plan section 4 and `CLAUDE.md` give them. Follow each run to its final result.
-7. Go through the manual checks in plan section 4.9 with QA. Record who ran each one, as which user, what was seen, and whether QA observed it.
-8. Give every acceptance criterion in spec section 3 a result: passed, failed or not checked. For a defect, run the steps to reproduce in spec section 1.2 again.
-9. Write `test.md` from the template as you go. If it holds an earlier round, this is a new round: replace each section with this round's results, and keep one line for the old round under "Earlier rounds", with its commit and test-run IDs.
-10. When done, summarise the results and anything open. Ask QA whether to approve `test.md`.
+6. Use the project's test personas from `project.md`'s Org baseline for manual checks, by persona name. If one the plan needs is missing, stop: creating it is a `/sdd-project` step. If one is inactive, turning it on is the plan's own `[AUTH]` step, with its clean-up; if the plan has no such step, stop and say so.
+7. Run the story's tests in the org, as plan section 4 and `CLAUDE.md` give them. Follow each run to its final result.
+8. Go through the manual checks in plan section 4.9 with QA. Record who ran each one, as which persona, what was seen (messages word for word), and whether QA observed it or it rests on a report.
+9. Give every acceptance criterion in spec section 3 a result: passed, failed or not checked, with the evidence it rests on (run ID, org record, seen by Claude, or a person's report by role). For a defect, run the steps to reproduce in spec section 1.2 again.
+10. Write `test.md` from the template as you go. If it holds an earlier round, this is a new round: replace each section with this round's results, and keep one line for the old round under "Earlier rounds", with its commit and test-run IDs.
+11. When done, summarise the results and anything open. Ask QA whether to approve `test.md`.
 
 ## `[AUTH]` steps
 
-Before each step that changes an org, stop. That includes creating or cleaning up data for a check, and sending data to another system's test endpoint. Say the action, the data and the target org alias. Wait for QA's yes to that step. A yes covers that step alone. Record it in test.md section 6. Use synthetic data only.
+Before each step that changes an org, stop. That includes creating or cleaning up data for a check, and sending data to another system's test endpoint. Say the action, the data and the target org alias. Wait for QA's yes, in words, to that step. A yes covers that step alone. Record it in test.md section 6. If QA goes ahead without a yes, record the authorisation as "Pending" and ask for it at once; `test.md` isn't approved while one is pending, unless the tech lead decides it stands. Use synthetic data only.
+
+If you learn that anyone changed the org by hand outside a plan step, record it in test.md section 6 at once, marked "Not a plan step", and say whether it changes what is being tested.
 
 ## Rules
 

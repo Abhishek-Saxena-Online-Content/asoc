@@ -55,7 +55,7 @@ As a <role>, I want <capability>, so that <benefit>.
 ## 3. Acceptance criteria
 
 <!--
-Numbered once across the whole spec, never renumbered after approval. Each criterion names who acts, what they do, and the result they see, so QA can check it.
+Numbered once across the whole spec, never renumbered after approval. A criterion added later takes the next free number and goes in the section for its topic, so numbers may run out of order there; a removed criterion's number is not reused. Each criterion names who acts, what they do, and the result they see, so QA can check it.
 Cover the cases the business cares about: what is allowed and refused, boundaries such as equal dates or limits, empty and missing values, many records at once, and who can and can't do it.
 Use the roles from the requirements. Define any role used here in business terms below.
 -->

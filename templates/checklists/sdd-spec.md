@@ -10,7 +10,7 @@
 6. Every role used in the criteria is defined in business terms.
 7. Messages users see are given word for word.
 8. Optional blocks for screens, reports, other systems and data loads are present when the story has them, and cover failure cases.
-9. Nothing in the spec is impossible or unsafe to build on the platform, as the design stands.
+9. Nothing in the spec is impossible or unsafe to build on the platform, as the design stands and as `docs/platform-facts.md` records it. A criterion a listed behaviour makes impossible is a question for the PO.
 10. The spec stays within its row in stories.md. Anything beyond it is out of scope or a question.
 11. Out of scope names later stories by key.
 12. A foundation story says what later stories rely on and how it is tested alone.

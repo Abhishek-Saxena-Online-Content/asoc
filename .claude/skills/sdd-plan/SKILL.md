@@ -20,12 +20,16 @@ Work on the story's branch, as `CLAUDE.md` names it, which `/sdd-spec` created. 
 1. Stop if `$0` is missing. Read `docs/workflow.md`, then the project's `project.md` (workflow.md section 7). Find the story folder.
 2. Read the story's `spec.md` and the design. Stop if either is Draft, and say which. Approved or Partially approved is enough; where the plan relies on an unapproved change, name the item there.
 3. If `plan.md`, or a decision record it names, has open unapproved changes and the tech lead is running this skill, show each with a recommendation first, and let the tech lead settle them: one yes accepts every recommendation, or they go one by one.
-4. Read `docs/constitution.md`, `docs/standards/security.md`, `docs/standards/testing.md`, the standards for every technology the story touches (`CLAUDE.md` says which), the extra standards `project.md` lists, and the template.
+4. Read `docs/constitution.md`, `docs/standards/security.md`, `docs/standards/testing.md`, the standards for every technology the story touches (`CLAUDE.md` says which), the extra standards `project.md` lists, `docs/platform-facts.md`, the Org baseline in `project.md`, and the template.
 5. Inspect the repository for the components, automation and tests the story touches. Reuse safe patterns and report unsafe ones.
 6. Fill the template. Every component and test traces to the spec and design. Map every criterion to a test or check. Mark every step that changes an org `[AUTH]`. A defect needs a test that fails before the fix.
+   - Every platform behaviour the plan relies on, listed in `docs/platform-facts.md` or not, gets a test or a read-only check in plan section 3, which `/sdd-build` runs before the first deployment.
+   - Manual checks use the project's test personas, by persona name. A persona the story needs that doesn't exist is a step before build: `/sdd-project` creates it, as an `[AUTH]` step. Turning an existing persona on or off is this plan's own `[AUTH]` step, with its clean-up, and keeps the number active within what the Org baseline says the licences allow.
+   - After any deployment that changes access (permission sets, profiles, layouts, record types, apps, tab settings, pages or sharing), add the persona check step: read-only checks, then a named role logs in as each persona and opens the pages the story touches.
+   - Every manual or `[AUTH]` step names the role that does it. Ask that role, or the person speaking for it, to agree, and record the agreement and date in plan section 5 before asking for approval.
 7. A departure from a standard or the design, an exception to the constitution, or system-context work gets a decision record, at `Status: Draft`, in the decisions folder `project.md` names, with the next free number. Name it in the plan. A departure from the design also needs the architect's approval of the plan.
 8. If `plan.md` exists, check the spec, design and decision records first, and propose the smallest change that keeps them all consistent. Show the difference. The tech lead's yes approves the plan again. Anyone else's change goes in as unapproved changes; a change another document needs goes into that one the same way.
-9. Summarise open questions, open unapproved changes, and decision records waiting for the tech lead. Suggest a `/sdd-review` in a fresh session. Ask the tech lead whether to approve the plan.
+9. Summarise open questions, open unapproved changes, and decision records waiting for the tech lead. Suggest a `/sdd-review` in a fresh session. Ask the tech lead whether to approve the plan. Don't ask while a manual or `[AUTH]` step lacks its role's agreement.
 
 ## Rules
 

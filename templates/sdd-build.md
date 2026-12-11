@@ -18,7 +18,7 @@ Earlier rounds: <one line each: round, date, commit, validation and deployment j
 
 ## 1. Org checks
 
-<!-- The read-only checks in plan section 3, each with its result. Any result that conflicts with the plan stops the build: say what happened next. -->
+<!-- The read-only checks in plan section 3, each with its result, including the Org baseline facts the story relies on and the platform-behaviour checks, which run before the first deployment. Any result that conflicts with the plan stops the build, and a failed platform-behaviour check stops it before anything is deployed: say what happened next. -->
 
 | Check   | Result   |
 | ------- | -------- |
@@ -58,9 +58,11 @@ Deployment gate: <date: requirements, design, story list, spec, plan and decisio
 | ------ | -------- | ------- | --------- |
 | `<id>` | <commit> | <scope> | <outcome> |
 
+Persona check: <after each deployment that changed access: the read-only checks and their results; then, for each test persona, the role who logged in as it, the pages opened and what they saw. Or "Not needed: no deployment changed access">
+
 ## 7. Org changes
 
-<!-- Every [AUTH] step taken during build, in order: the action, the target org alias, who did it (the skill, or a person by role for steps done by hand, such as entering credential values), who authorised it (by role), and when. Deployments, activations after a debug run, permission assignments, credential values, data. Never the values themselves. Steps the plan lists but build didn't take go in section 9. -->
+<!-- Every [AUTH] step taken during build, in order: the action, the target org alias, who did it (the skill, or a person by role for steps done by hand, such as entering credential values), who authorised it (by role), and when. Deployments, activations after a debug run, permission assignments, credential values, data. Never the values themselves. Steps the plan lists but build didn't take go in section 9. An activation gives the debug run's result, or says it was not reported. A change made by hand outside a plan step is recorded here at once, marked "Not a plan step", with who did it and whether it changes what was built or tested. -->
 
 | Step | Action   | Org       | Done by         | Authorised by | Date   |
 | ---- | -------- | --------- | --------------- | ------------- | ------ |

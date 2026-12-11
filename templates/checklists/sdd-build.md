@@ -15,3 +15,6 @@
 11. Nothing not run is called passing. Only deployment and test-run IDs appear as evidence.
 12. "Ready for test" names the deployed version, what is active and assigned, and what is not done.
 13. No build round started while an unapproved change to a business rule or criterion was open.
+14. The plan's platform-behaviour checks ran before the first deployment, and each result is recorded.
+15. After every deployment that changed access, the persona check is recorded: the read-only results, and for each persona the role who logged in, the pages opened and what they saw.
+16. Every change made to the org by hand outside a plan step is recorded in section 7, marked "Not a plan step". Every activation gives the debug run's result, or says it was not reported.

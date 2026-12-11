@@ -7,7 +7,7 @@ Change this page only through a reviewed pull request.
 ## 1. Principles
 
 - **A person starts every skill.** A skill runs only when a person runs it. Claude never starts one by itself, not even the next stage's.
-- **Claude drafts; the owner approves.** Every document has one owner, who approves it (section 4). Claude writes Draft, or Partially approved when it adds an unapproved change; it writes Approved only after the owner's yes. Only a person merges.
+- **Claude drafts; the owner approves.** Every document has one owner, who approves it (section 4). Claude writes Draft, or Partially approved when it adds an unapproved change; it writes Approved only after the owner's yes. Claude merges a PR only after the tech lead's yes to it by number (section 4).
 - **Draft input stops a stage.** A skill may start from Approved or Partially approved input. If an input is Draft, the skill stops and says which. One exception: an unapproved change to a business rule or acceptance criterion is settled by the PO before `/sdd-build` starts.
 - **Deployment is the hard gate.** `/sdd-build` may build and validate from Partially approved documents. Before any deployment, every document the story relies on is Approved, with no unapproved changes (section 4).
 - **The smallest consistent change.** When something must change, Claude checks the other documents first, then proposes the smallest change that keeps all of them consistent.
@@ -17,17 +17,19 @@ Change this page only through a reviewed pull request.
 - **One story fits one spec, one plan and one PR.** `/sdd-stories` slices to that rule (section 5).
 - **One story, one branch, one PR.** `/sdd-spec` creates the story's branch, named as `CLAUDE.md` says, from an up-to-date `main`, or switches to it if it exists. `/sdd-plan`, `/sdd-build`, `/sdd-test` and `/sdd-report` work on that branch and stop if it isn't checked out; they never create it. Every change made for a story stays on its branch and goes to `main` in its one PR: its spec, plan, build, test and report, its metadata and code, and any change it needs to the requirements, design, story list, decision records or `project.md`. Project-level stages (0 to 3) use a branch named for the work, as `CLAUDE.md` says for work that isn't a story, only when they serve no single story. Every skill keeps local changes safe before switching branches, and never commits or pushes unless asked.
 - **Nothing private is committed.** The repository is public. No org IDs, URLs, tokens or customer data in any committed file. Private project facts go in `projects/<KEY>/project.local.md`, which git ignores. Skills may read it, but never copy its contents into a committed file, a commit message or a PR. Reports may list deployment and test-run IDs as evidence, because they reveal nothing private. Record IDs of data or users, and org IDs, never go in.
-- **Remote changes stop for authorisation.** A plan marks every step that changes an org (deployment, activation, data, permission assignment) with `[AUTH]`. A skill stops at each one and waits for a person to authorise it, naming the action and the target org.
+- **Remote changes stop for authorisation.** A plan marks every step that changes an org (deployment, activation, data, permission assignment) with `[AUTH]`. A skill stops at each one and waits for a person to authorise it, naming the action and the target org. Every manual or `[AUTH]` step names the role that does it, and that role agrees before the plan is approved. A change made to the org by hand outside a plan step is recorded at once (section 4).
+- **Org facts are checked once per project.** The org facts every story relies on, and the test personas every story reuses, are in `project.md`'s Org baseline. `/sdd-project` checks them read-only; stories don't find them late.
+- **Platform behaviours are proved before deployment.** Behaviours learnt the hard way are in `docs/platform-facts.md`. A plan that relies on a platform behaviour gives it a test or a read-only check, which `/sdd-build` runs before the first deployment.
 
 ## 2. Roles
 
-| Role      | Does                                                                                                                                                                                                       |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PO        | Owns the business need. Approves requirements, the story list (including any foundation story) and each spec. Decides every business rule.                                                                 |
-| Architect | Owns the solution design. Approves the design, and any plan that departs from it. Checks the story list's dependencies and sizes in review.                                                                |
-| Tech lead | Owns the project setup and each plan. Checks in review that each spec can be built. Approves `project.md` changes in the PR, approves each plan, each report and each decision record, and merges each PR. |
-| Developer | Builds each story with `/sdd-build`, authorises its org steps, approves its build record (`build.md`) and opens the PR.                                                                                    |
-| QA        | Checks in review that every spec criterion is testable. Tests each story with `/sdd-test` in the org against the spec, and approves its test record (`test.md`).                                           |
+| Role      | Does                                                                                                                                                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PO        | Owns the business need. Approves requirements, the story list (including any foundation story) and each spec. Decides every business rule.                                                                                                  |
+| Architect | Owns the solution design. Approves the design, and any plan that departs from it. Checks the story list's dependencies and sizes in review.                                                                                                 |
+| Tech lead | Owns the project setup and each plan. Checks in review that each spec can be built. Approves `project.md` changes in the PR, approves each plan, each report and each decision record, and merges each PR or says yes to Claude merging it. |
+| Developer | Builds each story with `/sdd-build`, authorises its org steps, approves its build record (`build.md`) and opens the PR.                                                                                                                     |
+| QA        | Checks in review that every spec criterion is testable. Tests each story with `/sdd-test` in the org against the spec, and approves its test record (`test.md`).                                                                            |
 
 The role that approves a document owns it (section 4). On a small project one person may hold several roles. The approvals stay separate steps, each recorded in the document or the PR.
 
@@ -52,15 +54,15 @@ Every input in the Reads column must be Approved or Partially approved (section 
 
 Notes on each stage:
 
-0. **Project.** Creates `projects/<KEY>/` and `project.md` from the template, and the git-ignored `project.local.md` from its own template, `<KEY>` being the story key prefix. It works before any requirements exist: anything not yet decided stays a clear placeholder. If the folder exists, it updates it and shows the difference. `project.md` is a config file with no Status; its changes are reviewed in the PR. It says where the project's documents are, names its development org by alias, and lists any standards the project adds to the repo-wide ones.
+0. **Project.** Creates `projects/<KEY>/` and `project.md` from the template, and the git-ignored `project.local.md` from its own template, `<KEY>` being the story key prefix. It works before any requirements exist: anything not yet decided stays a clear placeholder. If the folder exists, it updates it and shows the difference. `project.md` is a config file with no Status; its changes are reviewed in the PR. It says where the project's documents are, names its development org by alias, and lists any standards the project adds to the repo-wide ones. Its Org baseline records the org facts every story relies on (currency, time zone, licences, the app users' profile, Lightning Experience, page layout assignments) and the test personas, each checked read-only with its result and date. Creating a test persona, or changing its profile, role or base access, is an `[AUTH]` step for `/sdd-project`. Turning an existing persona on or off is the story's own `[AUTH]` step, in its plan, with clean-up. Test personas are created once per project and reused by every story; their usernames and IDs go only in `project.local.md`.
 1. **Requirements.** Describes features, not stories. If `project.md` is missing, it follows the `/sdd-project` steps first; those steps live only in that skill.
 2. **Design.** Answers how the features will be built, and records the decisions the stories depend on. A departure from a standard, an exception to the constitution or system-context work gets a decision record (section 4).
 3. **Stories.** Slices each feature into stories using the design, to the sizing rules in section 5. Records each story's kind (feature, foundation, defect or technical), its dependencies and a delivery order. A defect or technical story found later is added as a row: by the PO, whose yes approves the list again, or by anyone else as an unapproved change.
-4. **Spec.** Creates the story's branch, or switches to it. Business only: the story, acceptance criteria in plain business language, the business rules, and what is out of scope. A defect says what happens now, what should happen, and how to reproduce it; a technical story says why it is needed and what must not change for users. It later becomes the Jira story. It names no components, metadata or API names. Business rules come from the PO; the skill lists open questions instead of filling gaps.
-5. **Plan.** Planning only, and where all technical detail goes: how the spec will be built, with components, metadata and API names, order, tests, the constitution principles it touches, the technical checks from the standards (such as no profile changes), and every `[AUTH]` step. A defect's plan has a test that fails before the fix. It writes a decision record when one is needed. Nothing is built while it is Draft.
-6. **Build.** Builds the metadata, code and Apex tests the plan lists, runs the local checks, then validates and deploys to the development org. It may build and validate from a Partially approved spec or plan, but checks the deployment gate (section 4) before every deployment, and stops at every `[AUTH]` step. If the plan can't be followed as written, the change is proposed in the plan as an unapproved change for the tech lead, and building and validation go on. It writes `build.md`: the org checks, any departure from the plan, local checks, validation and deployment each kept apart, every `[AUTH]` step and who authorised it, and data load results. The developer approves it.
+4. **Spec.** Creates the story's branch, or switches to it. Business only: the story, acceptance criteria in plain business language, the business rules, and what is out of scope. A defect says what happens now, what should happen, and how to reproduce it; a technical story says why it is needed and what must not change for users. It later becomes the Jira story. It names no components, metadata or API names. Business rules come from the PO; the skill lists open questions instead of filling gaps. It reads `docs/platform-facts.md`, and a criterion that a listed behaviour makes impossible becomes a question.
+5. **Plan.** Planning only, and where all technical detail goes: how the spec will be built, with components, metadata and API names, order, tests, the constitution principles it touches, the technical checks from the standards (such as no profile changes), and every `[AUTH]` step. A defect's plan has a test that fails before the fix. It reads `docs/platform-facts.md` and the Org baseline, gives every platform behaviour it relies on a test or a read-only check run before the first deployment, and names the role for every manual or `[AUTH]` step, which that role agrees to before approval. It uses the project's test personas. It writes a decision record when one is needed. Nothing is built while it is Draft.
+6. **Build.** Builds the metadata, code and Apex tests the plan lists, runs the local checks, then validates and deploys to the development org. It may build and validate from a Partially approved spec or plan, but checks the deployment gate (section 4) before every deployment, and stops at every `[AUTH]` step. Before the first deployment it runs the plan's platform-behaviour checks. After any deployment that changes access, it checks what it can read-only, then asks a person to log in as each test persona and open the pages the story touches. If the plan can't be followed as written, the change is proposed in the plan as an unapproved change for the tech lead, and building and validation go on. It writes `build.md`: the org checks, any departure from the plan, local checks, validation and deployment each kept apart, every `[AUTH]` step and who authorised it, and data load results. The developer approves it.
 7. **Test.** Runs all the tests in the org, and does the manual checks against each acceptance criterion in the spec. It records each result, and what was not run and why. Manual checks that change org data are `[AUTH]` steps. It writes `test.md`. A failure goes back to `/sdd-build` for a new round. A failure that shows the spec or plan is wrong becomes an unapproved change in that document, for its owner to settle; a change to a business rule or criterion is settled by the PO before the new round starts. Tests are never weakened to make a run pass. QA approves `test.md` when the results are complete.
-8. **Report.** Sums up `build.md` and `test.md` without adding results of its own: what was delivered, what remains open (unapproved changes still open included, by owner), deployment order and rollback limits, the PR description, and anything the templates did not fit, so the templates can be improved. The tech lead approves the report and merges.
+8. **Report.** Sums up `build.md` and `test.md` without adding results of its own: what was delivered, what remains open (unapproved changes still open included, by owner), deployment order and rollback limits, the PR description, and anything the templates did not fit, so the templates can be improved. It adds what the story learnt about the platform to `docs/platform-facts.md`. The tech lead approves the report, then merges the PR or says yes to Claude merging it (section 4).
 
 The plan says what was intended; `build.md` and `test.md` say what happened; the report sums up for the reviewer.
 
@@ -70,7 +72,7 @@ Business rules are decided only by the PO, and a person says yes before every or
 
 ### Statuses
 
-Every workflow document has a `Status` as its first line. `project.md` and `project.local.md` have none: the tech lead approves `project.md` changes in the PR.
+Every workflow document has a `Status` as its first line. `project.md`, `project.local.md` and `docs/platform-facts.md` have none. The tech lead owns `project.md` and `docs/platform-facts.md`, and approves their changes in the PR.
 
 | Status             | Means                                                                         |
 | ------------------ | ----------------------------------------------------------------------------- |
@@ -125,6 +127,22 @@ Anyone working on a story may change any document. A new document is drafted by 
 - The body shows only what is true now: no history lines, and no notes that it was amended or approved again. Git keeps the history.
 - A new build or test round replaces the old one in `build.md` or `test.md`. Each earlier round keeps one line: its number, date, commit, job IDs and outcome.
 
+### Org changes by hand
+
+- Every manual or `[AUTH]` step in a plan names the role that does it, and that role agrees before the plan is approved.
+- If anyone changes the org by hand outside a plan step, it is recorded at once: in the story's `build.md` or `test.md` (Org changes), marked "Not a plan step", or outside a story in `project.md`'s Org baseline. Claude records it as soon as it learns of it, and says whether it changes what was tested or deployed.
+
+### Merging
+
+Claude may merge a PR with the GitHub CLI, only after the tech lead says yes to that PR by number. Before asking, Claude checks and shows:
+
+- for a story's PR, its report is Approved;
+- no document in the PR has unapproved changes;
+- the PR's checks pass (`gh pr checks <number>`). If none are reported, Claude says so; that is not a pass, and the tech lead decides;
+- it has no conflicts with `main` (`gh pr view <number> --json mergeable,mergeStateStatus`).
+
+It merges with `gh pr merge <number> --merge --delete-branch`, then switches to `main` and pulls. Never `--admin` or `--auto`. A permission prompt still shows for every merge.
+
 ### `/sdd-review`
 
 - Runs in a fresh session, so it has not seen how the document was drafted.
@@ -177,6 +195,8 @@ The stages and rules are the same. What changes is who owns what, and how storie
 | Private project facts      | `projects/<KEY>/project.local.md`, ignored by git                                            |
 | Story documents            | The story's folder: `spec.md`, `plan.md`, `build.md`, `test.md` and `report.md`, plain names |
 | Decision records           | The decisions folder `project.md` names                                                      |
+| Org baseline and personas  | `project.md`, Org baseline; usernames and IDs in `project.local.md`                          |
+| Platform facts             | `docs/platform-facts.md`                                                                     |
 
 ## 8. Not covered yet
 

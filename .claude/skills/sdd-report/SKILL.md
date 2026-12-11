@@ -25,11 +25,14 @@ Work on the story's branch, as `CLAUDE.md` names it, which `/sdd-spec` created. 
 6. In report section 2, list every unapproved change still open in the documents the story relies on (requirements, design, story list, spec, plan, decision records, build and test records), by owner.
 7. Write the PR description in report section 4. It contains nothing private.
 8. For report section 5, "What the templates missed", ask the developer what didn't fit in each of the story's documents, as well as what you found.
-9. If `report.md` exists and the person running this skill is not the tech lead, put changes in as unapproved changes instead of editing the body. Summarise what remains open, and ask the tech lead, when present, whether to approve `report.md`.
+9. Platform facts: from `build.md` and `test.md`, list every platform behaviour the story learnt the hard way (a failed validation, a stopped build, a failed check) that `docs/platform-facts.md` doesn't have, or has wrong. `docs/platform-facts.md` is owned by the tech lead and approved in the PR, like `project.md`. With the developer's agreement, propose one line each in `docs/platform-facts.md`, for the tech lead to approve in the PR, with the story and date, under its heading, and list them in report section 5. Correct a line the story disproved, with the story and date.
+10. If `report.md` exists and the person running this skill is not the tech lead, put changes in as unapproved changes instead of editing the body. Summarise what remains open, and ask the tech lead, when present, whether to approve `report.md`.
 
 ## Rules
 
 - Follow `docs/workflow.md` sections 1 and 4. A new report is written as Draft. Once the tech lead has approved it, only the tech lead's own changes go in the body; anyone else's go in as unapproved changes. Write `Status: Approved` and the approval line only after the tech lead's yes to this document in this sitting.
 - Documents written before the templates may not match them. Follow what `project.md` notes about them. A story list without a Kind column means every story is a feature story. A document without an "Unapproved changes" section has none. If something a step needs is not where the template puts it, look where the document or `project.md` says it is; if it is not there either, stop and ask.
-- No org operations. Write only `report.md`, and unapproved changes in other documents.
+- Rollback steps no record tried may be cited from plan section 6, marked "plan, untested". The PR's criteria line splits passes on a run or org record from passes on a report alone.
+- Merging is not part of this skill. If the tech lead asks Claude to merge, follow `docs/workflow.md` section 4, Merging.
+- No org operations. Write only `report.md`, lines in `docs/platform-facts.md`, and unapproved changes in other documents.
 - Never commit or push unless asked.
