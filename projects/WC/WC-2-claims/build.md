@@ -1,4 +1,6 @@
-Status: Draft
+Status: Approved
+
+Approved: Developer, 2026-12-11
 
 # WC-2 build: Claims filed from the pump's page, with photos
 
