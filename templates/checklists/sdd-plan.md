@@ -19,4 +19,4 @@
 15. Risks and what stays unverified are listed.
 16. A defect has a test that fails before the fix, and says how it is run against the unfixed code without changing the org; or, if no test can show it, a manual check before the fix and why.
 17. A technical story maps every "must not change" item to a test or check. Any existing test it changes says why its meaning is kept.
-18. Any decision record the plan relies on is named, and is Approved before the plan is.
+18. Any decision record the plan relies on is named, and is not Draft when the plan is approved. Anything the plan takes from an unapproved change in the spec, design or a decision record names that item.

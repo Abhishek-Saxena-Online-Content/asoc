@@ -16,3 +16,4 @@
 12. A foundation story says what later stories rely on and how it is tested alone.
 13. A defect says what happens now, what should happen with its source, how to reproduce it, and who is affected. The steps to reproduce are a criterion. Without an approved criterion or rule behind "what should happen", it is new behaviour for the PO, not a defect.
 14. A technical story says why it is needed in terms the PO can weigh, and every "must not change" item is a criterion.
+15. An unapproved change to a business rule or criterion is marked for the PO: `/sdd-build` can't start until the PO settles it.

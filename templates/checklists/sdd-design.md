@@ -18,4 +18,4 @@
 14. No component makes a page an org or app default without saying it is a high-impact change.
 15. Org facts the design depends on are listed as unverified.
 16. The constitution check covers all twelve principles.
-17. Every departure from a standard, exception to the constitution and piece of system-context work has a decision record, named in the design and Approved before the design is.
+17. Every departure from a standard, exception to the constitution and piece of system-context work has a decision record, named in the design, and not Draft when the design is approved.

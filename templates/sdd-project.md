@@ -2,7 +2,7 @@
 
 <!--
 Template for projects/<KEY>/project.md. /sdd-project writes it; /sdd-requirements runs those steps when it is missing.
-A config file, so it has no Status: changes are reviewed in the pull request.
+A config file, so it has no Status: the tech lead approves changes in the pull request. A change made for a story goes on that story's branch and in its pull request.
 Anything not decided yet stays as a placeholder in the form "TBD: <what is needed, and from whom>".
 Never put an org ID, URL, user name, email address or secret here. Private facts go in project.local.md.
 -->

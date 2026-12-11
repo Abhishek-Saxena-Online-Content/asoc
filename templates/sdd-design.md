@@ -1,17 +1,17 @@
 Status: Draft
 
 <!--
-Template for the project's solution design. /sdd-design writes it from the approved requirements. The architect approves it.
+Template for the project's solution design. /sdd-design writes it from the requirements, Approved or Partially approved. The architect owns and approves it.
 It says how every feature is built in Salesforce, for the whole project. The split into stories is in stories.md, not here; each story's plan adds the build detail.
 Written against docs/constitution.md, the standards in docs/standards/ and any extra standards project.md lists.
 Every section stays. Where a section has nothing to say, write "None" and why. Delete a block marked "Include if" when it doesn't apply.
 Refer to requirements by number: F1 for a feature, R1 for a rule, OQ-1 for a question.
-A person approves: they change the first line to "Status: Approved" and add "Approved: <role>, <date>" under it.
+Statuses, owners and changes follow docs/workflow.md section 4. The owner, the architect, edits the body and approves it: the first line becomes "Status: Approved", with "Approved: <role>, <date>" under it. Anyone else proposes a change under "Unapproved changes", never in the body. The body shows only what is true now.
 -->
 
 # <Project name>: solution design
 
-Built from `<requirements path>` (Approved). Written against `docs/constitution.md` and the standards in `docs/standards/`.
+Built from `<requirements path>` (<Status>). Written against `docs/constitution.md` and the standards in `docs/standards/`.
 
 ## 1. Design summary
 
@@ -162,3 +162,16 @@ Validation rules:
 ## 17. Questions and decisions
 
 <!-- Questions the requirements left open, as OQ-n with answers and dates; design decisions with their reasons. /sdd-review writes its numbered questions and the answers here. Business rules are decided by the PO only. -->
+
+## 18. Unapproved changes
+
+<!-- Changes proposed by anyone but the owner (docs/workflow.md section 4). The body above stays as the owner approved it, and while any item is here the Status is "Partially approved". The owner settles each item: approved, its wording goes into the body and the item leaves this section; rejected, it becomes one line in "Questions and decisions" with the reason. Numbers are never reused. A document that relies on an item names it where it uses it, as "<document> U<n>". Write "None" when there are no items. -->
+
+### U<n>: <short title>
+
+- **Kind:** <add | change | remove>
+- **Where:** <section, and the row, criterion or line>
+- **Wording:** <the exact text to add, the new text, or the text to remove>
+- **Proposed by:** <role>, <date>
+- **Why:** <the reason>
+- **Relied on by:** <documents and sections that use it, or "None">

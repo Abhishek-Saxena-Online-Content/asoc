@@ -14,3 +14,4 @@
 10. Every non-functional line is answered, even if only "None known". Sensitive data says who may see it.
 11. Out of scope covers what readers would otherwise expect.
 12. No example uses real customer or personal data.
+13. An unapproved change to a business rule is marked for the PO: `/sdd-build` can't start for any story until the PO settles it.
