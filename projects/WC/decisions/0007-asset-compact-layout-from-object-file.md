@@ -1,4 +1,4 @@
-Status: Approved
+Status: Superseded
 
 # 0007: Asset's compact layout is assigned by deploying the Asset object file on its own
 
@@ -6,6 +6,7 @@ Status: Approved
 - Scope: story WC-3; written by `/sdd-plan` for `projects/WC/WC-3-eligibility/plan.md`, sections 2.1 (row 31), 2.9, 3 (check 8, B14), 5 (steps 1, 2, 6, 7 and 9), 6 and 7, from plan question P1
 - Departs from: `CLAUDE.md`, Repository facts: "Never deploy a standard object as a whole, or all of `force-app`. Deploy only the components a change touches; for a new field on a standard object, deploy the field file, not the object."; and `projects/WC/project.md`, Metadata conventions: "Never deploy either as a whole"; and `projects/WC/design.md` section 2.2: "only the field file is deployed, never the whole Asset object". The field file is still deployed on its own; the object file is added for the compact layout. Because of the design departure, the architect approves the WC-3 plan as well as the tech lead.
 - Constitution: no exception
+- History: superseded on 2026-12-12 (was Approved). See "Superseded" below.
 
 ## Context
 
@@ -55,6 +56,13 @@ The rule still holds for every other change. Account is not touched. A later sto
 
 - Approved by: Tech lead
 - Date: 2026-12-11
+
+## Superseded
+
+- Date: 2026-12-12
+- Decided by: Tech lead (plan P14)
+- Why: WC-3's build round 2 found that passing the Asset object file to `--source-dir` also sends the 40 other Asset field files and the `AllAssets` list view in source, each reported Unchanged (`projects/WC/WC-3-eligibility/build.md`, section 1, B14). This record allows no Asset component but the object, the compact layout and the new field, so the build stopped before deployment. The tech lead chose to allow the Unchanged components, with Asset retrieved and compared before building and after deploying, instead of this record's fallback, option 1.
+- Replaced by: `projects/WC/decisions/0008-asset-object-file-with-unchanged-children.md`.
 
 ## Questions and decisions
 
