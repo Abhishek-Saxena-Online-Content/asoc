@@ -1,7 +1,8 @@
-Status: Approved
+Status: Superseded
 
 # 0005: The app's page layouts are assigned to the Minimum Access - Salesforce profile, by hand in Setup
 
+- History: superseded on 2026-12-11 (was Approved). See "Superseded" below.
 - Date: 2026-12-11
 - Scope: story WC-2; written by `/sdd-plan` for `projects/WC/WC-2-claims/plan.md`, sections 2.6, 2.9, 3.8 and 5 (step 9e), from `projects/WC/WC-2-claims/test.md`, section 7, F2
 - Departs from: `docs/standards/security.md`, Permissions: "Never edit profiles."; `docs/standards/metadata.md`, Access: "Never edit profiles."; and `projects/WC/design.md` section 5.4: "No profile changes".
@@ -57,6 +58,13 @@ In WC-2, as plan step 9e, done by the developer by hand in Setup after authorisa
 
 - Approved by: Tech lead
 - Date: 2026-12-11
+
+## Superseded
+
+- Date: 2026-12-11
+- Decided by: Tech lead (plan P23)
+- Why: the third build round stopped at step 9e. The developer declined to make the layout assignments by hand in Setup and asked for them to be deployed (`projects/WC/WC-2-claims/build.md`, section 10, Q5). The tech lead chose this record's option 5 instead of option 4: the assignments go in source, in a profile file holding only `layoutAssignments`, for all four objects the app opens (plan P24).
+- Replaced by: `projects/WC/decisions/0006-layouts-for-minimum-access-profile-in-source.md`, which also carries the exception to constitution principle 5 decided in P19.
 
 ## Questions and decisions
 
