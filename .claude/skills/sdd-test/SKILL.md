@@ -21,7 +21,7 @@ Work on the story's branch, as `CLAUDE.md` names it, which `/sdd-spec` created. 
 2. Read the story's `spec.md`, `plan.md` and `build.md`. Stop if any is Draft, and say which. Approved or Partially approved is enough.
 3. If `test.md` exists and has open unapproved changes, show each to QA with a recommendation, and let QA settle them: one yes accepts every recommendation, or they go one by one.
 4. Read `docs/constitution.md`, `docs/standards/security.md`, `docs/standards/testing.md`, the standards for each technology in the plan, and the template.
-5. Verify the org's identity as `CLAUDE.md` says. Check read-only that the org holds what build.md section 9 says is there. If it doesn't, stop.
+5. Verify the org's identity as `CLAUDE.md` says. Run the sdd-agent-org-checker agent to check that the org holds what build.md section 9 says is there, and wait for its report. Pass only the project key and "build.md section 9 of `$0`", nothing else. If it reports a conflict, or a check it could not run that you cannot check read-only yourself, stop. If the report has a block marked "for project.local.md only", write it into `project.local.md` and nowhere else.
 6. Use the project's test personas from `project.md`'s Org baseline for manual checks, by persona name. If one the plan needs is missing, stop: creating it is a `/sdd-project` step. If one is inactive, turning it on is the plan's own `[AUTH]` step, with its clean-up; if the plan has no such step, stop and say so.
 7. Run the story's tests in the org, as plan section 4 and `CLAUDE.md` give them. Follow each run to its final result.
 8. Go through the manual checks in plan section 4.9 with QA. Record who ran each one, as which persona, what was seen (messages word for word), and whether QA observed it or it rests on a report.
@@ -42,5 +42,5 @@ If you learn that anyone changed the org by hand outside a plan step, record it 
 - Never weaken a test, skip a criterion, or call something passing that wasn't run and observed.
 - A failure goes back to `/sdd-build` for a new round. A failure that shows the spec or plan is wrong: check the other documents, propose the smallest change that keeps them consistent, and with QA's agreement add it to that document as an unapproved change for its owner. A change to a business rule or criterion is for the PO, and must be settled before the next build round starts. Don't fix code or change a body in this skill.
 - Documents written before the templates may not match them. Follow what `project.md` notes about them. A story list without a Kind column means every story is a feature story. A document without an "Unapproved changes" section has none. If something a step needs is not where the template puts it, look where the document or `project.md` says it is; if it is not there either, stop and ask.
-- Write only `test.md`, and unapproved changes in other documents.
+- Write only `test.md`, unapproved changes in other documents, and the org checker's usernames in `project.local.md`.
 - Never commit or push unless asked.
