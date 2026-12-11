@@ -867,4 +867,66 @@ private with sharing class ClaimAccessTest {
       'The manager should not add, delete or unlink a file. Outcome: ' + outcome
     );
   }
+
+  // F1 (plan 4.3, row 24): every persona can open the Lightning app, and only Claims_Base grants it
+  @IsTest
+  static void everyPersonaGetsLightningExperience() {
+    Map<String, User> personas = new Map<String, User>{
+      'agent' => createAgent(),
+      'manager' => createBaseUser(CLAIMS_MANAGER),
+      'service head' => createBaseUser(SERVICE_HEAD),
+      'reader' => createBaseUser(null)
+    };
+
+    Test.startTest();
+    Map<Id, Integer> grantsByUser = new Map<Id, Integer>();
+    for (AggregateResult row : [
+      SELECT AssigneeId, COUNT(Id) grants
+      FROM PermissionSetAssignment
+      WHERE
+        AssigneeId IN :personas.values()
+        AND PermissionSet.PermissionsLightningExperienceUser = TRUE
+      GROUP BY AssigneeId
+    ]) {
+      grantsByUser.put((Id) row.get('AssigneeId'), (Integer) row.get('grants'));
+    }
+    Map<String, Boolean> lightningBySet = new Map<String, Boolean>();
+    for (PermissionSet permissionSet : [
+      SELECT Name, PermissionsLightningExperienceUser
+      FROM PermissionSet
+      WHERE
+        Name IN :new List<String>{
+          BASE_PERMISSION_SET,
+          AGENT_PERMISSION_SET,
+          REASSIGN_PERMISSION_SET
+        }
+        AND NamespacePrefix = NULL
+        AND IsOwnedByProfile = FALSE
+    ]) {
+      lightningBySet.put(
+        permissionSet.Name,
+        permissionSet.PermissionsLightningExperienceUser
+      );
+    }
+    Test.stopTest();
+
+    for (String persona : personas.keySet()) {
+      Assert.isTrue(
+        grantsByUser.containsKey(personas.get(persona).Id),
+        'The ' + persona + ' should hold Lightning Experience User'
+      );
+    }
+    Assert.isTrue(
+      lightningBySet.get(BASE_PERMISSION_SET),
+      'Claims_Base should grant Lightning Experience User'
+    );
+    Assert.isFalse(
+      lightningBySet.get(AGENT_PERMISSION_SET),
+      'Claims_Agent should not grant Lightning Experience User: Claims_Base owns app access'
+    );
+    Assert.isFalse(
+      lightningBySet.get(REASSIGN_PERMISSION_SET),
+      'Claims_Reassign should not grant Lightning Experience User'
+    );
+  }
 }

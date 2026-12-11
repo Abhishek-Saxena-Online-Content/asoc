@@ -5,7 +5,7 @@
         <visible>true</visible>
     </applicationVisibilities>
     <description
-  >Base access for every Warranty Claims app user: the app, the Warranties and Claims tabs, Read on Account, Asset, Warranty and Claim, and Read on their non-required fields. Each later story adds its own.</description>
+  >Base access for every Warranty Claims app user: Lightning Experience, the app, the Warranties and Claims tabs, Read on Account, Asset, Warranty and Claim, and Read on their non-required fields. Each later story adds its own.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>Claim__c.Claim_Amount__c</field>
@@ -77,4 +77,8 @@
         <tab>Warranty__c</tab>
         <visibility>Visible</visibility>
     </tabSettings>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>LightningExperienceUser</name>
+    </userPermissions>
 </PermissionSet>
