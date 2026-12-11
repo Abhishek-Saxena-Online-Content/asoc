@@ -22,7 +22,9 @@ Template: `${CLAUDE_PROJECT_DIR}/templates/sdd-spec.md`.
 7. Read `docs/constitution.md`, `docs/platform-facts.md` and the template. Use the kind to choose the optional blocks: foundation, defect or technical.
 8. Fill the template with the PO, in business language only. Take rules from the requirements, each with its source. Ask the PO for any value that is missing. Never invent a rule; list a gap in "Questions and decisions". Write criteria QA can check, covering refusals, boundaries, empty values, many records and who can't act. A criterion that a line in `docs/platform-facts.md` makes impossible or costly becomes a question for the PO, naming the line. A criterion added after approval takes the next free number, in its topic's section.
 9. If `spec.md` exists, check the plan and other documents first, and propose the smallest change that keeps them all consistent. Show the difference. The PO's yes approves the spec again. Anyone else's change goes in as unapproved changes, marked for the PO; a change another document needs goes into that one the same way.
-10. Summarise open questions and open unapproved changes. Suggest a `/sdd-review` in a fresh session, where the tech lead checks it can be built and QA checks it can be tested. Ask the PO whether to approve the spec.
+10. Summarise open questions and open unapproved changes.
+11. Review: ask the PO whether to run the reviewer on this draft now, or skip it. If they say run, run the sdd-agent-reviewer agent and wait for its report. Pass only the stage (`spec`), the story (`$0`) and the path of `spec.md`, not your own view of it. Then handle its findings together with this skill's open questions, as `docs/workflow.md` section 4 (Review findings) says. If they skip, write "Review skipped, <date>" in the document's "Questions and decisions" section.
+12. The tech lead checks the spec can be built and QA checks it can be tested, in a `/sdd-review` of their own. Ask the PO whether to approve the spec.
 
 ## Rules
 
