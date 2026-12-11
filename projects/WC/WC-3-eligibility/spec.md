@@ -1,4 +1,4 @@
-Status: Approved
+Status: Partially approved
 
 Approved: PO, 2026-12-11
 
@@ -181,4 +181,20 @@ Raised by `/sdd-review`, 2026-12-11:
 
 ## 7. Unapproved changes
 
-None.
+### U1: Claims managers can also change a pump's name
+
+- **Kind:** change
+- **Where:** section 2, rule 7, last sentence; section 3.5, criterion 39, second sentence
+- **Wording:** rule 7, last sentence, becomes: "On a pump, claims managers change only the exclusion mark and the pump's name, no other detail." Criterion 39, second sentence, becomes: "They can't change any other detail of a pump, such as its serial number, install date or status, except its name (Q2, Q13)."
+- **Proposed by:** Tech lead, 2026-12-11, with `/sdd-plan WC-3`
+- **Why:** Q13. A pump's name is required, so the platform gives it no field-level access setting, and claims managers need Edit on pumps to mark them excluded. Keeping the name fixed would need a validation rule on Asset, which is outside WC-3's row in `stories.md` and design 2.2. Claims and warranties refer to the pump record, not its name. If the PO rejects this, the design and story list need that rule first, for the architect and the PO.
+- **Relied on by:** `projects/WC/WC-3-eligibility/plan.md` sections 2.6, 3 (B8), 4.1 (criterion 39), 4.3 (`PumpExclusionTest.managerChangesOnlyExclusionAndName`) and 8 (Q13, P3)
+
+### U2: Administrators' system-mode code creating an automatically rejected claim is out of scope
+
+- **Kind:** add
+- **Where:** section 4, a new bullet after "Stopping an administrator from moving a rejected claim to another status (WC-4, WC-7)."
+- **Wording:** "Stopping an administrator's system-mode code from creating a claim already marked as rejected automatically (WC-4, WC-7)."
+- **Proposed by:** Tech lead, 2026-12-11, with `/sdd-review WC-3 plan.md` (P10)
+- **Why:** Rule 6 says a new claim starts as Draft "whoever creates it and however". The new-claim rule lets a claim be created as Rejected when Auto Rejected is ticked, and only system-mode code run by an administrator can tick it. Nothing in WC-3's scope can tell that apart from the automatic check. The plan already lists it as a risk (section 6).
+- **Relied on by:** None. `projects/WC/WC-3-eligibility/plan.md` section 6 already states the limit.
