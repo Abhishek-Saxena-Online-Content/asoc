@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Reassign_Claims</name>
+    </customPermissions>
+    <description
+  >For administrators only: custom permission Reassign_Claims, which lets them move a claim to another service agent (decision record 0003). No object, field, tab or app access. Not in any group.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Claims Reassign</label>
+</PermissionSet>

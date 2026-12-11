@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description
+  >The pump&apos;s warranty with the latest start date on or before the failure date, or blank if there is none. Set only by Flow Claim_BeforeSave_SetWarranty; no permission set grants Edit. Validation rule Warranty_Matches_Pump keeps it on the claim&apos;s own pump.</description>
+    <inlineHelpText
+  >The pump&apos;s warranty for this failure. Filled in automatically when you save.</inlineHelpText>
+    <label>Warranty</label>
+    <referenceTo>Warranty__c</referenceTo>
+    <relationshipLabel>Claims</relationshipLabel>
+    <relationshipName>Claims</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

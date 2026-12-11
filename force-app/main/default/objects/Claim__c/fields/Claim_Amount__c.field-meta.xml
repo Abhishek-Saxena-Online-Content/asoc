@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Claim_Amount__c</fullName>
+    <description
+  >The agent&apos;s estimate of the repair cost, in rupees. May be blank while the claim is Draft; when entered, validation rule Claim_Amount_Positive requires more than zero (spec rule 6).</description>
+    <inlineHelpText
+  >Expected cost of the repair. Needed before you submit, and can&apos;t change after that. Claims above the approval limit also need the finance controller.</inlineHelpText>
+    <label>Claim Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

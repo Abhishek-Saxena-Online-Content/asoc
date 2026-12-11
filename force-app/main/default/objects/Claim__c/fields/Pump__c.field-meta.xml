@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pump__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description
+  >The pump (Asset) that broke. Required, because a claim is for one pump. Filled in by the File Claim action from the pump&apos;s page; the agent can change it on a Draft claim to correct a mistake. Restrict delete stops a pump with claims from being deleted.</description>
+    <inlineHelpText>The pump that broke.</inlineHelpText>
+    <label>Pump</label>
+    <referenceTo>Asset</referenceTo>
+    <relationshipLabel>Claims</relationshipLabel>
+    <relationshipName>Claims</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

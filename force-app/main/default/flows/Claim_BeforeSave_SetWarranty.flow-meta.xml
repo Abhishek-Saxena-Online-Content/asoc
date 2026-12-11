@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description
+    >No warranty for this pump starts on or before the failure date: clears the claim&apos;s warranty (spec criteria 17, 18, and clearing in 20 and 43). No value means blank.</description>
+        <name>Clear_Warranty</name>
+        <label>Clear Warranty</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Warranty__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description
+    >Sets the claim&apos;s warranty to the one Get_Current_Warranty found. Assigns to $Record only: a before-save Flow needs no Update Records.</description>
+        <name>Set_Warranty</name>
+        <label>Set Warranty</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Warranty__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Current_Warranty.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description
+    >Checks whether Get_Current_Warranty found a warranty. Found: Set_Warranty. Not found: Clear_Warranty.</description>
+        <name>Warranty_Found</name>
+        <label>Warranty Found?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Clear_Warranty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Warranty</defaultConnectorLabel>
+        <rules>
+            <name>Warranty_Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Current_Warranty</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Warranty</targetReference>
+            </connector>
+            <label>Warranty Exists</label>
+        </rules>
+    </decisions>
+    <description
+  >Fills in a Draft claim&apos;s warranty: the pump&apos;s warranty with the latest start date on or before the failure date, ended warranties included, or blank (WC-2 spec rules 2 and 3). Runs before save on create, and on update only when Pump or Failure Date changes. System context without sharing (design 5.5): it reads warranties, which every app user can read anyway, and writes only Warranty on the claim being saved, a field no user can edit.</description>
+    <environments>Default</environments>
+    <interviewLabel
+  >Claim BeforeSave SetWarranty {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Claim BeforeSave SetWarranty</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description
+    >One query, first record only, Id only: this pump&apos;s warranty with the latest start date on or before the failure date. WC-1&apos;s overlap Flow stops two warranties for one pump sharing a start date, so the sort is deterministic.</description>
+        <name>Get_Current_Warranty</name>
+        <label>Get Current Warranty</label>
+        <locationX>182</locationX>
+        <locationY>215</locationY>
+        <connector>
+            <targetReference>Warranty_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Pump__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Pump__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Start_Date__c</field>
+            <operator>LessThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Record.Failure_Date__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Warranty__c</object>
+        <queriedFields>Id</queriedFields>
+        <sortField>Start_Date__c</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Current_Warranty</targetReference>
+        </connector>
+        <filterFormula
+    >AND(ISPICKVAL({!$Record.Status__c}, &quot;Draft&quot;), OR(ISNEW(), ISCHANGED({!$Record.Pump__c}), ISCHANGED({!$Record.Failure_Date__c})))</filterFormula>
+        <object>Claim__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <triggerOrder>10</triggerOrder>
+</Flow>

@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <description
-  >Service agents: Create and Edit on Warranty, with the Read that Edit needs. No Delete, View All or Modify All. Editing other users&apos; warranties also needs sharing rule Agents_Edit_Warranties.</description>
+  >Service agents: Create and Edit on Warranty and Claim, Edit on Claim Amount and What Happened. No Delete, View All or Modify All. Editing others&apos; warranties also needs sharing rule Agents_Edit_Warranties.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Claim__c.Claim_Amount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Claim__c.Failure_Description__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Claims Agent</label>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Claim__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
     <objectPermissions>
         <allowCreate>true</allowCreate>
         <allowDelete>false</allowDelete>

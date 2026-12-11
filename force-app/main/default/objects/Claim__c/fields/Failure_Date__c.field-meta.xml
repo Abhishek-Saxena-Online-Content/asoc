@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failure_Date__c</fullName>
+    <description
+  >The date the pump failed. Required. Used by Flow Claim_BeforeSave_SetWarranty to pick the warranty, and by validation rule Failure_Date_Not_In_Future, which refuses a date after the saving user&apos;s today.</description>
+    <inlineHelpText
+  >The date the pump failed. Used to check warranty cover. The warranty is filled in when you save.</inlineHelpText>
+    <label>Failure Date</label>
+    <required>true</required>
+    <type>Date</type>
+</CustomField>

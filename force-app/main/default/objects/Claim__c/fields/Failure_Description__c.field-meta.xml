@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failure_Description__c</fullName>
+    <description
+  >What Happened: optional free text from the agent, up to 5,000 characters (spec rule 7).</description>
+    <inlineHelpText
+  >What the customer reported and what you found.</inlineHelpText>
+    <label>What Happened</label>
+    <length>5000</length>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

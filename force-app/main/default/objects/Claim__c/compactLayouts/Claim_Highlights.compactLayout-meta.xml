@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Claim_Highlights</fullName>
+    <fields>Name</fields>
+    <fields>Pump__c</fields>
+    <fields>Warranty__c</fields>
+    <fields>Status__c</fields>
+    <label>Claim Highlights</label>
+</CompactLayout>

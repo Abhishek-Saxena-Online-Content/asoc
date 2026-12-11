@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customObject>true</customObject>
+    <description
+  >Claims tab in the Warranty Claims app: lists the claims the user can see. Offers no New: claims are started from the pump&apos;s page (WC-2 spec criteria 12, 40).</description>
+    <motif>Custom70: Handsaw</motif>
+</CustomTab>

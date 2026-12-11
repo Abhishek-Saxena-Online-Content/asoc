@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failure_Date_Not_In_Future</fullName>
+    <active>true</active>
+    <description
+  >Refuses a failure date later than today, on create and update (spec rule 5). TODAY() is the saving user&apos;s date in their own time zone, so app users are kept on Asia/Kolkata.</description>
+    <errorConditionFormula>Failure_Date__c &gt; TODAY()</errorConditionFormula>
+    <errorDisplayField>Failure_Date__c</errorDisplayField>
+    <errorMessage>The failure date can&apos;t be in the future.</errorMessage>
+</ValidationRule>
