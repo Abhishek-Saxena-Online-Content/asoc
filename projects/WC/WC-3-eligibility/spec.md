@@ -1,4 +1,4 @@
-Status: Partially approved
+Status: Approved
 
 Approved: PO, 2026-12-11
 
@@ -18,18 +18,18 @@ Claims managers gain two things: they mark pumps that are excluded from warranty
 
 ## 2. Business rules
 
-| #   | Rule                                                                                                                                                                                                                                                                                | Source                              |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| 1   | A claim is rejected automatically if it isn't eligible. It is checked in this order, and only the first reason that applies is given: (a) the pump is excluded from warranty; (b) the claim has no warranty; (c) the pump failed after its warranty ended.                          | Requirements 5.3; design 4.3        |
-| 2   | A Draft claim is checked when it is first saved, and again whenever its pump or failure date changes. Nothing else starts the check.                                                                                                                                                | Design 4.3; Q1                      |
-| 3   | A pump that fails on the last day of its warranty is covered. Only a failure date after the warranty's end date makes it ineligible.                                                                                                                                                | Requirements 5.3; design 4.3        |
-| 4   | An automatically rejected claim shows its reason, and a mark that it was rejected automatically. No one fills in or changes either by hand in this story.                                                                                                                           | Design 2.4; OQ-27                   |
-| 5   | Rejected is final. Agents, claims managers and the service head can't move a rejected claim back to Draft or on to another status; to try again, the agent files a new claim. Administrators are an exception until WC-4 and WC-7 (section 4).                                      | Requirements 5; OQ-10; Q10          |
-| 6   | A new claim starts as Draft, whoever creates it and however. The only exception is a claim the automatic check rejects as it is saved.                                                                                                                                              | Requirements 5.2; design 4.2; OQ-27 |
-| 7   | Only claims managers mark a pump as excluded from warranty, or clear the mark. Everyone else who uses the app can see the mark but not change it. No reason for the exclusion is recorded. On a pump, claims managers change only the exclusion mark, no other detail.              | OQ-1; OQ-4; Q2                      |
-| 8   | Once a warranty is created, its pump and start date are fixed, and its end date changes only when a warranty extension is accepted (WC-8). Agents enter all three freely when they create a warranty. A claims manager can correct any of the three when it was entered by mistake. | OQ-20; design 2.3                   |
-| 9   | A corrected warranty is still checked as in WC-1: its end date is on or after its start date, and it doesn't overlap another warranty for the same pump.                                                                                                                            | Design 2.3; WC-1                    |
-| 10  | A warranty's pump can't be changed once the warranty has any claim, whoever filed it and whatever its status. A warranty recorded against the wrong pump after claims were filed stays as it is; a new warranty is recorded for the right pump.                                     | Design 2.3 and 4.3                  |
+| #   | Rule                                                                                                                                                                                                                                                                                       | Source                              |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| 1   | A claim is rejected automatically if it isn't eligible. It is checked in this order, and only the first reason that applies is given: (a) the pump is excluded from warranty; (b) the claim has no warranty; (c) the pump failed after its warranty ended.                                 | Requirements 5.3; design 4.3        |
+| 2   | A Draft claim is checked when it is first saved, and again whenever its pump or failure date changes. Nothing else starts the check.                                                                                                                                                       | Design 4.3; Q1                      |
+| 3   | A pump that fails on the last day of its warranty is covered. Only a failure date after the warranty's end date makes it ineligible.                                                                                                                                                       | Requirements 5.3; design 4.3        |
+| 4   | An automatically rejected claim shows its reason, and a mark that it was rejected automatically. No one fills in or changes either by hand in this story.                                                                                                                                  | Design 2.4; OQ-27                   |
+| 5   | Rejected is final. Agents, claims managers and the service head can't move a rejected claim back to Draft or on to another status; to try again, the agent files a new claim. Administrators are an exception until WC-4 and WC-7 (section 4).                                             | Requirements 5; OQ-10; Q10          |
+| 6   | A new claim starts as Draft, whoever creates it and however. The only exception is a claim the automatic check rejects as it is saved.                                                                                                                                                     | Requirements 5.2; design 4.2; OQ-27 |
+| 7   | Only claims managers mark a pump as excluded from warranty, or clear the mark. Everyone else who uses the app can see the mark but not change it. No reason for the exclusion is recorded. On a pump, claims managers change only the exclusion mark and the pump's name, no other detail. | OQ-1; OQ-4; Q2                      |
+| 8   | Once a warranty is created, its pump and start date are fixed, and its end date changes only when a warranty extension is accepted (WC-8). Agents enter all three freely when they create a warranty. A claims manager can correct any of the three when it was entered by mistake.        | OQ-20; design 2.3                   |
+| 9   | A corrected warranty is still checked as in WC-1: its end date is on or after its start date, and it doesn't overlap another warranty for the same pump.                                                                                                                                   | Design 2.3; WC-1                    |
+| 10  | A warranty's pump can't be changed once the warranty has any claim, whoever filed it and whatever its status. A warranty recorded against the wrong pump after claims were filed stays as it is; a new warranty is recorded for the right pump.                                            | Design 2.3 and 4.3                  |
 
 ## 3. Acceptance criteria
 
@@ -105,7 +105,7 @@ On a warranty's first day:
 
 ### 3.5 Who can see and do what
 
-39. A claims manager can mark and clear a pump's exclusion, and correct a warranty's pump and dates, as above. They can't change any other detail of a pump, such as its name, serial number, install date or status (Q2). They still can't file a claim or change one (WC-2 rule 10; WC-4 gives approvers their access).
+39. A claims manager can mark and clear a pump's exclusion, and correct a warranty's pump and dates, as above. They can't change any other detail of a pump, such as its serial number, install date or status, except its name (Q2, Q13). They still can't file a claim or change one (WC-2 rule 10; WC-4 gives approvers their access).
 40. An agent keeps the access WC-2 gave them, except that they can no longer change a warranty's pump or dates after creating it.
 41. The service head, and every other user of the app, can read pumps, warranties, the exclusion mark, and the rejection reason and mark on the claims they can see, and can't change them.
 42. Who can see a claim is unchanged from WC-2.
@@ -145,6 +145,7 @@ The two WC-1 messages in criteria 32 and 33 are unchanged.
 - Recording why a pump is excluded (not planned; OQ-4).
 - Reopening or resubmitting a rejected claim (not planned; OQ-10).
 - Stopping an administrator from moving a rejected claim to another status (WC-4, WC-7).
+- Stopping an administrator's system-mode code from creating a claim already marked as rejected automatically (WC-4, WC-7).
 - Telling anyone, other than on the claim's page, that a claim was rejected (not planned).
 - Whether a rejected claim's details can still be changed (WC-4, with design A1; Q3).
 - Mobile devices (not planned; WC-2 section 4).
@@ -175,26 +176,10 @@ Raised by `/sdd-review`, 2026-12-11:
 - Q10 (For the PO; tech lead). Rule 5 and criterion 21: in this story only access keeps a rejected claim rejected. Agents, claims managers and the service head can't change a claim's status, but an administrator can move a rejected claim to any status until WC-4 and WC-7 stop moves made by hand. Same pattern as WC-2 Q10. Recommended: rule 5 names the people it covers, and section 4 lists stopping administrators as later work. **Answer (PO, 2026-12-11): accepted. Applied: rule 5, section 4.**
 - Q11 (For the PO; QA). Criterion 13 can't be tested for "whose warranty has ended" with the sample data: the only excluded pump, B, has a warranty to 2027, and a failure date can't be in the future (WC-2 rule 5). Recommended: add an excluded pump E whose warranty has ended, and give criterion 13 two concrete cases. **Answer (PO, 2026-12-11): accepted. Applied: sample data, criterion 13.**
 - Q12 (For the PO; QA). No criterion covers a failure on a warranty's first day, the other boundary of OQ-2. Recommended: add criterion 47. **Answer (PO, 2026-12-11): accepted. Applied: criterion 47.**
-- Q13 (tech lead; PO if confirmed). Criterion 39 and rule 7: a pump's name is required by the platform and very likely has no field-level access setting, so claims managers, who need to edit pumps, could change it. Keeping it fixed would need a check outside WC-3's row in `stories.md`. Recommended: no spec change now; the plan checks the name first, and the PO decides Q2 again before the plan is approved. Open.
+- Q13 (tech lead; PO if confirmed). Criterion 39 and rule 7: a pump's name is required by the platform and very likely has no field-level access setting, so claims managers, who need to edit pumps, could change it. Keeping it fixed would need a check outside WC-3's row in `stories.md`. Recommended: no spec change now; the plan checks the name first, and the PO decides Q2 again before the plan is approved. **Answer (PO, 2026-12-11): claims managers may also change a pump's name (the plan's proposal, P3). Applied: rule 7, criterion 39.**
 - Q14 (tech lead). Criteria 31 to 36: claims managers can edit warranties only if their role inherits the Read/Write that the warranty sharing rule gives the Service Agent role (design 5.4). Design 12 records hierarchy access as proved on Claim, not for access from a sharing rule on Warranty. Recommended: the plan checks it before the first deployment, as for Q6 and Q7. Open.
 - Q15 (For the PO). Rule 8 and the Source line cite OQ-22, whose answer is about when a warranty must be active for an extension; OQ-20 is rule 8's source. Design 2.3 cites OQ-22 the same way, for the architect. Recommended: remove OQ-22 from both. **Answer (PO, 2026-12-11): accepted. Applied: Source line, rule 8.**
 
 ## 7. Unapproved changes
 
-### U1: Claims managers can also change a pump's name
-
-- **Kind:** change
-- **Where:** section 2, rule 7, last sentence; section 3.5, criterion 39, second sentence
-- **Wording:** rule 7, last sentence, becomes: "On a pump, claims managers change only the exclusion mark and the pump's name, no other detail." Criterion 39, second sentence, becomes: "They can't change any other detail of a pump, such as its serial number, install date or status, except its name (Q2, Q13)."
-- **Proposed by:** Tech lead, 2026-12-11, with `/sdd-plan WC-3`
-- **Why:** Q13. A pump's name is required, so the platform gives it no field-level access setting, and claims managers need Edit on pumps to mark them excluded. Keeping the name fixed would need a validation rule on Asset, which is outside WC-3's row in `stories.md` and design 2.2. Claims and warranties refer to the pump record, not its name. If the PO rejects this, the design and story list need that rule first, for the architect and the PO.
-- **Relied on by:** `projects/WC/WC-3-eligibility/plan.md` sections 2.6, 3 (B8), 4.1 (criterion 39), 4.3 (`PumpExclusionTest.managerChangesOnlyExclusionAndName`) and 8 (Q13, P3)
-
-### U2: Administrators' system-mode code creating an automatically rejected claim is out of scope
-
-- **Kind:** add
-- **Where:** section 4, a new bullet after "Stopping an administrator from moving a rejected claim to another status (WC-4, WC-7)."
-- **Wording:** "Stopping an administrator's system-mode code from creating a claim already marked as rejected automatically (WC-4, WC-7)."
-- **Proposed by:** Tech lead, 2026-12-11, with `/sdd-review WC-3 plan.md` (P10)
-- **Why:** Rule 6 says a new claim starts as Draft "whoever creates it and however". The new-claim rule lets a claim be created as Rejected when Auto Rejected is ticked, and only system-mode code run by an administrator can tick it. Nothing in WC-3's scope can tell that apart from the automatic check. The plan already lists it as a risk (section 6).
-- **Relied on by:** None. `projects/WC/WC-3-eligibility/plan.md` section 6 already states the limit.
+None.
