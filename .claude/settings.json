@@ -10,6 +10,7 @@
       "Bash(sf org list)",
       "Bash(sf org display:*)",
       "Bash(sf data query:*)",
+      "Bash(sf org list metadata:*)",
       "Bash(sf sobject describe:*)",
       "Bash(git status)",
       "Bash(git diff:*)",
