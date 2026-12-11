@@ -1,16 +1,16 @@
 Status: Draft
 
 <!--
-Template for a story's report, report.md. /sdd-report writes it from the Approved build and test records. The tech lead approves it, then merges the PR.
+Template for a story's report, report.md. /sdd-report writes it from the build and test records, each Approved or Partially approved. The tech lead approves it, then merges the PR.
 It sums up; it adds no result of its own. Every statement here comes from build.md or test.md, and says which.
 Deployment and test-run IDs may be listed as evidence. Record IDs of data or users, org IDs, URLs and secrets never go in.
 Every section stays. Where a section has nothing to say, write "None" and why. Delete a section marked "Optional" when it doesn't apply.
-A person approves: they change the first line to "Status: Approved" and add "Approved: <role>, <date>" under it.
+Statuses, owners and changes follow docs/workflow.md section 4. The owner, the tech lead, edits the body and approves it: the first line becomes "Status: Approved", with "Approved: <role>, <date>" under it. Anyone else proposes a change under "Unapproved changes", never in the body. The body shows only what is true now.
 -->
 
 # <KEY>-<n> report: <title from the spec>
 
-Sums up `<build path>` (Approved) and `<test path>` (Approved), for `<spec path>` and `<plan path>` (both Approved). Branch `<branch>`.
+Sums up `<build path>` (<Status>) and `<test path>` (<Status>), for `<spec path>` (<Status>) and `<plan path>` (<Status>). Branch `<branch>`.
 
 ## 1. What was delivered
 
@@ -24,6 +24,7 @@ Sums up `<build path>` (Approved) and `<test path>` (Approved), for `<spec path>
 - **Failed or not checked:** <criteria and checks, from test.md, with why>
 - **Unverified:** <what was assumed and never observed>
 - **Follow-up:** <defects or stories raised, by key, or "None">
+- **Unapproved changes still open:** <by owner: document and item number, or "None">
 
 ## 3. Deployment order and rollback limits
 
@@ -58,3 +59,16 @@ Sums up `<build path>` (Approved) and `<test path>` (Approved), for `<spec path>
 ## 7. Questions and decisions
 
 <!-- /sdd-review writes its numbered questions and the answers here. -->
+
+## 8. Unapproved changes
+
+<!-- Changes proposed by anyone but the owner (docs/workflow.md section 4). The body above stays as the owner approved it, and while any item is here the Status is "Partially approved". The owner settles each item: approved, its wording goes into the body and the item leaves this section; rejected, it becomes one line in "Questions and decisions" with the reason. Numbers are never reused. A document that relies on an item names it where it uses it, as "<document> U<n>". Write "None" when there are no items. -->
+
+### U<n>: <short title>
+
+- **Kind:** <add | change | remove>
+- **Where:** <section, and the row, criterion or line>
+- **Wording:** <the exact text to add, the new text, or the text to remove>
+- **Proposed by:** <role>, <date>
+- **Why:** <the reason>
+- **Relied on by:** <documents and sections that use it, or "None">

@@ -1,17 +1,20 @@
 Status: Draft
 
 <!--
-Template for a story's test record, test.md. /sdd-test writes it for QA, from the approved spec and plan and the Approved build record. QA approves it.
+Template for a story's test record, test.md. /sdd-test writes it for QA, from the spec, plan and build record, each Approved or Partially approved. QA owns and approves it.
 It tests what build.md says was deployed. Report only what was run and observed: a test not run is not passing, and nothing unverified is called working.
-A failure goes back to /sdd-build. A failure that shows the spec or plan is wrong goes back to that stage for a new approval. Tests are never weakened to make a run pass.
+A failure goes back to /sdd-build for a new round. A failure that shows the spec or plan is wrong is proposed in that document as an unapproved change for its owner. Tests are never weakened to make a run pass.
+It holds the current round only. A new round replaces each section, and the old round keeps one line under "Earlier rounds".
 Deployment and test-run IDs may be listed as evidence. Record IDs of data or users, org IDs, URLs and secrets never go in.
 Every section stays. Where a section has nothing to say, write "None" and why. Delete a block marked "Include if" when it doesn't apply.
-A person approves: they change the first line to "Status: Approved" and add "Approved: <role>, <date>" under it.
+Statuses, owners and changes follow docs/workflow.md section 4. The owner, the QA, edits the body and approves it: the first line becomes "Status: Approved", with "Approved: <role>, <date>" under it. Anyone else proposes a change under "Unapproved changes", never in the body. The body shows only what is true now.
 -->
 
 # <KEY>-<n> test: <title from the spec>
 
-Tests `<spec path>` (Approved) against `<build path>` (Approved), using the checks in `<plan path>` (Approved). Development org `<alias>`.
+Tests `<spec path>` (<Status>) against `<build path>` (<Status>), using the checks in `<plan path>` (<Status>). Development org `<alias>`. Round <n>.
+
+Earlier rounds: <one line each: round, date, commit tested, test-run IDs, outcome; or "None">
 
 ## 1. What was tested
 
@@ -54,7 +57,7 @@ Tests `<spec path>` (Approved) against `<build path>` (Approved), using the chec
 
 ## 7. Failures
 
-<!-- Each failure: what failed, what went back to /sdd-build (or the spec or plan), and the result after the fix. Write "None" if everything passed first time. -->
+<!-- Each failure in this round: what failed, and what went back to /sdd-build, or the unapproved change proposed in the spec or plan ("spec.md U<n>"). The result after the fix belongs to the next round. Write "None" if nothing failed. -->
 
 ## 8. Not tested
 
@@ -63,3 +66,16 @@ Tests `<spec path>` (Approved) against `<build path>` (Approved), using the chec
 ## 9. Questions and decisions
 
 <!-- /sdd-review writes its numbered questions and the answers here. -->
+
+## 10. Unapproved changes
+
+<!-- Changes proposed by anyone but the owner (docs/workflow.md section 4). The body above stays as the owner approved it, and while any item is here the Status is "Partially approved". The owner settles each item: approved, its wording goes into the body and the item leaves this section; rejected, it becomes one line in "Questions and decisions" with the reason. Numbers are never reused. A document that relies on an item names it where it uses it, as "<document> U<n>". Write "None" when there are no items. -->
+
+### U<n>: <short title>
+
+- **Kind:** <add | change | remove>
+- **Where:** <section, and the row, criterion or line>
+- **Wording:** <the exact text to add, the new text, or the text to remove>
+- **Proposed by:** <role>, <date>
+- **Why:** <the reason>
+- **Relied on by:** <documents and sections that use it, or "None">

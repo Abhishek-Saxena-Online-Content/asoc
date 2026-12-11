@@ -1,11 +1,11 @@
 Status: Draft
 
 <!--
-Template for a story's spec. /sdd-spec writes it with the PO, from the story's row in stories.md and the approved requirements and design. The PO approves it.
+Template for a story's spec. /sdd-spec writes it with the PO, from the story's row in stories.md and the requirements and design, each Approved or Partially approved. The PO owns and approves it.
 Business only. It later becomes the story in the issue tracker, so it reads as plain business language: no objects, fields, API names, components, metadata or Salesforce feature names. Those go in the plan, and so do technical checks from the standards.
 In review, the tech lead checks it can be built and QA checks every criterion is testable. Neither approves it.
 Every section stays. Where a section has nothing to say, write "None" and why. Delete a block marked "Include if" when it doesn't apply.
-A person approves: they change the first line to "Status: Approved" and add "Approved: <role>, <date>" under it.
+Statuses, owners and changes follow docs/workflow.md section 4. The owner, the PO, edits the body and approves it: the first line becomes "Status: Approved", with "Approved: <role>, <date>" under it. Anyone else proposes a change under "Unapproved changes", never in the body. The body shows only what is true now.
 -->
 
 # <KEY>-<n>: <business outcome, from stories.md>
@@ -103,3 +103,16 @@ In these criteria, "<role>" means <who, in business terms>.
 ## 6. Questions and decisions
 
 <!-- Open questions, and decisions with their dates. /sdd-review writes its numbered questions and the answers here, including the tech lead's buildability check and QA's testability check. Business rules are decided by the PO only. -->
+
+## 7. Unapproved changes
+
+<!-- Changes proposed by anyone but the owner (docs/workflow.md section 4). The body above stays as the owner approved it, and while any item is here the Status is "Partially approved". The owner settles each item: approved, its wording goes into the body and the item leaves this section; rejected, it becomes one line in "Questions and decisions" with the reason. Numbers are never reused. A document that relies on an item names it where it uses it, as "<document> U<n>". An item that adds, changes or removes a business rule or an acceptance criterion is settled by the PO before /sdd-build starts. Write "None" when there are no items. -->
+
+### U<n>: <short title>
+
+- **Kind:** <add | change | remove>
+- **Where:** <section, and the row, criterion or line>
+- **Wording:** <the exact text to add, the new text, or the text to remove>
+- **Proposed by:** <role>, <date>
+- **Why:** <the reason>
+- **Relied on by:** <documents and sections that use it, or "None">

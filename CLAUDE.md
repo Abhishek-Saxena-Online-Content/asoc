@@ -14,7 +14,7 @@ The way of working, from business requirements to the story report, is in `docs/
   Compare the result with the identity the project records: the organisation type in `project.md`, and the Id in `project.local.md`. If either differs, or `project.local.md` is missing, stop org operations and report.
 - Never deploy a standard object as a whole, or all of `force-app`. Deploy only the components a change touches; for a new field on a standard object, deploy the field file, not the object.
 - `manifest/package.xml` lists code types only (Apex, Visualforce, Aura, LWC, static resources). Do not use it for objects or fields.
-- Scope: the approved documents the project's `project.md` names. Build nothing beyond them.
+- Scope: the documents the project's `project.md` names, at the Status `docs/workflow.md` section 4 allows for the work. Build nothing beyond them.
 - Metadata API guide: reference/api_meta.txt (not in git, v68.0). Search it, never read it whole.
 
 ## Commands (confirmed on 2026-12-05; recheck with `--help` after CLI upgrades)
@@ -50,7 +50,8 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 
 ## Working method
 
-- One story per branch: `feature/<KEY>-<short-name>`, created from an up-to-date `main`. Commit messages start with the story key. Commit or push only when asked; never merge.
+- One story, one branch, one PR: `feature/<KEY>-<short-name>`, created from an up-to-date `main`. Every change made for a story stays on its branch, including changes to the design, decision records and `project.md`. Commit messages start with the story key. Commit or push only when asked; never merge.
+- Document statuses (Draft, Partially approved, Approved; decision records also Superseded), owners, unapproved changes and approvals follow `docs/workflow.md` section 4. Only a document's owner edits its body or approves it; anyone else adds an unapproved change. Before any deployment for a story, every document it relies on is Approved, with no unapproved changes.
 - Work that isn't a story uses a branch named for what it does, such as `workflow/<short-name>`, and a commit prefix that says the same, such as `Workflow:`.
 - The pre-commit hook runs Prettier, ESLint and related LWC Jest tests. If it fails, fix the cause; never bypass it with `--no-verify`.
 - Inspect existing files, automation and local changes before choosing an approach. Reuse established patterns; report unsafe ones instead of copying them.

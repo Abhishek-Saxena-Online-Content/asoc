@@ -1,16 +1,16 @@
 Status: Draft
 
 <!--
-Template for a story's plan. /sdd-plan writes it for the tech lead, from the approved spec and design. The tech lead approves it; the architect too if it departs from the design.
+Template for a story's plan. /sdd-plan writes it for the tech lead, from the spec and design, each Approved or Partially approved. The tech lead owns and approves it; the architect also approves it if it departs from the design.
 Planning only, and where all technical detail goes: components, metadata and API names, tests, the technical checks from the standards, and every step that changes an org, marked [AUTH].
-Nothing is built before it is approved. /sdd-build follows sections 2 to 5; /sdd-test runs the checks in sections 4 and 5 that belong to QA.
+Nothing is built while it is Draft. /sdd-build follows sections 2 to 5; /sdd-test runs the checks in sections 4 and 5 that belong to QA.
 Every section stays. Where a section has nothing to say, write "None" and why. Delete a block marked "Include if" when it doesn't apply.
-A person approves: they change the first line to "Status: Approved" and add "Approved: <role>, <date>" under it.
+Statuses, owners and changes follow docs/workflow.md section 4. The owner, the tech lead, edits the body and approves it: the first line becomes "Status: Approved", with "Approved: <role>, <date>" under it. Anyone else proposes a change under "Unapproved changes", never in the body. The body shows only what is true now.
 -->
 
 # <KEY>-<n> plan: <title from the spec>
 
-Built from `<spec path>` (Approved). Every component and test here traces to that spec, and through it to `<design path>`.
+Built from `<spec path>` (<Status>). Every component and test here traces to that spec, and through it to `<design path>`.
 
 Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/standards/testing.md`, <the other standards that apply>, <extra standards from project.md>.
 
@@ -163,3 +163,16 @@ Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/
 ## 8. Questions and decisions
 
 <!-- Points the spec leaves open, as questions rather than additions. Decisions from review, with dates. /sdd-review writes its numbered questions and the answers here. -->
+
+## 9. Unapproved changes
+
+<!-- Changes proposed by anyone but the owner (docs/workflow.md section 4). The body above stays as the owner approved it, and while any item is here the Status is "Partially approved". The owner settles each item: approved, its wording goes into the body and the item leaves this section; rejected, it becomes one line in "Questions and decisions" with the reason. Numbers are never reused. A document that relies on an item names it where it uses it, as "<document> U<n>". Write "None" when there are no items. -->
+
+### U<n>: <short title>
+
+- **Kind:** <add | change | remove>
+- **Where:** <section, and the row, criterion or line>
+- **Wording:** <the exact text to add, the new text, or the text to remove>
+- **Proposed by:** <role>, <date>
+- **Why:** <the reason>
+- **Relied on by:** <documents and sections that use it, or "None">

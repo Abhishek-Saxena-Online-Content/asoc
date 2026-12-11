@@ -2,8 +2,8 @@
 
 The non-negotiable principles for this repository. Every plan is checked against them before build starts, and so is every change made without a plan. The detailed rules that put them into practice live in `docs/standards/`.
 
-1. **Scope comes from the requirement.** Build what the approved story, spec and solution design ask for. Do not invent requirements, features or business rules.
-2. **Spec and plan before build.** Every story has an approved spec and plan before metadata or code changes, and the plan names the principles it touches.
+1. **Scope comes from the requirement.** Build what the story, spec and solution design ask for, at the Status `docs/workflow.md` section 4 allows. Do not invent requirements, features or business rules.
+2. **Spec and plan before build.** Every story has a spec and plan that are Approved or Partially approved before metadata or code changes, and the plan names the principles it touches. Nothing is deployed until every document the story relies on is Approved, with no unapproved changes (`docs/workflow.md` section 4).
 3. **Simplest design that works.** Declarative first; Apex where complexity, volume, callouts or reuse justify it, with the reason recorded. No new frameworks, dependencies or tools without agreement.
 4. **One owner per responsibility.** Each piece of automation belongs to one mechanism, Flow or Apex, never both.
 5. **Least privilege.** Access is granted through permission sets, never by editing profiles. User-facing operations enforce the user's access. System-context work is narrow, justified and documented.

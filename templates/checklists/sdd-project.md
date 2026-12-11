@@ -1,6 +1,6 @@
 # Checklist: project.md
 
-<!-- With sdd-common.md, except items 1 and 10: project.md has no Status and no questions section. Changes are reviewed in the PR. -->
+<!-- With sdd-common.md, except items 1, 10 and 11: project.md has no Status, no questions section and no unapproved changes. The tech lead approves changes in the PR; a change made for a story is on that story's branch. -->
 
 1. The key matches the issue tracker's story key prefix.
 2. The development org is named by alias only, with its organisation type. No org ID, URL or user name.

@@ -1,18 +1,20 @@
 Status: Draft
 
 <!--
-Template for a story's build record, build.md. /sdd-build writes it while it builds, from the approved plan. The developer approves it, and /sdd-test starts only from an Approved build record.
+Template for a story's build record, build.md. /sdd-build writes it while it builds, from the plan, which may be Partially approved. The developer owns and approves it, and /sdd-test starts from it once it is Approved or Partially approved.
 It says what happened, not what was intended: report only what was run and observed. A check not run is not passing.
 Local checks, deployment validation and deployment stay apart, and each names the version it used.
 Deployment and test-run IDs may be listed as evidence. Record IDs of data or users, org IDs, URLs and secrets never go in.
-If a failure in testing sends the story back to build, /sdd-build updates this record, it goes back to Draft, and the developer approves it again.
+It holds the current round only. A failure in testing starts a new round: /sdd-build replaces each section with the new round's results, and the old round keeps one line under "Earlier rounds". The developer's yes approves the record again.
 Every section stays. Where a section has nothing to say, write "None" and why. Delete a block marked "Include if" when it doesn't apply.
-A person approves: they change the first line to "Status: Approved" and add "Approved: <role>, <date>" under it.
+Statuses, owners and changes follow docs/workflow.md section 4. The owner, the developer, edits the body and approves it: the first line becomes "Status: Approved", with "Approved: <role>, <date>" under it. Anyone else proposes a change under "Unapproved changes", never in the body. The body shows only what is true now.
 -->
 
 # <KEY>-<n> build: <title from the spec>
 
-Built from `<plan path>` (Approved) for `<spec path>` (Approved). Branch `<branch>`, commits <list>. Development org `<alias>`.
+Built from `<plan path>` (<Status>) for `<spec path>` (<Status>). Branch `<branch>`, commits <list>. Development org `<alias>`. Round <n>.
+
+Earlier rounds: <one line each: round, date, commit, validation and deployment job IDs, outcome; or "None">
 
 ## 1. Org checks
 
@@ -24,7 +26,7 @@ Built from `<plan path>` (Approved) for `<spec path>` (Approved). Branch `<branc
 
 ## 2. Departures from the plan
 
-<!-- Anything built differently from the plan, or not built: what, why, and who agreed. A departure that changes the plan sends it back to Draft for a new approval before build goes on; one that departs from the design needs the architect too. Write "None" if the plan was followed as written. -->
+<!-- Anything built differently from the plan, or not built: what, why, and who agreed. A departure that changes the plan is proposed in the plan as an unapproved change for the tech lead, and named here by its number ("plan.md U<n>"); building and validation may go on, but nothing is deployed until the tech lead settles it. One that departs from the design needs the architect too. Write "None" if the plan was followed as written. -->
 
 ## 3. Before the change
 
@@ -48,7 +50,9 @@ Built from `<plan path>` (Approved) for `<spec path>` (Approved). Branch `<branc
 
 ## 6. Deployment
 
-<!-- Each deployment, and the read-only check after it: every expected component created or changed, and nothing else. Flows are deployed as Draft. Write "None: this story deploys nothing" for a story with no metadata. -->
+<!-- Each deployment, and the read-only check after it: every expected component created or changed, and nothing else. Flows are deployed as Draft. Before each deployment, the gate in docs/workflow.md section 4: every document the story relies on is Approved, with no unapproved changes. Write "None: this story deploys nothing" for a story with no metadata. -->
+
+Deployment gate: <date: requirements, design, story list, spec, plan and decision records <numbers> all Approved, none with unapproved changes>
 
 | Job    | Version  | What    | Outcome   |
 | ------ | -------- | ------- | --------- |
@@ -77,3 +81,16 @@ Built from `<plan path>` (Approved) for `<spec path>` (Approved). Branch `<branc
 ## 10. Questions and decisions
 
 <!-- /sdd-review writes its numbered questions and the answers here. -->
+
+## 11. Unapproved changes
+
+<!-- Changes proposed by anyone but the owner (docs/workflow.md section 4). The body above stays as the owner approved it, and while any item is here the Status is "Partially approved". The owner settles each item: approved, its wording goes into the body and the item leaves this section; rejected, it becomes one line in "Questions and decisions" with the reason. Numbers are never reused. A document that relies on an item names it where it uses it, as "<document> U<n>". Write "None" when there are no items. -->
+
+### U<n>: <short title>
+
+- **Kind:** <add | change | remove>
+- **Where:** <section, and the row, criterion or line>
+- **Wording:** <the exact text to add, the new text, or the text to remove>
+- **Proposed by:** <role>, <date>
+- **Why:** <the reason>
+- **Relied on by:** <documents and sections that use it, or "None">
