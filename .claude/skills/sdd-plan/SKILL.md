@@ -29,7 +29,9 @@ Work on the story's branch, as `CLAUDE.md` names it, which `/sdd-spec` created. 
    - Every manual or `[AUTH]` step names the role that does it. Ask that role, or the person speaking for it, to agree, and record the agreement and date in plan section 5 before asking for approval.
 7. A departure from a standard or the design, an exception to the constitution, or system-context work gets a decision record, at `Status: Draft`, in the decisions folder `project.md` names, with the next free number. Name it in the plan. A departure from the design also needs the architect's approval of the plan.
 8. If `plan.md` exists, check the spec, design and decision records first, and propose the smallest change that keeps them all consistent. Show the difference. The tech lead's yes approves the plan again. Anyone else's change goes in as unapproved changes; a change another document needs goes into that one the same way.
-9. Summarise open questions, open unapproved changes, and decision records waiting for the tech lead. Suggest a `/sdd-review` in a fresh session. Ask the tech lead whether to approve the plan. Don't ask while a manual or `[AUTH]` step lacks its role's agreement.
+9. Summarise open questions, open unapproved changes, and decision records waiting for the tech lead.
+10. Review: ask the tech lead whether to run the reviewer on this draft now, or skip it. If they say run, run the sdd-agent-reviewer agent and wait for its report. Pass only the stage (`plan`), the story (`$0`) and the path of `plan.md`, not your own view of it. Then handle its findings together with this skill's open questions, as `docs/workflow.md` section 4 (Review findings) says. If they skip, write "Review skipped, <date>" in the document's "Questions and decisions" section.
+11. Ask the tech lead whether to approve the plan. Don't ask while a manual or `[AUTH]` step lacks its role's agreement.
 
 ## Rules
 

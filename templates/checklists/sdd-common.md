@@ -1,7 +1,7 @@
 # Checklist: every document
 
 <!--
-Used by /sdd-review with the checklist for the document's type. Each item is checked; a failure becomes a numbered question with a recommended answer, written into the document's "Questions and decisions" section.
+Used by the sdd-agent-reviewer agent (`.claude/agents/sdd-agent-reviewer.md`) with the checklist for the document's type. Each item is checked; a failure becomes a numbered question with a recommended answer, written into the document's "Questions and decisions" section.
 A review never decides a business rule: such a question is marked for the PO. A review never approves, and never edits the body: an answer that changes content becomes an unapproved change.
 -->
 

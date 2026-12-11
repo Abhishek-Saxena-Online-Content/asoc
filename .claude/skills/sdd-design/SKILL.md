@@ -24,7 +24,9 @@ If this change is made for a story and that story's branch is checked out, stay 
 5. Fill the template with the architect. Cover every feature and rule, or list it as a question. Nothing goes beyond the requirements. List org facts as unverified; don't query the org.
 6. A departure from a standard, an exception to the constitution, or system-context work gets a decision record, at `Status: Draft`, in the decisions folder `project.md` names, with the next free number. Name it in the design.
 7. If the design exists, check the requirements, story list, specs and plans that rely on it first, and propose the smallest change that keeps them all consistent. Show the difference. The architect's yes approves the design again. Anyone else's change goes in as unapproved changes; a change another document needs goes into that one the same way.
-8. Summarise open questions, open unapproved changes, and decision records waiting for the tech lead. Suggest a `/sdd-review` in a fresh session. Ask the architect whether to approve the design.
+8. Summarise open questions, open unapproved changes, and decision records waiting for the tech lead.
+9. Review: ask the architect whether to run the reviewer on this draft now, or skip it. If they say run, run the sdd-agent-reviewer agent and wait for its report. Pass only the stage (`design`), the story (the story key if this change is made for a story, otherwise `none`) and the path of the design, not your own view of it. Then handle its findings together with this skill's open questions, as `docs/workflow.md` section 4 (Review findings) says. If they skip, write "Review skipped, <date>" in the document's "Questions and decisions" section.
+10. Ask the architect whether to approve the design.
 
 ## Rules
 

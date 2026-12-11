@@ -24,7 +24,7 @@ If this change is made for a story and that story's branch is checked out, stay 
 5. Slice each feature into stories to the sizing rules in workflow.md section 5. Give each story its kind, outcome, features, what it delivers and its dependencies, in delivery order. Name foundation stories for the PO to approve by name.
 6. A defect or technical story goes in as a row of that kind: in the body when the PO adds it, or as an unapproved change for the PO when anyone else does.
 7. If the list exists, keep its keys and never renumber. Keep its columns: in a list without a Kind column, add one only if the PO agrees, and only when a story isn't a feature story. Check the specs and plans that rely on the list first, and propose the smallest change that keeps them all consistent. Show the difference. The PO's yes approves the list again.
-8. Summarise open questions and open unapproved changes. Suggest a `/sdd-review` in a fresh session, where the architect checks dependencies and sizes. Ask the PO whether to approve the list.
+8. Summarise open questions and open unapproved changes. Suggest a `/sdd-review`, where the architect checks dependencies and sizes. Ask the PO whether to approve the list.
 
 ## Rules
 
