@@ -9,4 +9,5 @@ Never secrets: passwords, tokens and keys go in the platform's credential stores
 Not committed: git ignores this file. Never copy its contents into a committed file, a commit message or a PR.
 
 - Development org `<alias>`: Organization Id `<15- or 18-character Id, or its first 15 characters>`. The identity query returns the 18-character form.
+- Test personas, as `project.md`'s Org baseline names them: <persona>: username `<username>`. No passwords.
 - <Any other private fact, such as a private endpoint host a plan must check, or delete this line.>

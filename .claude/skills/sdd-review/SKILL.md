@@ -19,7 +19,7 @@ Work on the branch of the document under review: the story's branch for a story 
 
 1. Stop if no document is given, or it doesn't exist. If this session has already drafted or discussed this document, stop, and ask the person to start a fresh session (`/clear`) and run the skill again.
 2. Read `docs/workflow.md` and the project's `project.md`. Work out the document's type, from where `project.md` puts it: project, requirements, design, stories, spec, plan, build, test, report or decision. Its owner is in workflow.md section 4.
-3. Read the common checklist, the checklist and template for the type, `docs/constitution.md`, and the standards that apply to what the document covers.
+3. Read the common checklist, the checklist and template for the type, `docs/constitution.md`, and the standards that apply to what the document covers. For a spec, plan, build or test record, read `docs/platform-facts.md` and the Org baseline in `project.md` too.
 4. Read the documents it names as inputs, and every unapproved change it names, so its references can be checked.
 5. Check every checklist item. Turn each failure or doubt into a numbered question with a recommended answer. Mark questions that need a business rule "For the PO".
 6. Show the questions to the person. Take their answers: each one accepts or overrules the recommendation, or stays open.

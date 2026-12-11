@@ -33,15 +33,15 @@ Earlier rounds: <one line each: round, date, commit tested, test-run IDs, outcom
 
 ## 3. Acceptance criteria
 
-<!-- Every criterion in the spec, how it was checked, and the result: passed, failed or not checked. -->
+<!-- Every criterion in the spec, how it was checked, the result (passed, failed or not checked), and the evidence the result rests on: an Apex or Jest run (by ID), an org record read back by query, what Claude saw, or a person's report (by role). A result that rests on a report alone says so. -->
 
-| Criterion | Checked by    | Result   |
-| --------- | ------------- | -------- |
-| 1         | <test, check> | <result> |
+| Criterion | Checked by    | Result   | Evidence                                               |
+| --------- | ------------- | -------- | ------------------------------------------------------ |
+| 1         | <test, check> | <result> | <run ID, org record, seen by Claude, report by <role>> |
 
 ## 4. Manual checks
 
-<!-- Each check from plan 4.9: who ran it, as which user and with what access, what they saw, and whether QA observed it or it rests on someone's report. Checks against another system's test endpoint send synthetic data only. -->
+<!-- Each check from plan 4.9: who ran it (role), as which test persona and with what access, what they saw, with message wording word for word, and whether QA observed it or it rests on someone's report. Checks against another system's test endpoint send synthetic data only. -->
 
 ## 5. Defect retest
 
@@ -49,7 +49,7 @@ Earlier rounds: <one line each: round, date, commit tested, test-run IDs, outcom
 
 ## 6. Org changes during testing
 
-<!-- Every [AUTH] step taken during testing: data created for checks, data sent to another system's test endpoint, and the clean-up. Each with the action, the target org alias, who authorised it (by role) and when. Data in another system is cleaned up by that system's owner: say who was asked, and whether it is done. -->
+<!-- Every [AUTH] step taken during testing: data created for checks, data sent to another system's test endpoint, and the clean-up. Each with the action, the target org alias, who authorised it (by role) and when. An authorisation is a yes in words to the step named; one asked for and not yet given is written "Pending", and test.md can't be approved while one is pending, unless the tech lead decides it stands and that is recorded here. A change made by hand outside a plan step is recorded here at once, marked "Not a plan step", with whether it changes what was tested. Data in another system is cleaned up by that system's owner: say who was asked, and whether it is done. -->
 
 | Action   | Org       | Authorised by | Date   | Cleaned up |
 | -------- | --------- | ------------- | ------ | ---------- |

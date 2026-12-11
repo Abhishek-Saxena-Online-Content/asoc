@@ -12,7 +12,7 @@ Statuses, owners and changes follow docs/workflow.md section 4. The owner, the t
 
 Built from `<spec path>` (<Status>). Every component and test here traces to that spec, and through it to `<design path>`.
 
-Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/standards/testing.md`, <the other standards that apply>, <extra standards from project.md>.
+Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/standards/testing.md`, <the other standards that apply>, <extra standards from project.md>, `docs/platform-facts.md`, and the Org baseline in `project.md`.
 
 ## 1. Constitution principles
 
@@ -77,7 +77,14 @@ Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/
 - Existing automation, validation rules and duplicate rules on every object this story writes to, by deployment or by data.
 - Name clashes for every new component.
 - A retrieved sample for each metadata type new to the repository (`docs/standards/metadata.md`).
+- The Org baseline facts in `project.md` this story relies on, and the test personas it uses: still as recorded.
 - <Checks specific to this story: layouts and pages in use, credentials present, record counts before a load, and so on.>
+
+Platform behaviours this plan relies on. Each gets a test or a read-only check that `/sdd-build` runs before the first deployment; a failure stops the build before anything is deployed. Write "None" if the plan relies on none.
+
+| Behaviour   | In `docs/platform-facts.md` | Test or read-only check | Result needed   |
+| ----------- | --------------------------- | ----------------------- | --------------- |
+| <behaviour> | <the line, or "Not yet">    | `<test or query>`       | <what it shows> |
 
 ## 4. Tests and checks
 
@@ -91,7 +98,7 @@ Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/
 
 ### 4.2 Test data and users
 
-<!-- The shared helper and what it creates. Test users built from a minimal profile plus the permission sets under test, by name, never by ID. Synthetic values only. -->
+<!-- The shared helper and what it creates. Test users built from a minimal profile plus the permission sets under test, by name, never by ID. Synthetic values only. Manual checks use the project's test personas from project.md's Org baseline, by persona, never by username. A persona the story needs that doesn't exist yet is created by /sdd-project first, as an [AUTH] step. Turning an existing persona on or off, within the number the licences allow active at once, is this plan's own [AUTH] step, with its clean-up, and so is a temporary assignment for a check. -->
 
 ### 4.3 Apex tests
 
@@ -125,7 +132,7 @@ Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/
 
 ### 4.9 Manual checks
 
-<!-- Checks QA runs by hand in the org. For each: the criterion, the setup, the user and their access, the action, the expected result, and the clean-up. Data the check creates is synthetic and its creation is an [AUTH] step. A check against another system's test endpoint sends synthetic data only, and is an [AUTH] step because data leaves the org. -->
+<!-- Checks QA runs by hand in the org. For each: the criterion, the setup, the test persona and their access, the role that runs it, the action, the expected result, and the clean-up. Data the check creates is synthetic and its creation is an [AUTH] step. A check against another system's test endpoint sends synthetic data only, and is an [AUTH] step because data leaves the org. -->
 
 ### 4.10 Test that fails before the fix
 
@@ -137,17 +144,18 @@ Read for this plan: `docs/constitution.md`, `docs/standards/security.md`, `docs/
 
 ## 5. Delivery steps
 
-<!-- In order. [AUTH] marks every step that changes the org: deployment, activation, data, permission assignment, credential values. Each needs authorisation naming the action and the target org. Say the test level for validation and deployment, and why. The rows below are the usual ones: add, remove or split rows to fit the story, such as activation, entering credential values, a data load, an assignment for the loading user, or a validation of a defect's test before the fix. "Who" is a skill, or a person by role for steps done by hand. -->
+<!-- In order. [AUTH] marks every step that changes the org: deployment, activation, data, permission assignment, credential values. Each needs authorisation naming the action and the target org. Say the test level for validation and deployment, and why. The rows below are the usual ones: add, remove or split rows to fit the story, such as activation, entering credential values, a data load, an assignment for the loading user, or a validation of a defect's test before the fix. "Who" is a skill, or a person by role for steps done by hand. Every manual or [AUTH] step names the role that does it, and "Agreed" records that role's agreement, with the date, before the plan is approved. Step 5 is needed after any deployment that changes access: permission sets, profiles, layouts, record types, apps, tab settings, pages or sharing. -->
 
-| Step | What                                      | Who        | [AUTH]            |
-| ---- | ----------------------------------------- | ---------- | ----------------- |
-| 1    | Org checks in section 3                   | /sdd-build |                   |
-| 2    | Build section 2 locally, run local checks | /sdd-build |                   |
-| 3    | Deployment validation, test level <level> | /sdd-build |                   |
-| 4    | Deploy section 2.1 to the development org | /sdd-build | [AUTH]            |
-| 5    | Run all tests in the org                  | /sdd-test  |                   |
-| 6    | Manual checks in 4.9                      | /sdd-test  | <if data changes> |
-| 7    | Clean-up of data the checks created       | /sdd-test  | [AUTH]            |
+| Step | What                                                                                                    | Who                        | [AUTH]            | Agreed         |
+| ---- | ------------------------------------------------------------------------------------------------------- | -------------------------- | ----------------- | -------------- |
+| 1    | Org checks and platform-behaviour checks in section 3                                                   | /sdd-build                 |                   |                |
+| 2    | Build section 2 locally, run local checks                                                               | /sdd-build                 |                   |                |
+| 3    | Deployment validation, test level <level>                                                               | /sdd-build                 |                   |                |
+| 4    | Deploy section 2.1 to the development org                                                               | /sdd-build                 | [AUTH]            | <role>, <date> |
+| 5    | Persona check, if step 4 changes access: read-only checks, then log in as each persona and open <pages> | /sdd-build; <role> logs in |                   | <role>, <date> |
+| 6    | Run all tests in the org                                                                                | /sdd-test                  |                   |                |
+| 7    | Manual checks in 4.9                                                                                    | /sdd-test; <role>          | <if data changes> | <role>, <date> |
+| 8    | Clean-up of data the checks created                                                                     | /sdd-test                  | [AUTH]            | <role>, <date> |
 
 ## 6. After delivery, rollback and risks
 

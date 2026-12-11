@@ -12,6 +12,7 @@ The way of working, from business requirements to the story report, is in `docs/
 - Verify the org before the first org operation in each session:
   `sf data query --query "SELECT Id, OrganizationType, IsSandbox FROM Organization" --target-org <alias>`
   Compare the result with the identity the project records: the organisation type in `project.md`, and the Id in `project.local.md`. If either differs, or `project.local.md` is missing, stop org operations and report.
+- Org baseline: the org facts every story relies on, and the project's test personas, are in the project's `project.md` (Org baseline), checked read-only by `/sdd-project`. Platform behaviours learnt the hard way are in `docs/platform-facts.md`.
 - Never deploy a standard object as a whole, or all of `force-app`. Deploy only the components a change touches; for a new field on a standard object, deploy the field file, not the object.
 - `manifest/package.xml` lists code types only (Apex, Visualforce, Aura, LWC, static resources). Do not use it for objects or fields.
 - Scope: the documents the project's `project.md` names, at the Status `docs/workflow.md` section 4 allows for the work. Build nothing beyond them.
@@ -21,16 +22,18 @@ The way of working, from business requirements to the story report, is in `docs/
 
 Run `npm install` first on a fresh clone; it also switches on the pre-commit hook. `<alias>` is the project's development org.
 
-| Purpose                 | Command                                                                                                                   |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Retrieve                | `sf project retrieve start --metadata <Type>:<Name> --target-org <alias>` (or `--source-dir <path>`)                      |
-| Validate                | `sf project deploy validate --source-dir <paths> --target-org <alias> --test-level RunSpecifiedTests --tests <TestClass>` |
-| Deploy                  | `sf project deploy start --source-dir <paths> --target-org <alias>`                                                       |
-| Apex tests              | `sf apex run test --class-names <TestClass> --code-coverage --result-format human --wait 10 --target-org <alias>`         |
-| New Apex class          | `sf template generate apex class --name <Name> --output-dir force-app/main/default/classes`                               |
-| New LWC                 | `sf template generate lightning component --type lwc --name <name> --output-dir force-app/main/default/lwc`               |
-| LWC tests, lint, format | `npm run test:unit`, `npm run lint`, `npm run prettier:verify` (check package.json)                                       |
-| Static analysis         | Salesforce Code Analyzer on the changed files (confirm the command for the installed version)                             |
+| Purpose                 | Command                                                                                                                                         |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Retrieve                | `sf project retrieve start --metadata <Type>:<Name> --target-org <alias>` (or `--source-dir <path>`)                                            |
+| Validate                | `sf project deploy validate --source-dir <paths> --target-org <alias> --test-level RunSpecifiedTests --tests <TestClass>`                       |
+| Deploy                  | `sf project deploy start --source-dir <paths> --target-org <alias>`                                                                             |
+| Apex tests              | `sf apex run test --class-names <TestClass> --code-coverage --result-format human --wait 10 --target-org <alias>`                               |
+| New Apex class          | `sf template generate apex class --name <Name> --output-dir force-app/main/default/classes`                                                     |
+| New LWC                 | `sf template generate lightning component --type lwc --name <name> --output-dir force-app/main/default/lwc`                                     |
+| LWC tests, lint, format | `npm run test:unit`, `npm run lint`, `npm run prettier:verify` (check package.json)                                                             |
+| Static analysis         | Salesforce Code Analyzer on the changed files (confirm the command for the installed version)                                                   |
+| PR checks and conflicts | `gh pr checks <number>`; `gh pr view <number> --json mergeable,mergeStateStatus` (syntax from `--help`, 2026-12-11)                             |
+| Merge a PR              | `gh pr merge <number> --merge --delete-branch`, then `git switch main` and `git pull --ff-only` (syntax from `--help`, 2026-12-11; not yet run) |
 
 A command listed here is not permission to run it. See Authorisation.
 
@@ -50,7 +53,7 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 
 ## Working method
 
-- One story, one branch, one PR: `feature/<KEY>-<short-name>`, created from an up-to-date `main`. Every change made for a story stays on its branch, including changes to the design, decision records and `project.md`. Commit messages start with the story key. Commit or push only when asked; never merge.
+- One story, one branch, one PR: `feature/<KEY>-<short-name>`, created from an up-to-date `main`. Every change made for a story stays on its branch, including changes to the design, decision records and `project.md`. Commit messages start with the story key. Commit or push only when asked. Merge only as `docs/workflow.md` section 4 (Merging) says: after the tech lead's yes to that PR by number, with `gh pr merge <number> --merge --delete-branch`. Never use `--admin` or `--auto`.
 - Document statuses (Draft, Partially approved, Approved; decision records also Superseded), owners, unapproved changes and approvals follow `docs/workflow.md` section 4. Only a document's owner edits its body or approves it; anyone else adds an unapproved change. Before any deployment for a story, every document it relies on is Approved, with no unapproved changes.
 - Work that isn't a story uses a branch named for what it does, such as `workflow/<short-name>`, and a commit prefix that says the same, such as `Workflow:`.
 - The pre-commit hook runs Prettier, ESLint and related LWC Jest tests. If it fails, fix the cause; never bypass it with `--no-verify`.
@@ -61,6 +64,7 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 ## Authorisation
 
 - Local work never authorises remote change. Deployment, Flow activation, data changes (anonymous Apex included), permission assignments, configuration changes and destructive changes need explicit authorisation naming the action and the target org. A clear request is enough; do not ask twice.
+- Creating a test persona, or changing its profile, role or base access, is an `[AUTH]` step for `/sdd-project`; turning an existing persona on or off is the story's own `[AUTH]` step, in its plan, with clean-up. Every manual or `[AUTH]` step in a plan names the role that does it. A change made to the org by hand outside a plan step is recorded at once (`docs/workflow.md` section 4).
 - Never ask for passwords, tokens or authentication URLs. Keep secrets and customer data out of source, documentation, logs, commits and replies.
 - Ask before changing sfdx-project.json, .forceignore, manifest/package.xml, anything in `.claude/`, or any profile.
 - Before retrieving, protect local changes. Retrieve only what the task needs and review the diff.
@@ -71,4 +75,4 @@ These are reading instructions, not imports. Choose by the behaviour you are cha
 - The change meets the constitution and every standard read. Tests are added or updated, and the available checks have run within authorised scope.
 - Four results are kept apart. `build.md` records local checks, deployment validation and deployment. `test.md` records org test runs, and whether they exercised the changed code or what was already deployed.
 - The story's report lists required permissions and assignments, manual setup, activation steps, deployment order and rollback limits, and states what was not verified.
-- Durable knowledge (confirmed commands, decisions) goes into this file, `docs/` or the project's `project.md`. Temporary task notes do not.
+- Durable knowledge (confirmed commands, decisions, platform behaviours for `docs/platform-facts.md`) goes into this file, `docs/` or the project's `project.md`. Temporary task notes do not.
