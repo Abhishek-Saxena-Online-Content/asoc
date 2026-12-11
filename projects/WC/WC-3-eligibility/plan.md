@@ -1,6 +1,6 @@
-Status: Partially approved
+Status: Approved
 
-Approved: Tech lead, 2026-12-11
+Approved: Tech lead, 2026-12-12
 
 Approved: Architect, 2026-12-11 (the plan departs from design 2.2, P1 and decision record 0007)
 
@@ -139,12 +139,12 @@ None: the story calls no other system.
 
 No profile files change. Assigning the new group to a persona is `/sdd-project`'s step (4.2, step 10).
 
-| Permission set or group                                 | Change                                                                                                                                                                                                                                                                                                                                                                                              | Criteria        |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| `Claims_Base`                                           | Add Read, not Edit, on `Asset.Warranty_Excluded__c`, `Claim__c.Rejection_Reason__c` and `Claim__c.Auto_Rejected__c` (metadata.md: every new field in the base set). Description updated to name them.                                                                                                                                                                                               | 5, 22, 41, 44   |
-| `Claims_Manager` (new)                                  | Object: Asset Read and Edit; `Warranty__c` Read and Edit; no Create or Delete, no View All or Modify All. Field: Edit on `Asset.Warranty_Excluded__c`. Custom permission `Correct_Warranty_Details`. Nothing on Claim: managers can't file or change claims until WC-4 (criterion 39). Description names what it grants, what WC-4 and WC-7 add, and that it goes only into `Claims_Manager_Group`. | 1, 2, 31–36, 39 |
-| `Claims_Manager_Group` (new)                            | `Claims_Base` and `Claims_Manager`. Description: claims manager persona; assign with the Claims Manager role. Managers don't file claims or sell extensions (OQ-25).                                                                                                                                                                                                                                | 39              |
-| `Claims_Agent`, `Claims_Agent_Group`, `Claims_Reassign` | Unchanged. Agents keep Edit on Warranty; the validation rules, not permissions, stop them changing pump and dates (design 2.3; criterion 40).                                                                                                                                                                                                                                                       | 40              |
+| Permission set or group                                 | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Criteria        |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `Claims_Base`                                           | Add Read, not Edit, on `Asset.Warranty_Excluded__c`, `Claim__c.Rejection_Reason__c` and `Claim__c.Auto_Rejected__c` (metadata.md: every new field in the base set). Description updated to name them.                                                                                                                                                                                                                                                                                                                | 5, 22, 41, 44   |
+| `Claims_Manager` (new)                                  | Object: Account Read; Asset Read and Edit; `Warranty__c` Read and Edit; no Create or Delete, no View All or Modify All. Account Read is there because the platform requires it in the same permission set as Asset access. Field: Edit on `Asset.Warranty_Excluded__c`. Custom permission `Correct_Warranty_Details`. Nothing on Claim: managers can't file or change claims until WC-4 (criterion 39). Description names what it grants, what WC-4 and WC-7 add, and that it goes only into `Claims_Manager_Group`. | 1, 2, 31–36, 39 |
+| `Claims_Manager_Group` (new)                            | `Claims_Base` and `Claims_Manager`. Description: claims manager persona; assign with the Claims Manager role. Managers don't file claims or sell extensions (OQ-25).                                                                                                                                                                                                                                                                                                                                                 | 39              |
+| `Claims_Agent`, `Claims_Agent_Group`, `Claims_Reassign` | Unchanged. Agents keep Edit on Warranty; the validation rules, not permissions, stop them changing pump and dates (design 2.3; criterion 40).                                                                                                                                                                                                                                                                                                                                                                        | 40              |
 
 How each criterion's access holds:
 
@@ -472,11 +472,4 @@ The two system-context Flows need no record: their descriptions carry the reason
 
 ## 9. Unapproved changes
 
-### U3: `Claims_Manager` also grants Read on Account
-
-- **Kind:** change
-- **Where:** section 2.6, the `Claims_Manager` row, Change column
-- **Wording:** "Object: Asset Read and Edit; `Warranty__c` Read and Edit; no Create or Delete, no View All or Modify All." becomes "Object: Account Read; Asset Read and Edit; `Warranty__c` Read and Edit; no Create or Delete, no View All or Modify All. Account Read is there because the platform requires it in the same permission set as Asset access." The rest of the row is unchanged.
-- **Proposed by:** Developer, 2026-12-11
-- **Why:** `/sdd-build` round 2, proof validation (step 4), job `0Afg800000PnAr3CAF`: the platform refused `Claims_Manager` with "Permission Read Asset depends on permission(s): Read Account", and `Claims_Manager_Group` failed with it. No tests ran and nothing was deployed. Read on Account changes no one's access: `Claims_Manager` goes only into `Claims_Manager_Group`, which also holds `Claims_Base`, and `Claims_Base` already grants Read on Account. Design 5.4 and the WC-3 row of `stories.md` list what `Claims_Manager` grants without saying "only", so neither changes.
-- **Relied on by:** `build.md` section 2; `permissionsets/Claims_Manager.permissionset-meta.xml`.
+None
