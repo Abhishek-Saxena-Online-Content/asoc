@@ -33,7 +33,7 @@ Earlier rounds: <one line each: round, date, commit tested, test-run IDs, outcom
 
 ## 3. Acceptance criteria
 
-<!-- Every criterion in the spec, how it was checked, the result (passed, failed or not checked), and the evidence the result rests on: an Apex or Jest run (by ID), an org record read back by query, what Claude saw, or a person's report (by role). A result that rests on a report alone says so. -->
+<!-- Every criterion in the spec, how it was checked, the result (passed, failed or not checked), and the evidence the result rests on: an Apex or Jest run (by ID), an org record read back by query, what Claude saw, or a person's report (by role). A result that rests on a report alone says so. A criterion whose only check is a manual check that was not run is "Not checked (manual check not run)", never "Passed"; that doesn't stop QA approving this record. -->
 
 | Criterion | Checked by    | Result   | Evidence                                               |
 | --------- | ------------- | -------- | ------------------------------------------------------ |
@@ -41,7 +41,19 @@ Earlier rounds: <one line each: round, date, commit tested, test-run IDs, outcom
 
 ## 4. Manual checks
 
-<!-- Each check from plan 4.9: who ran it (role), as which test persona and with what access, what they saw, with message wording word for word, and whether QA observed it or it rests on someone's report. Checks against another system's test endpoint send synthetic data only. -->
+<!-- Manual checks are optional. Every check from plan 4.9, whether run or not, with its full instructions, so anyone can run it later. Mark each "Run", "Not run (optional)" if QA didn't choose it, or "Not run" with why, if QA chose it and it could not be finished. For a check that was run: who ran it (role), as which test persona and with what access, what they saw, with message wording word for word, and whether QA observed it or it rests on someone's report. Checks against another system's test endpoint send synthetic data only. Write "None: the plan has no manual checks" if that is true. -->
+
+QA's choice: <all, some (M<n>, M<n>), or none>, <date>
+
+### M<n>: <short title from the plan>
+
+- **Criterion:** <spec criterion number; "manual only" if the plan says so>
+- **Setup:** <from the plan>
+- **Persona:** <test persona and their access; the role that runs the check>
+- **Action:** <from the plan>
+- **Expected result:** <from the plan>
+- **Clean-up:** <from the plan>
+- **Outcome:** <"Run": who ran it (role), what was seen, word for word, and whether QA observed it or it rests on a report; or "Not run (optional)"; or "Not run": why>
 
 ## 5. Defect retest
 
@@ -61,7 +73,7 @@ Earlier rounds: <one line each: round, date, commit tested, test-run IDs, outcom
 
 ## 8. Not tested
 
-<!-- What wasn't checked, and why. -->
+<!-- What wasn't checked, and why: including each manual check not run, and each criterion left "Not checked (manual check not run)". -->
 
 ## 9. Questions and decisions
 

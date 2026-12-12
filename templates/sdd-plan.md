@@ -90,11 +90,11 @@ Platform behaviours this plan relies on. Each gets a test or a read-only check t
 
 ### 4.1 Criteria map
 
-<!-- Every acceptance criterion in the spec has at least one test or named check. Kind: Apex, Jest, Flow test, data check, local check or manual. -->
+<!-- Every acceptance criterion in the spec has at least one test or named check. Kind: Apex, Jest, Flow test, data check, local check or manual. Prefer an automated test wherever one can do the job. Coverage: "automated" if at least one automated test or check covers the criterion; "manual only" if only manual checks in 4.9 do, with why no automated test can. A manual check is optional, so a "manual only" criterion is left "Not checked" in test.md if QA doesn't run its check. -->
 
-| Criterion | Test or check | Kind   |
-| --------- | ------------- | ------ |
-| 1         | `<name>`      | <kind> |
+| Criterion | Test or check | Kind   | Coverage                         |
+| --------- | ------------- | ------ | -------------------------------- |
+| 1         | `<name>`      | <kind> | <automated, or manual only: why> |
 
 ### 4.2 Test data and users
 
@@ -132,7 +132,16 @@ Platform behaviours this plan relies on. Each gets a test or a read-only check t
 
 ### 4.9 Manual checks
 
-<!-- Checks QA runs by hand in the org. For each: the criterion, the setup, the test persona and their access, the role that runs it, the action, the expected result, and the clean-up. Data the check creates is synthetic and its creation is an [AUTH] step. A check against another system's test endpoint sends synthetic data only, and is an [AUTH] step because data leaves the org. -->
+<!-- Checks QA may run by hand in the org. Every manual check is optional: /sdd-test asks QA which to run, and a check not run never blocks test.md approval or the merge. Write each one in full, so anyone can run it later without this plan's author. Number them M1, M2 and on. An optional check needs no role's agreement before the plan is approved; the [AUTH] steps it needs (turning a persona on, creating data, clean-up) still do, in section 5. Data the check creates is synthetic and its creation is an [AUTH] step. A check against another system's test endpoint sends synthetic data only, and is an [AUTH] step because data leaves the org. Write "None" if the story has no manual checks. -->
+
+#### M<n>: <short title> (optional)
+
+- **Criterion:** <spec criterion number; "manual only" if no automated test covers it>
+- **Setup:** <what must be in place first, and the [AUTH] steps in section 5 it needs, by number>
+- **Persona:** <test persona, by name, and their access; the role that runs the check>
+- **Action:** <the steps, in order>
+- **Expected result:** <what should be seen, messages word for word>
+- **Clean-up:** <what to undo, and the [AUTH] step in section 5 that does it>
 
 ### 4.10 Test that fails before the fix
 
@@ -144,18 +153,19 @@ Platform behaviours this plan relies on. Each gets a test or a read-only check t
 
 ## 5. Delivery steps
 
-<!-- In order. [AUTH] marks every step that changes the org: deployment, activation, data, permission assignment, credential values. Each needs authorisation naming the action and the target org. Say the test level for validation and deployment, and why. The rows below are the usual ones: add, remove or split rows to fit the story, such as activation, entering credential values, a data load, an assignment for the loading user, or a validation of a defect's test before the fix. "Who" is a skill, or a person by role for steps done by hand. Every manual or [AUTH] step names the role that does it, and "Agreed" records that role's agreement, with the date, before the plan is approved. Step 5 is needed after any deployment that changes access: permission sets, profiles, layouts, record types, apps, tab settings, pages or sharing. -->
+<!-- In order. [AUTH] marks every step that changes the org: deployment, activation, data, permission assignment, credential values. Each needs authorisation naming the action and the target org. Say the test level for validation and deployment, and why. The rows below are the usual ones: add, remove or split rows to fit the story, such as activation, entering credential values, a data load, an assignment for the loading user, or a validation of a defect's test before the fix. "Who" is a skill, or a person by role for steps done by hand. Every manual or [AUTH] step names the role that does it. Every [AUTH] step records that role's agreement in "Agreed", with the date, before the plan is approved; optional steps write "Not needed (optional)". Step 5 is needed after any deployment that changes access: permission sets, profiles, layouts, record types, apps, tab settings, pages or sharing. Its read-only part is required; the login is optional. -->
 
-| Step | What                                                                                                    | Who                        | [AUTH]            | Agreed         |
-| ---- | ------------------------------------------------------------------------------------------------------- | -------------------------- | ----------------- | -------------- |
-| 1    | Org checks and platform-behaviour checks in section 3                                                   | /sdd-build                 |                   |                |
-| 2    | Build section 2 locally, run local checks                                                               | /sdd-build                 |                   |                |
-| 3    | Deployment validation, test level <level>                                                               | /sdd-build                 |                   |                |
-| 4    | Deploy section 2.1 to the development org                                                               | /sdd-build                 | [AUTH]            | <role>, <date> |
-| 5    | Persona check, if step 4 changes access: read-only checks, then log in as each persona and open <pages> | /sdd-build; <role> logs in |                   | <role>, <date> |
-| 6    | Run all tests in the org                                                                                | /sdd-test                  |                   |                |
-| 7    | Manual checks in 4.9                                                                                    | /sdd-test; <role>          | <if data changes> | <role>, <date> |
-| 8    | Clean-up of data the checks created                                                                     | /sdd-test                  | [AUTH]            | <role>, <date> |
+| Step | What                                                                                                                                             | Who                           | [AUTH] | Agreed                |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- | ------ | --------------------- |
+| 1    | Org checks and platform-behaviour checks in section 3                                                                                            | /sdd-build                    |        |                       |
+| 2    | Build section 2 locally, run local checks                                                                                                        | /sdd-build                    |        |                       |
+| 3    | Deployment validation, test level <level>                                                                                                        | /sdd-build                    |        |                       |
+| 4    | Deploy section 2.1 to the development org                                                                                                        | /sdd-build                    | [AUTH] | <role>, <date>        |
+| 5    | Persona check, if step 4 changes access: read-only checks by the org checker (required); then, optional, log in as each persona and open <pages> | /sdd-build; <role> may log in |        | Not needed (optional) |
+| 6    | Run all tests in the org                                                                                                                         | /sdd-test                     |        |                       |
+| 7    | For the manual checks QA chooses to run only: turn on <personas>, create <data>                                                                  | /sdd-test                     | [AUTH] | <role>, <date>        |
+| 8    | Manual checks in 4.9, optional: those QA chooses                                                                                                 | /sdd-test; <role>             |        | Not needed (optional) |
+| 9    | Clean-up of what step 7 did: data the checks created, personas turned off                                                                        | /sdd-test                     | [AUTH] | <role>, <date>        |
 
 ## 6. After delivery, rollback and risks
 

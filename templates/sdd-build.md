@@ -58,7 +58,7 @@ Deployment gate: <date: requirements, design, story list, spec, plan and decisio
 | ------ | -------- | ------- | --------- |
 | `<id>` | <commit> | <scope> | <outcome> |
 
-Persona check: <after each deployment that changed access: the read-only checks and their results; then, for each test persona, the role who logged in as it, the pages opened and what they saw. Or "Not needed: no deployment changed access">
+Persona check: <after each deployment that changed access: the read-only checks by the org checker and their results (required); then, for each test persona, the role who logged in as it, the pages opened and what they saw, or "Login not done (optional)". Or "Not needed: no deployment changed access">
 
 ## 7. Org changes
 
