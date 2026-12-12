@@ -133,9 +133,9 @@ The other org operations in round 3 were read-only or check-only: the identity c
 ## 9. Ready for test
 
 - Version in the org: f356d9c (`force-app` as committed in 002a245), deployed by `0Afg800000PnSmLCAV`. Source keeps the Flows Draft.
-- Active and assigned: `Claim_BeforeSave_AutoReject` version 1 and `Warranty_AfterSave_Validate` version 2 active (step 8); `Claim_BeforeSave_SetWarranty` as before. `Claims_Manager_Group` is assigned to no one yet.
-- Debug records: the six from step 8 (section 7), in the org until step 15.
-- Not done: plan steps 10 to 15. Step 10 is the tech lead's, with `/sdd-project WC` (Manager gets `Claims_Manager_Group`; Service head created); steps 11 to 15 are QA's, with `/sdd-test`, step 11 being the persona check. Step 14 may run before step 11.
+- Active and assigned: `Claim_BeforeSave_AutoReject` version 1 and `Warranty_AfterSave_Validate` version 2 active (step 8); `Claim_BeforeSave_SetWarranty` as before. `Claims_Manager_Group` is assigned to the Manager persona only (plan step 10, `project.md` Test personas).
+- Debug records: the six from step 8 (section 7) were deleted in `test.md` round 1's step 15. The test records now in the org are `test.md`'s (section 6).
+- Not done here: plan steps 11 to 15, QA's, with `/sdd-test`; their progress is in `test.md`. Step 10 was done by the tech lead with `/sdd-project WC`, 2026-12-12.
 
 ## 10. Questions and decisions
 
