@@ -22,6 +22,7 @@ Sums up `<build path>` (<Status>) and `<test path>` (<Status>), for `<spec path>
 
 - **Required after delivery:** <assignments, activations and manual setup the story needs and didn't do; each an [AUTH] step>
 - **Failed or not checked:** <criteria and checks, from test.md, with why>
+- **Optional checks not done:** <manual checks not run, by number, and the criteria left "Not checked (manual check not run)", from test.md sections 3 and 4; persona logins not done, from build.md section 6; or "None". They don't block the merge>
 - **Unverified:** <what was assumed and never observed>
 - **Follow-up:** <defects or stories raised, by key, or "None">
 - **Unapproved changes still open:** <by owner: document and item number, or "None">
@@ -41,7 +42,7 @@ Sums up `<build path>` (<Status>) and `<test path>` (<Status>), for `<spec path>
 
 - Spec, plan, build, test and report: `<story folder path>`
 - Criteria: <n passed, n failed, n not checked>; of the passes, <n> on a test run or org record, <n> on a person's report alone
-- Open: <from section 2, or "Nothing">
+- Open: <from section 2, including manual checks not run and criteria left not checked, or "Nothing">
 ```
 
 ## 5. What the templates missed
