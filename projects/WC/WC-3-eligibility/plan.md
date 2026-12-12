@@ -405,6 +405,8 @@ Paths for steps 4 to 7 are rows 1 to 31 of 2.1, each passed with `--source-dir`;
 
 Step 14 may run before step 11; it needs only the active Flows.
 
+Later build rounds, after step 7 has deployed rows 1 to 31: a round builds, validates and deploys only the rows of 2.1 it changes, each with `--source-dir`. Its validation is `sf project deploy validate --source-dir <changed rows> --target-org asoc --test-level RunSpecifiedTests --tests <all ten classes>`, against the Flows already active in the org; its deployment is step 7's command on the same rows, [AUTH] for the developer. Steps 3 to 6 and 8 run again only if a Flow changes; step 9 only if row 31 or another Asset component changes. Step 1 still runs: checks 3 and 4 then expect the components and active Flow versions earlier rounds deployed, as `build.md` records them, and check 8 compares Asset with the latest after-check copy. After a deployment that changes access, step 11's read-only part runs again; turning personas on is for `/sdd-test`.
+
 ## 6. After delivery, rollback and risks
 
 - **Required after delivery:** none beyond the plan's own steps. `Claims_Manager_Group` is assigned only to the Manager persona; giving it to real claims managers, with the Claims Manager role, is an org change outside this story.
