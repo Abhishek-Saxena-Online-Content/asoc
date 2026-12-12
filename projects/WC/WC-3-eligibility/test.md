@@ -1,23 +1,23 @@
-Status: Approved
-
-Approved: QA, 2026-12-12
+Status: Draft
 
 # WC-3 test: Ineligible claims rejected automatically with a reason
 
-Tests `projects/WC/WC-3-eligibility/spec.md` (Approved) against `projects/WC/WC-3-eligibility/build.md` (Approved), using the checks in `projects/WC/WC-3-eligibility/plan.md` (Approved). Development org `asoc`. Round 1.
+Tests `projects/WC/WC-3-eligibility/spec.md` (Approved) against `projects/WC/WC-3-eligibility/build.md` (Approved), using the checks in `projects/WC/WC-3-eligibility/plan.md` (Approved). Development org `asoc`. Round 2: the same deployed version as round 1, to run the manual checks round 1 deferred (QA, 2026-12-12). No build round since round 1.
 
-Earlier rounds: None.
+Earlier rounds:
+
+- Round 1, 2026-12-12, recorded in commit dfc05b4, tested f356d9c, run `707g8000014EnsT` (124 of 124 passed). Criterion 43 failed (F1); 15 passed; 31 not checked, because QA deferred M1 in part and M2 to M8.
 
 ## 1. What was tested
 
 - Version: commit f356d9c (`force-app` as committed in 002a245), deployed by `0Afg800000PnSmLCAV`; `Claim_BeforeSave_AutoReject` version 1 and `Warranty_AfterSave_Validate` version 2 activated in plan step 8 (`build.md` sections 6 and 9).
-- Checked in the org, read-only, `sf` CLI, 2026-12-12, after the identity check passed (Developer Edition, not a sandbox, Id as `project.local.md`):
-  - `0Afg800000PnSmLCAV`: Succeeded, 72 of 72, no errors.
-  - `FlowDefinitionView` and Tooling `Flow`: `Claim_BeforeSave_AutoReject` version 1 Active, `Warranty_AfterSave_Validate` version 2 Active, `Claim_BeforeSave_SetWarranty` version 1 Active; the active version is the latest for each.
-  - Fields `Asset.Warranty_Excluded__c`, `Claim__c.Rejection_Reason__c` and `Claim__c.Auto_Rejected__c`; compact layout `Asset_Highlights`; custom permission `Correct_Warranty_Details`; permission set `Claims_Manager`; permission set group `Claims_Manager_Group`, status Updated: all present.
-  - Validation rules active: `Status_New_Claim_Is_Draft` on Claim; `Pump_Fixed`, `Start_Date_Fixed` and `End_Date_Changes_Only_By_Extension` on Warranty; and the five from before the story.
-  - Personas as `project.md` records them: all four inactive, Minimum Access - Salesforce, Asia/Kolkata, en_IN; Agent and Other agent `Claims_Agent_Group`, Manager `Claims_Manager_Group`, Service head `Claims_Base`. Salesforce licences 4 total, 1 used.
-  - Data: the six debug records from plan step 8 (`build.md` section 9), the debug claim Draft with an empty reason and the mark not ticked. One asset and six accounts that were in the org before this story.
+- Checked in the org, read-only, `sf` CLI, 2026-12-12 08:15 to 08:20 India time, after the identity check passed (Developer Edition, not a sandbox, Id as `project.local.md`):
+  - Tooling `FlowDefinition`: `Claim_BeforeSave_AutoReject` version 1, `Warranty_AfterSave_Validate` version 2 and `Claim_BeforeSave_SetWarranty` version 1 Active, each the latest version.
+  - Fields `Asset.Warranty_Excluded__c`, `Claim__c.Rejection_Reason__c` and `Claim__c.Auto_Rejected__c`; custom permission `Correct_Warranty_Details`; permission sets `Claims_Base` and `Claims_Manager`; `Claims_Manager_Group` and `Claims_Agent_Group` status Updated: all present.
+  - Validation rules: the nine on Claim and Warranty, all active, as round 1.
+  - Personas: all four inactive, Minimum Access - Salesforce, roles as `project.md`, Asia/Kolkata, en_IN; Agent and Other agent `Claims_Agent_Group`, Manager `Claims_Manager_Group` (plan step 10), Service head `Claims_Base`. Salesforce licences 4 total, 1 used.
+  - Asset field access: no `FieldPermissions` row on `Asset.Status`, `SerialNumber`, `InstallDate` or `AccountId` in `Claims_Base`, `Claims_Agent` or `Claims_Manager`: F1 still stands.
+  - Data: no claims or warranties; one asset and six accounts from before this story. The six debug records `build.md` section 9 lists were deleted in round 1's step 15.
 
 The org holds what `build.md` section 9 says.
 
@@ -25,7 +25,7 @@ The org holds what `build.md` section 9 says.
 
 | Run               | Scope                                                                                                                                                                                                                                                                     | Version exercised                                    | Result                                                                                                                                                                        | Story coverage                                                                                                                                                                                                                                    |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `707g8000014EnsT` | Plan step 14: the ten classes, `ClaimAutoRejectTest`, `PumpExclusionTest`, `WarrantyCorrectionTest`, `WarrantyTest`, `WarrantyOverlapTest`, `WarrantyAccessTest`, `ClaimTest`, `ClaimAccessTest`, `ClaimFileRulesTest`, `ClaimWarrantyTest`. 2026-12-12, 01:04 India time | Deployed f356d9c, with both new Flow versions Active | **Passed**: 124 of 124 test methods (the CLI reports 127 with the three `@TestSetup` methods), 0 failed, 0 skipped. Every test the plan 4.1 criteria map names ran and passed | Not applicable as a percentage: WC-3 adds no Apex class or trigger. Its Flows and validation rules are exercised by the Apex DML tests (plan 4.6). The run covered `ClaimFileRules` and `ContentDocumentLinkTrigger` (WC-2) at 100%; org-wide 64% |
+| `707g8000014JxoL` | Plan step 14: the ten classes, `ClaimAutoRejectTest`, `PumpExclusionTest`, `WarrantyCorrectionTest`, `WarrantyTest`, `WarrantyOverlapTest`, `WarrantyAccessTest`, `ClaimTest`, `ClaimAccessTest`, `ClaimFileRulesTest`, `ClaimWarrantyTest`. 2026-12-12, 08:16 India time | Deployed f356d9c, with both new Flow versions Active | **Passed**: 124 of 124 test methods (the CLI reports 127 with the three `@TestSetup` methods), 0 failed, 0 skipped. Every test the plan 4.1 criteria map names ran and passed | Not applicable as a percentage: WC-3 adds no Apex class or trigger. Its Flows and validation rules are exercised by the Apex DML tests (plan 4.6). The run covered `ClaimFileRules` and `ContentDocumentLinkTrigger` (WC-2) at 100%; org-wide 64% |
 
 ## 3. Acceptance criteria
 
@@ -82,52 +82,92 @@ Run `707g8000014EnsT` is the Apex evidence for every row that names a test. QA d
 
 ## 4. Manual checks
 
-Plan step 11 (persona check) and part of M1 were run. QA decided, 2026-12-12, not to run the rest of M1 or M2 to M8 in this round; they are deferred, not blocking, and listed in section 8.
+Round 2 in progress: results are recorded here as each check is run.
+
+Screen reader (criterion 45, M1 and M6): declined by QA again, 2026-12-12, in round 2. Not run.
 
 ### Persona check (plan step 11)
 
-Read-only part, 2026-12-12: each persona's assignments as section 1; `Claims_Manager_Group` Updated; three Salesforce licences free before activation.
+Read-only part, 2026-12-12: each persona's assignments and group status as section 1; three Salesforce licences free before activation.
 
-Logins, 2026-12-12, 01:10 to 01:14 India time, desktop Chrome: QA logged in as each persona and opened the debug pump "WC3 Debug Pump A" and its warranty `WTY-00008`. Observed by QA; screenshots read by Claude. Both pages opened for every persona, with no error.
+Logins, 2026-12-12 08:32 India time: QA logged in as each persona and opened "WC3 Test Pump A" (step 12: Status Installed, serial number, account and install date set). Agent in desktop Chrome, Manager in desktop Firefox, Service head in desktop Safari (the plan names Chrome). Observed by QA; screenshots read by Claude. Then each opened pump A's warranty `WTY-00016`, 08:33 to 08:35 India time, same browsers, observed by QA, screenshot read by Claude. Both pages opened for every persona, with no error.
 
-| Persona      | Pump page                                                                                                                                                                                      | Warranty page                                                                                                                       |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Agent        | Actions File Claim, Submit for Approval, View Asset Hierarchy; no Edit. Header: Excluded from Warranty, not ticked. Details: Asset Name; Excluded from Warranty with help icon, no inline edit | Edit and Clone; inline edit on End Date, Pump and Start Date, each with help icon (agents keep Edit; the rules refuse the save, M6) |
-| Manager      | Edit, Submit for Approval, View Asset Hierarchy; no File Claim. Header as Agent. Details: inline edit on Asset Name and Excluded from Warranty only                                            | Edit; no Clone; inline edit on End Date, Pump and Start Date                                                                        |
-| Service head | Submit for Approval, View Asset Hierarchy; no Edit, no File Claim, no inline edit. Header as Agent                                                                                             | Printable View only; no Edit, no inline edit                                                                                        |
+| Persona      | Pump page                                                                                                                                                                                      |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Agent        | Actions File Claim, Submit for Approval, View Asset Hierarchy; no Edit. Header: Excluded from Warranty, not ticked. Details: Asset Name; Excluded from Warranty with help icon; no inline edit |
+| Manager      | Edit, Submit for Approval, View Asset Hierarchy; no File Claim. Header as Agent. Details: inline edit on Asset Name and Excluded from Warranty only                                            |
+| Service head | Submit for Approval, View Asset Hierarchy; no Edit, no File Claim, no inline edit. Header as Agent                                                                                             |
 
-On every pump page the header and Details showed only Asset Name, Excluded from Warranty, Created By and Last Modified By: no Status, Serial Number, Account or Install Date. Read-only queries afterwards: the debug pump's Status, Serial Number and Install Date are blank, and none of the personas' permission sets (`Claims_Base`, `Claims_Agent`, `Claims_Manager`) or their profile grants Read on `Asset.Status`, `SerialNumber`, `InstallDate` or `AccountId`; `Asset_Highlights` and the Asset Layout hold them. See section 7, F1.
+| Persona      | Warranty page                                                                                                                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Agent        | Edit, Clone, Printable View; inline edit on End Date, Pump and Start Date, each with help icon (agents keep Edit; the rules refuse the save, M6); change-owner icon on Owner |
+| Manager      | Edit, Printable View; no Clone; inline edit on End Date, Pump and Start Date, each with help icon; change-owner icon on Owner                                                |
+| Service head | Printable View only; no Edit, no inline edit, no change-owner icon. Help icons shown                                                                                         |
 
-### M1 (criteria 1, 2, 4, 43, 45): partly run
+On every pump page the header shows only Excluded from Warranty, and Details only Asset Name, Excluded from Warranty, Created By and Last Modified By: no Status, Serial Number, Account or Install Date, although pump A has all four. This confirms F1 on a pump with a Status (section 7).
 
-Run by QA as Manager (`Claims_Manager_Group`), desktop Chrome, 2026-12-12 01:19, on "WC3 Debug Pump A" (a step 8 debug record, not step 12's pump A, which the plan names). Observed by QA; screenshots read by Claude; org read back by query.
+### M1 (criteria 1, 2, 4, 43, 45)
+
+Run by QA as Manager (`Claims_Manager_Group`), desktop Firefox, 2026-12-12, on "WC3 Test Pump A" (step 12). Observed by QA; screenshots read by Claude; org read back by query after each save.
 
 - Help text on Excluded from Warranty, seen in the screenshot, word for word: "Tick if this pump is excluded from warranty cover, for example because it was installed without approval. Claims for it are rejected automatically." Matches spec 3.7.
-- Before: the mark not ticked, in the header and in Details. QA ticked it and saved with the keyboard alone (QA's report); afterwards ticked in the header and Details, Last Modified By the Manager at 01:19. Query: `Warranty_Excluded__c` true, last modified by Manager.
-- No reason was asked for (QA's report; the screenshots show no other field).
-- Header: Excluded from Warranty only, no Status. This pump has no Status, so it neither confirms nor clears F1.
-- Not run (deferred, section 8): clearing the mark (criterion 2; the pump was still ticked when deleted in step 15), and the header on a pump with a Status (criterion 43, F1).
-- Screen reader (criterion 45): not run. QA declined the VoiceOver check, 2026-12-12, as no screen reader is in use; this applies to M6 as well (section 8).
-- Side effect: the debug claim `CLM-00006` for this pump stayed Draft after the mark was ticked (query), as rule 2 expects; incidental, not a check.
+- Before: the mark not ticked, in the header and in Details.
+- Tick, first attempt (08:37): QA reported "ticked and saved", but the screenshot showed the mark not ticked and Last Modified By the administrator at 08:23, and the query found `Warranty_Excluded__c` false, last modified by the administrator at 08:23. The save had not reached the org. No error was reported. Not counted.
+- Tick, second attempt (08:38): with the keyboard alone (QA's report). Screenshot: ticked in the header and in Details, Last Modified By WC2 Test Manager at 08:38. Query: `Warranty_Excluded__c` true, last modified by WC2 Test Manager at 08:38:20.
+- No reason was asked for (QA's report; the screenshot shows no other field).
+- Header: Excluded from Warranty only, no Status, although pump A has Status Installed. Criterion 43 fails (F1, section 7).
+- Clear (08:39): with the keyboard alone (QA's report). Screenshot: not ticked in the header and in Details, Last Modified By WC2 Test Manager at 08:39; no message. Query: `Warranty_Excluded__c` false, last modified by WC2 Test Manager at 08:39:41. Pump A left not excluded, as M1 requires.
+- Screen reader: declined by QA (above).
 
-### M2 to M8
+### M2 (criteria 5, 41)
 
-Not run: deferred by QA, 2026-12-12 (section 8). No claims were filed and no warranties were created or changed in this round (query before step 15).
+Run by QA, 2026-12-12, on "WC3 Test Pump B" (step 12, excluded). Observed by QA; screenshots read by Claude. Read only: nothing was saved.
+
+- Agent, desktop Chrome, 08:42: the mark ticked in the header and in Details. Actions File Claim, Submit for Approval, View Asset Hierarchy; no Edit, no inline edit on any field.
+- Service head, desktop Safari, 08:43: the mark ticked in the header and in Details. Actions Submit for Approval, View Asset Hierarchy; no Edit, no inline edit on any field.
+- Query afterwards: pump B `Warranty_Excluded__c` true, last modified by the administrator at 08:23 (step 12), so unchanged.
+
+### M3 (criteria 6–8, 10, 11, 15, 24, 44)
+
+Run by QA as Agent (`Claims_Agent_Group`), desktop Chrome, 2026-12-12 08:45 to 08:51, each claim filed with File Claim on the pump's page, claim amount ₹1,000.00. Observed by QA; screenshots read by Claude; org read back by query.
+
+| Claim       | Pump, failure date | Seen on screen                                                                                                                          | Query                                                                         |
+| ----------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `CLM-00007` | A, 02/12/2026      | Pump A's Claims list: Draft. Claim page: path at Draft, Warranty `WTY-00016`, Status Draft                                              | Draft; `WTY-00016`; reason empty; mark false; created by WC2 Test Agent       |
+| `CLM-00008` | B, 02/12/2026      | Pump B's Claims list: Rejected. Claim page: path at Rejected, Warranty `WTY-00017`, Status Rejected                                     | Rejected; `WTY-00017`; "The pump is excluded from warranty."; mark true       |
+| `CLM-00009` | D, 02/12/2026      | After saving: "Claim saved. Add photos on the claim page." Pump D's Claims list: Rejected. Claim page: path at Rejected, Warranty empty | Rejected; no warranty; "The claim has no warranty."; mark true                |
+| `CLM-00010` | C, 01/06/2024      | Pump C's Claims list: Rejected. Claim page: path at Rejected, Warranty `WTY-00018`, Status Rejected                                     | Rejected; `WTY-00018`; "The pump failed after its warranty ended."; mark true |
+| `CLM-00011` | C, 31/03/2024      | Pump C's Claims list: Draft                                                                                                             | Draft; `WTY-00018`; reason empty; mark false                                  |
+
+- File Claim form, opened on pump C, 08:53: Pump (filled in, read-only), Failure Date (required), What Happened, Claim Amount; no Status field (criterion 24). Cancelled: query afterwards, still five claims, none changed after 08:51.
+- `CLM-00008` details, 08:54: Rejection Reason "The pump is excluded from warranty." and Auto Rejected ticked, each with help icon and no inline edit; Status Rejected on the path.
+- Rejection Reason help text, seen in the screenshot, word for word: "Why the claim was rejected. Filled in automatically for ineligible claims; the approver enters it when rejecting." Matches spec 3.7.
+- Auto Rejected help text, on `CLM-00008` as Agent, 08:55, seen in the screenshot, word for word: "Ticked when the claim was rejected automatically because it wasn't eligible." Matches spec 3.7.
+- `CLM-00007` details, 08:55, opened as Service head in desktop Safari (not as Agent): Rejection Reason empty, Auto Rejected not ticked, each with help icon (criterion 44, eligible Draft claim). The Service head could open a claim the Agent filed; no Edit button and no inline edit on the fields shown. Incidental to M8, which is run separately.
+
+### M4 (criteria 16–18)
+
+Run by QA as Agent, desktop Chrome, 2026-12-12 08:57 to 09:01. No screenshots: what was seen rests on QA's report ("all passed"); end states read back by query. Claim has no field history, so intermediate states can't be read back.
+
+- New claim for pump A, failure date 02/12/2026: `CLM-00012`, created by WC2 Test Agent at 08:57. Draft at creation: QA's report.
+- `CLM-00007`: failure date changed to 15/03/2022 (criterion 16). Query: Rejected, no warranty, "The claim has no warranty.", mark true; last modified by WC2 Test Agent at 08:58:57.
+- `CLM-00012`: only What Happened and Claim Amount changed (criterion 18). Still Draft afterwards: QA's report only. Query shows the amount saved as 2000, but the claim was changed again in the next step.
+- Repeat for criterion 18, QA's suggestion accepted, 09:03: on `CLM-00011` (pump C, 31/03/2024, Draft) the Agent changed Claim Amount to 2000 and reported changing What Happened. Query: still Draft, `WTY-00018`, reason empty, mark false, amount 2000, What Happened empty (not saved), last modified by WC2 Test Agent at 09:03:18. The claim is eligible, so it would stay Draft even if the edit had started a re-check: neither this nor the plan's M4 step tells the two apart. That edits don't start the check rests on `ClaimAutoRejectTest.otherChangesDoNotRecheck` (run `707g8000014JxoL`), which excludes the pump first.
+- `CLM-00012`: pump changed to B (criterion 17). Query: Rejected, warranty `WTY-00017`, "The pump is excluded from warranty.", mark true; last modified by WC2 Test Agent at 09:01:08.
 
 ## 6. Org changes during testing
 
-The org changes before testing are in `build.md` section 7 and `project.md` (plan step 10). Plan step 11 names `/sdd-build`; `build.md` section 9 hands it to `/sdd-test`, and QA, the role that authorises it, agreed to run it here. No authorisation is pending. No change by hand outside a plan step was found.
+The org changes before testing are in `build.md` section 7, `project.md` (plan step 10) and round 1. No authorisation is pending. No change by hand outside a plan step was found.
 
-| Action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Org    | Authorised by | Date             | Cleaned up                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ------------- | ---------------- | ------------------------------------ |
-| Plan step 11: turned on users Agent, Manager and Service head (`IsActive` true, read back). Salesforce licences now 4 of 4 used                                                                                                                                                                                                                                                                                                                                                                                                | `asoc` | QA            | 2026-12-12 01:08 | Yes: step 15, turned off             |
-| Plan step 12: created 1 Account ("WC3 Test Account"); 6 pumps, "WC3 Test Pump A" to "F", each Status Installed, serial number WC3-SN-A to F, install date 15/03/2021, B and E excluded; 5 warranties: A `WTY-00010` 01/04/2022 to 31/03/2024 and `WTY-00011` 01/04/2024 to 31/03/2027, B `WTY-00012` 01/04/2024 to 31/03/2027, C `WTY-00013` and E `WTY-00014` 01/04/2021 to 31/03/2024; D and F none. Read back by query. Status, serial number and install date added to the plan's list with QA's yes, so M1 can confirm F1 | `asoc` | QA            | 2026-12-12 01:16 | Yes: step 15, deleted                |
-| Plan step 13: manual checks, authorised for M1 to M8. Run: M1 in part, as Manager, which ticked Excluded from Warranty on "WC3 Debug Pump A" (01:19). No other record changed                                                                                                                                                                                                                                                                                                                                                  | `asoc` | QA            | 2026-12-12       | Yes: step 15, the pump deleted       |
-| Plan step 15: deleted, in restrict-delete order, the debug claim `CLM-00006`; the 7 warranties `WTY-00008` to `WTY-00014`; the 8 pumps ("WC3 Debug Pump A" and "C", "WC3 Test Pump A" to "F"); the 2 accounts ("WC3 Debug Account", "WC3 Test Account"). Turned off Agent, Manager and Service head. Read back: no claims or warranties, no WC3 pumps or accounts, all four personas inactive, 1 of 4 Salesforce licences used; Manager keeps `Claims_Manager_Group` and Service head `Claims_Base`, as the plan says          | `asoc` | QA            | 2026-12-12 01:26 | Not applicable: this is the clean-up |
+| Action                                                                                                                                                                                                                                                                                                                                                                                                                    | Org    | Authorised by | Date             | Cleaned up       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------- | ---------------- | ---------------- |
+| Plan step 11: turned on users Agent, Manager and Service head (`IsActive` true, read back). Salesforce licences now 4 of 4 used                                                                                                                                                                                                                                                                                           | `asoc` | QA            | 2026-12-12 08:23 | Not yet: step 15 |
+| Plan step 12: created 1 Account ("WC3 Test Account"); 6 pumps, "WC3 Test Pump A" to "F", each Status Installed, serial number WC3-SN-A to F, install date 15/03/2021, B and E excluded; 5 warranties: A `WTY-00015` 01/04/2022 to 31/03/2024 and `WTY-00016` 01/04/2024 to 31/03/2027, B `WTY-00017` 01/04/2024 to 31/03/2027, C `WTY-00018` and E `WTY-00019` 01/04/2021 to 31/03/2024; D and F none. Read back by query | `asoc` | QA            | 2026-12-12 08:23 | Not yet: step 15 |
+| Plan step 13: manual checks M1 to M8, which create and change claims, warranties and pumps. Authorised; not yet run                                                                                                                                                                                                                                                                                                       | `asoc` | QA            | 2026-12-12       | Not yet: step 15 |
 
 ## 7. Failures
 
-- **F1, failed (criterion 43; design 7.1).** App users can't read a pump's Status, Serial Number, Account or Install Date: no Read on `Asset.Status`, `SerialNumber`, `InstallDate` or `AccountId` in `Claims_Base`, `Claims_Agent`, `Claims_Manager` or the Minimum Access - Salesforce profile (`FieldPermissions` query). So the pump page shows Excluded from Warranty at the top, but not next to the pump's status. Seen by QA in the step 11 persona check; recorded as failed by QA's decision, 2026-12-12, on that evidence, without the planned look at a pump that has a Status. The gap predates WC-3 (WC-2 granted no Read on these fields), but criterion 43 depends on it. Goes back to `/sdd-build` for a new round. The plan change it needs (`Claims_Base` gains Read on the four fields, plan 2.6) is not yet proposed in `plan.md`.
+- **F1, failed (criterion 43; design 7.1).** App users can't read a pump's Status, Serial Number, Account or Install Date: no Read on `Asset.Status`, `SerialNumber`, `InstallDate` or `AccountId` in `Claims_Base`, `Claims_Agent`, `Claims_Manager` or the Minimum Access - Salesforce profile (`FieldPermissions` query). So the pump page shows Excluded from Warranty at the top, but not next to the pump's status. Seen by QA in the step 11 persona check; recorded as failed by QA's decision, 2026-12-12, on that evidence, without the planned look at a pump that has a Status. The gap predates WC-3 (WC-2 granted no Read on these fields), but criterion 43 depends on it. Goes back to `/sdd-build` for a new round. The plan change it needs is `plan.md` U4: `Claims_Base` gains Read on the four fields (plan 2.6), proposed by QA, 2026-12-12, for the tech lead to settle before build round 4.
 
 ## 8. Not tested
 

@@ -1,4 +1,4 @@
-Status: Approved
+Status: Partially approved
 
 Approved: Tech lead, 2026-12-12
 
@@ -477,4 +477,14 @@ The two system-context Flows need no record: their descriptions carry the reason
 
 ## 9. Unapproved changes
 
-None
+### U4: `Claims_Base` also grants Read on the pump details the pump page shows
+
+- **Kind:** change
+- **Where:** section 2.6, the `Claims_Base` row; section 2.1, row 12, Criteria column; section 4.1, row 43
+- **Wording:**
+  - 2.6, `Claims_Base` row, Change column: after "Add Read, not Edit, on `Asset.Warranty_Excluded__c`, `Claim__c.Rejection_Reason__c` and `Claim__c.Auto_Rejected__c` (metadata.md: every new field in the base set)." add "Also add Read, not Edit, on `Asset.Status`, `Asset.SerialNumber`, `Asset.InstallDate` and `Asset.AccountId`, which the pump page shows at the top (design 2, 7.1; criterion 43). No permission set or profile grants them today." Criteria column: "5, 22, 41, 44" becomes "5, 22, 41, 43, 44".
+  - 2.1, row 12 (`Claims_Base`), Criteria column: "5, 22, 41, 44" becomes "5, 22, 41, 43, 44".
+  - 4.1, row 43: "Local check of row 17 and 19 (4.8); M1" becomes "Local check of row 17 and 19 (4.8); after deployment, a read-only `FieldPermissions` check that `Claims_Base` grants Read on `Asset.Status`, `SerialNumber`, `InstallDate` and `AccountId`; M1, on a pump with a Status". Kind: "Local check, manual" becomes "Local check, org check, manual".
+- **Proposed by:** QA, 2026-12-12
+- **Why:** `test.md` round 1, F1: criterion 43 failed. App users have no Read on `Asset.Status`, `SerialNumber`, `InstallDate` or `AccountId` in `Claims_Base`, `Claims_Agent`, `Claims_Manager` or the Minimum Access - Salesforce profile (`FieldPermissions` query), so the pump page shows Excluded from Warranty at the top but not next to the pump's status. The gap predates WC-3, but criterion 43 depends on it. Read only: criterion 39 still holds, because `Claims_Manager` grants Edit on no other Asset field, and agents and the service head still have no Edit on Asset. Account Read, which the platform needs with Asset access, is already in `Claims_Base`. Design 2 names these standard fields and design 5.4 doesn't say `Claims_Base` reads only new fields, so the design doesn't change; neither do the spec or `stories.md`. No profile changes.
+- **Relied on by:** `test.md` section 7 (F1); `build.md` round 4; `permissionsets/Claims_Base.permissionset-meta.xml`.
